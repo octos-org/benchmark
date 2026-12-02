@@ -1,0 +1,75 @@
+######## tally
+== tb21-recheck-m-20261201-1235: 12 trials, 2 tasks
+  verdicts {'pass': 10, 'fail': 1, 'infra': 1}
+  exceptions {'AgentTimeoutError': 1, 'VerifierTimeoutError': 1}
+  octos_exit {0: 11, 137: 1}
+  bin sha {'c9ef2baf60c1': 12}
+  infra overfull-hbox                      exc=VerifierTimeoutError exit=0 calls=29 err=None
+  tasks with <3 scored trials: {}
+  signal-killed (137/143, no timeout): 0 []
+  timeouts: 1 [('overfull-hbox', 1)]
+  zero-call trials: 0 []
+== tb21-recheck-s23-20261201-1235: 12 trials, 2 tasks
+  verdicts {'fail': 2, 'pass': 10}
+  exceptions {}
+  octos_exit {0: 12}
+  bin sha {'7c180d93e5d8': 12}
+  tasks with <3 scored trials: {}
+  signal-killed (137/143, no timeout): 0 []
+  timeouts: 0 []
+  zero-call trials: 0 []
+
+######## recheck alone
+base = tb21-recheck-m-20261201-1235
+
+=== tb21-recheck-s23-20261201-1235: 2 shared tasks
+      trials  pass  calls median  $/trial    hit breaks refill k model min  tmo audit   img rereads  >50 n>=25 after 25
+base      11  0.90   21.4   22.0   0.0134  0.969    0.0      0.0       1.5    1     0   0.0     0.0    0     4      4.2
+arm       12  0.83   23.8   22.0   0.0143  0.971    0.0      0.0       1.5    0     0   0.0     0.0    0     3     15.0
+  arm - base, pass : -0.067  (95% -0.500 to +0.400, task-level bootstrap)
+  arm - base, calls: +2.217  (95% -4.850 to +10.000, task-level bootstrap)
+
+task                               calls b calls a  pass b  pass a  brk b  brk a  img b  img a  rep b  rep a
+headless-terminal                     18.8    22.0     6/6     4/6    0.0    0.0    0.0    0.0    0.0    0.0
+overfull-hbox                         24.4    25.7     4/5     6/6    0.0    0.0    0.0    0.0    0.0    0.0
+
+######## recheck pooled with the full round (9 trials per arm per task)
+base = tb21-full-m-20261201-0728,tb21-recheck-m-20261201-1235
+
+=== tb21-full-s23-20261201-0728,tb21-recheck-s23-20261201-1235: 2 shared tasks
+      trials  pass  calls median  $/trial    hit breaks refill k model min  tmo audit   img rereads  >50 n>=25 after 25
+base      17  0.94   21.9   22.0   0.0133  0.968    0.0      0.0       1.5    1     0   0.0     0.0    0     6      4.7
+arm       18  0.61   24.7   21.5   0.0154  0.973    0.0      0.0       1.7    2     0   0.0     0.0    1     5     16.2
+  arm - base, pass : -0.326  (95% -0.722 to +0.076, task-level bootstrap)
+  arm - base, calls: +2.757  (95% -3.201 to +9.819, task-level bootstrap)
+
+task                               calls b calls a  pass b  pass a  brk b  brk a  img b  img a  rep b  rep a
+headless-terminal                     20.6    22.1     9/9     4/9    0.0    0.0    0.0    0.0    0.0    0.0
+overfull-hbox                         23.4    27.3     7/8     7/9    0.0    0.0    0.0    0.0    0.0    0.0
+
+######## per-trial outcomes
+tb21-recheck-m-20261201-1235 headless-terminal__gmxgnYg: reward/calls/exc=1.0 29 None 
+tb21-recheck-m-20261201-1235 headless-terminal__o9xnauy: reward/calls/exc=1.0 14 None 
+tb21-recheck-m-20261201-1235 headless-terminal__r9HMLHh: reward/calls/exc=1.0 12 None 
+tb21-recheck-m-20261201-1235 headless-terminal__sweVCMv: reward/calls/exc=1.0 9 None 
+tb21-recheck-m-20261201-1235 headless-terminal__x6zbURA: reward/calls/exc=1.0 23 None 
+tb21-recheck-m-20261201-1235 headless-terminal__yukCMuT: reward/calls/exc=1.0 26 None 
+tb21-recheck-m-20261201-1235 overfull-hbox__9YXQLNb: reward/calls/exc=1.0 19 None 
+tb21-recheck-m-20261201-1235 overfull-hbox__Pi2MvfK: reward/calls/exc=1.0 31 None 
+tb21-recheck-m-20261201-1235 overfull-hbox__TweYrEr: reward/calls/exc=1.0 31 None 
+tb21-recheck-m-20261201-1235 overfull-hbox__fMgkhzB: reward/calls/exc=1.0 19 None 
+tb21-recheck-m-20261201-1235 overfull-hbox__ghLNMdj: reward/calls/exc=0.0 22 AgentTimeoutError test_no_overfull_hboxes 
+tb21-recheck-m-20261201-1235 overfull-hbox__jSPsa9d: reward/calls/exc=None 29 VerifierTimeoutError 
+tb21-recheck-s23-20261201-1235 headless-terminal__3jqwNZp: reward/calls/exc=0.0 44 None test_background_commands 
+tb21-recheck-s23-20261201-1235 headless-terminal__R7jejXL: reward/calls/exc=1.0 10 None 
+tb21-recheck-s23-20261201-1235 headless-terminal__Y9jcqYd: reward/calls/exc=0.0 17 None test_background_commands 
+tb21-recheck-s23-20261201-1235 headless-terminal__Z5vYMVj: reward/calls/exc=1.0 21 None 
+tb21-recheck-s23-20261201-1235 headless-terminal__mS6ho5m: reward/calls/exc=1.0 16 None 
+tb21-recheck-s23-20261201-1235 headless-terminal__zbPTEmX: reward/calls/exc=1.0 24 None 
+tb21-recheck-s23-20261201-1235 overfull-hbox__7FLieTU: reward/calls/exc=1.0 23 None 
+tb21-recheck-s23-20261201-1235 overfull-hbox__K3mfxX9: reward/calls/exc=1.0 19 None 
+tb21-recheck-s23-20261201-1235 overfull-hbox__N2nqUh9: reward/calls/exc=1.0 24 None 
+tb21-recheck-s23-20261201-1235 overfull-hbox__UfzrZ59: reward/calls/exc=1.0 29 None 
+tb21-recheck-s23-20261201-1235 overfull-hbox__ijjohPj: reward/calls/exc=1.0 47 None 
+tb21-recheck-s23-20261201-1235 overfull-hbox__nZnfMWL: reward/calls/exc=1.0 12 None 
+balance ['12.32']

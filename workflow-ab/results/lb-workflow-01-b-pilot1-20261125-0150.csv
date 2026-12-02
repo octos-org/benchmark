@@ -1,0 +1,2 @@
+benchmark,job,trial,task,harness,harness_version,model,started_at,status,reward,score,timeout,exception,answer_key,answer_cached,raw_speedup,invalid_solution,llm_calls,workflow_tool_enabled,workflow_script_calls,web_tool_calls,agent_seconds,input_tokens,cached_tokens,output_tokens,cost_official_usd,cost_board_usd,octos_bin_sha
+tb21,lb-workflow-01-b-pilot1-20261125-0150,overfull-hbox__BcjZWCE,overfull-hbox,octos,octos 2.1.0-rc.1,deepseek-flash,2026-11-25T01:50:38.992541Z,pass,1.0,1,False,,False,,,,34,True,0,0,722.1,711032,691968,13048,0.012764,0.015793,3878c715dc56

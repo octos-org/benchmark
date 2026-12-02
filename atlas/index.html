@@ -1,0 +1,1117 @@
+<title>Harness × DeepSeek Bench Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Benchmarks for comparing AI agent harnesses on DeepSeek models: what each measures, how much the harness matters, how to run it with DeepSeek's API.">
+<script>
+(function () {
+  var l = null;
+  try { l = localStorage.getItem("atlas-lang"); } catch (e) {}
+  var h = (location.hash || "").slice(1);
+  if (h === "zh" || h === "en") l = h;
+  if (l !== "zh" && l !== "en") l = (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+  var r = document.documentElement;
+  r.setAttribute("data-lang", l);
+  r.lang = l === "zh" ? "zh-CN" : "en";
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root {
+  /* Layout: a test-bench datasheet. Sticky top bar; the question and four readouts; the measured harness gap;
+     method; suites; the catalog as a filter rail beside datasheet rows; DeepSeek setup tables; pitfalls; sources. */
+  --paper: #f5f6f8;
+  --panel: #ffffff;
+  --ink: #121a24;
+  --ink-2: #44505e;
+  --muted: #667281;
+  --rule: #dde2e8;
+  --rule-strong: #c3ccd6;
+  --accent: #2a78d6;
+  --accent-ink: #1c5cab;
+  --accent-wash: #e7f0fc;
+  --gray-mark: #838c97;
+  --code-bg: #eef1f5;
+  --good: #0ca30c;
+  --warn: #fab219;
+  --crit: #d03b3b;
+  --heat-1: #cde2fb; --heat-1-ink: #0b0b0b;
+  --heat-2: #9ec5f4; --heat-2-ink: #0b0b0b;
+  --heat-3: #6da7ec; --heat-3-ink: #0b0b0b;
+  --heat-4: #3987e5; --heat-4-ink: #ffffff;
+  --heat-5: #256abf; --heat-5-ink: #ffffff;
+  --font-display: "Archivo", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.125rem;
+  --step-2: 1.5rem;
+  --step-3: 2rem;
+  --step-4: clamp(2.1rem, 4.4vw, 3.3rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e1216; --panel: #151a20; --ink: #e8edf2; --ink-2: #b7c1cc; --muted: #8d98a5;
+    --rule: #262f38; --rule-strong: #384350; --accent: #3987e5; --accent-ink: #86b6ef; --accent-wash: #172840;
+    --gray-mark: #5d6873; --code-bg: #1b2229;
+    --heat-1: #0d366b; --heat-1-ink: #ffffff; --heat-2: #184f95; --heat-2-ink: #ffffff; --heat-3: #256abf; --heat-3-ink: #ffffff;
+    --heat-4: #3987e5; --heat-4-ink: #ffffff; --heat-5: #6da7ec; --heat-5-ink: #0b0b0b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e1216; --panel: #151a20; --ink: #e8edf2; --ink-2: #b7c1cc; --muted: #8d98a5;
+  --rule: #262f38; --rule-strong: #384350; --accent: #3987e5; --accent-ink: #86b6ef; --accent-wash: #172840;
+  --gray-mark: #5d6873; --code-bg: #1b2229;
+  --heat-1: #0d366b; --heat-1-ink: #ffffff; --heat-2: #184f95; --heat-2-ink: #ffffff; --heat-3: #256abf; --heat-3-ink: #ffffff;
+  --heat-4: #3987e5; --heat-4-ink: #ffffff; --heat-5: #6da7ec; --heat-5-ink: #0b0b0b;
+  color-scheme: dark;
+}
+:root[data-lang="zh"] .l-en, :root[data-lang="en"] .l-zh { display: none !important; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--step-0); line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
+a { color: var(--accent-ink); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+code, kbd, pre { font-family: var(--font-mono); font-size: 0.86em; }
+:not(pre) > code { background: var(--code-bg); padding: 0.08em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+h1, h2, h3 { font-family: var(--font-display); font-stretch: 87.5%; text-wrap: balance; margin: 0; line-height: 1.15; }
+h2 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.005em; }
+h3 { font-size: var(--step-1); font-weight: 650; }
+p { margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.prose { max-width: 68ch; color: var(--ink-2); }
+.prose + .prose { margin-top: 0.75rem; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* top bar */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--panel); border-bottom: 1px solid var(--rule); }
+.topbar .wrap { display: flex; align-items: center; gap: 16px; min-height: 52px; }
+.brand { font-family: var(--font-display); font-stretch: 80%; font-weight: 750; font-size: 1.05rem; letter-spacing: 0.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand b { color: var(--accent-ink); font-weight: 750; }
+.nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--ink-2); text-decoration: none; font-size: var(--step--1); padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+.nav a:hover { background: var(--accent-wash); color: var(--ink); }
+.lang { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 7px; overflow: hidden; flex: none; }
+.lang button { font: inherit; font-size: var(--step--1); padding: 4px 10px; background: transparent; color: var(--ink-2); border: 0; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+@media (max-width: 760px) {
+  .topbar .wrap { flex-wrap: wrap; gap: 4px 12px; padding-block: 6px; }
+  .brand { flex: 1; }
+  .nav { order: 3; flex-basis: 100%; margin-inline: -10px; }
+}
+
+/* hero */
+.hero { border-bottom: 1px solid var(--rule); background: var(--panel); }
+.hero .wrap { padding-block: 52px 40px; display: grid; gap: 20px; }
+.hero h1 { font-size: var(--step-4); font-weight: 750; letter-spacing: -0.012em; max-width: 22ch; }
+:root[data-lang="zh"] .hero h1 { font-stretch: 100%; letter-spacing: 0; max-width: 20em; }
+.hero .lede { font-size: var(--step-1); color: var(--ink-2); max-width: 64ch; line-height: 1.55; }
+.readouts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 12px 0 0; border-top: 1px solid var(--rule-strong); }
+.readouts > div { padding: 14px 16px 4px 0; display: grid; gap: 2px; align-content: start; }
+.readouts > div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
+.readouts dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); order: 2; }
+.readouts dd { margin: 0; font-size: 2rem; font-weight: 600; line-height: 1.1; order: 1; }
+.readouts dd small { font-size: 0.95rem; font-weight: 500; color: var(--muted); margin-left: 2px; }
+@media (max-width: 760px) {
+  .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .readouts > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .readouts > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+
+/* sections */
+section.block { padding-block: 56px; border-bottom: 1px solid var(--rule); scroll-margin-top: 64px; }
+section.block > .wrap { display: grid; gap: 20px; }
+.head { display: grid; gap: 8px; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
+
+/* board chart */
+.board { position: relative; padding: 20px; display: grid; gap: 14px; min-width: 0; }
+.board-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.seg { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 7px; overflow: hidden; }
+.seg button { font: inherit; font-size: var(--step--1); padding: 5px 12px; background: transparent; color: var(--ink-2); border: 0; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--rule-strong); }
+.seg button[aria-pressed="true"] { background: var(--accent-wash); color: var(--ink); font-weight: 600; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--step--1); color: var(--ink-2); }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.bd { position: relative; display: grid; }
+.bd-row { display: grid; grid-template-columns: minmax(6.5rem, 9.5rem) minmax(0, 1fr) 3.4rem; align-items: stretch; min-height: 30px; border-radius: 4px; cursor: default; }
+.bd-row:hover, .bd-row:focus-visible { background: var(--accent-wash); }
+.bd-name { font-size: var(--step--1); color: var(--ink); align-self: center; padding-right: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bd-track { position: relative; background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px); background-size: calc(100% / 6) 100%; border-right: 1px solid var(--rule); }
+.bd-ci { position: absolute; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; }
+.bd-dot { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--panel); }
+.bd-row:hover .bd-dot, .bd-row:focus-visible .bd-dot { box-shadow: 0 0 0 2px var(--accent-wash); }
+.bd-val { font-size: var(--step--1); align-self: center; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bd-axis { display: grid; grid-template-columns: minmax(6.5rem, 9.5rem) minmax(0, 1fr) 3.4rem; height: 22px; }
+.bd-axis > div { position: relative; }
+.bd-axis span { position: absolute; top: 4px; transform: translateX(-50%); font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tip { position: absolute; z-index: 5; pointer-events: none; background: var(--panel); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 8px 10px; font-size: var(--step--1); box-shadow: 0 6px 20px rgba(0,0,0,0.12); min-width: 12rem; }
+.tip strong { font-size: 1rem; }
+.tip .tip-sub { color: var(--muted); }
+.tip dl { display: grid; grid-template-columns: auto auto; gap: 1px 12px; margin: 6px 0 0; }
+.tip dt { color: var(--muted); }
+.tip dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.findings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.findings > div { padding: 14px 16px 0 0; display: grid; gap: 4px; align-content: start; }
+.findings > div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
+.findings b { font-size: 1.45rem; font-weight: 600; line-height: 1.15; }
+.findings p { color: var(--ink-2); font-size: var(--step--1); }
+@media (max-width: 900px) {
+  .findings { grid-template-columns: minmax(0, 1fr); }
+  .findings > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); padding-top: 12px; }
+}
+details.tableview > summary { cursor: pointer; color: var(--accent-ink); font-size: var(--step--1); width: max-content; }
+.scroll { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; font-size: var(--step--1); font-variant-numeric: tabular-nums; margin-top: 10px; }
+table.data th, table.data td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+table.data th { color: var(--muted); font-weight: 500; }
+table.data td.r, table.data th.r { text-align: right; }
+
+/* method list */
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+.rules li { padding: 14px 0; border-top: 1px solid var(--rule); display: grid; gap: 4px; }
+.rules b { font-weight: 600; }
+.rules p { color: var(--ink-2); }
+@media (max-width: 760px) { .rules { grid-template-columns: minmax(0, 1fr); } }
+
+/* suites */
+.suites { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.suite { padding: 18px; display: grid; gap: 10px; align-content: start; }
+.suite p { color: var(--ink-2); font-size: var(--step--1); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: var(--step--1); border: 1px solid var(--rule-strong); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 2px 10px; cursor: pointer; text-decoration: none; }
+.chip:hover { border-color: var(--accent); background: var(--accent-wash); }
+.chip.ext::after { content: " ↗"; color: var(--muted); }
+
+/* catalog */
+.legend-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; }
+.legend-grid > div { display: grid; gap: 6px; align-content: start; }
+.legend-grid ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: var(--step--1); color: var(--ink-2); }
+.legend-grid li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 10px; align-items: start; }
+@media (max-width: 760px) { .legend-grid { grid-template-columns: minmax(0, 1fr); } .legend-grid li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.matrix-wrap { padding: 16px; display: grid; gap: 10px; min-width: 0; }
+table.matrix { border-collapse: separate; border-spacing: 2px; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+table.matrix th { font-weight: 500; color: var(--muted); text-align: left; padding: 4px 8px 4px 0; white-space: nowrap; }
+table.matrix th.c { text-align: center; padding: 4px 6px; }
+table.matrix td { padding: 0; }
+table.matrix button { font: inherit; width: 4.2rem; height: 30px; border: 0; border-radius: 4px; cursor: pointer; background: var(--code-bg); color: var(--muted); }
+table.matrix button:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
+table.matrix button.h1 { background: var(--heat-1); color: var(--heat-1-ink); }
+table.matrix button.h2 { background: var(--heat-2); color: var(--heat-2-ink); }
+table.matrix button.h3 { background: var(--heat-3); color: var(--heat-3-ink); }
+table.matrix button.h4 { background: var(--heat-4); color: var(--heat-4-ink); }
+table.matrix button.h5 { background: var(--heat-5); color: var(--heat-5-ink); }
+table.matrix td.tot { padding: 0 8px; color: var(--ink-2); text-align: right; }
+.cat-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 900px) { .cat-layout { grid-template-columns: minmax(0, 1fr); } }
+.rail { display: grid; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); padding: 16px; }
+@media (max-width: 900px) { .rail { position: static; } }
+.rail label, .rail .rl { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+.rail input[type="search"], .rail select { width: 100%; font: inherit; font-size: var(--step--1); padding: 7px 9px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--panel); color: var(--ink); box-sizing: border-box; }
+.toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+.toggles button { font: inherit; font-size: var(--step--1); border: 1px solid var(--rule-strong); background: var(--panel); color: var(--ink-2); border-radius: 6px; padding: 3px 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.toggles button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-wash); color: var(--ink); }
+.rail .count { font-size: var(--step--1); color: var(--ink-2); }
+.rail .reset { font: inherit; font-size: var(--step--1); color: var(--accent-ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; justify-self: start; }
+.list { min-width: 0; }
+.list-head { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 7rem 9.5rem; gap: 12px; padding: 0 16px 8px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.entries { display: grid; }
+details.entry { border-top: 1px solid var(--rule); background: var(--panel); scroll-margin-top: 72px; }
+details.entry:last-child { border-bottom: 1px solid var(--rule); }
+details.entry > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 7rem 9.5rem; gap: 6px 12px; padding: 14px 16px; align-items: start; }
+details.entry > summary::-webkit-details-marker { display: none; }
+details.entry > summary:hover { background: var(--accent-wash); }
+details.entry[open] > summary { background: var(--accent-wash); }
+.e-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.e-name { font-weight: 600; font-size: 1rem; }
+.e-name::before { content: "▸"; display: inline-block; width: 1em; color: var(--muted); transition: transform 0.15s; }
+details.entry[open] .e-name::before { transform: rotate(90deg); }
+.e-cat { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.e-sum { grid-column: 1; color: var(--ink-2); font-size: var(--step--1); padding-left: 1em; }
+.e-tasks { font-size: var(--step--1); color: var(--ink); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.e-cell { padding-top: 3px; }
+.e-lbl { display: none; }
+@media (max-width: 760px) {
+  .list-head { display: none; }
+  details.entry > summary { grid-template-columns: minmax(0, 1fr); }
+  .e-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-left: 1em; }
+  .e-lbl { display: inline; color: var(--muted); font-size: 0.75rem; margin-right: 4px; }
+}
+@media (min-width: 761px) { .e-meta { display: contents; } .e-sum { grid-column: 1 / -1; } }
+.meter { display: inline-flex; align-items: center; gap: 8px; font-size: var(--step--1); color: var(--ink-2); }
+.meter .bars { display: inline-flex; gap: 2px; align-items: flex-end; }
+.meter .bars i { width: 5px; border-radius: 1px; background: var(--rule-strong); display: block; }
+.meter .bars i:nth-child(1) { height: 7px; } .meter .bars i:nth-child(2) { height: 11px; } .meter .bars i:nth-child(3) { height: 15px; }
+.meter[data-level="1"] .bars i:nth-child(-n+1), .meter[data-level="2"] .bars i:nth-child(-n+2), .meter[data-level="3"] .bars i:nth-child(-n+3) { background: var(--accent); }
+.fit { display: inline-flex; align-items: center; gap: 7px; font-size: var(--step--1); color: var(--ink-2); white-space: nowrap; }
+.fit i { width: 15px; height: 15px; border-radius: 50%; display: inline-grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 700; line-height: 1; flex: none; }
+.fit[data-fit="good"] i { background: var(--good); color: #ffffff; }
+.fit[data-fit="partial"] i { background: var(--warn); color: #0b0b0b; }
+.fit[data-fit="poor"] i { background: var(--crit); color: #ffffff; }
+.e-body { padding: 4px 16px 20px calc(16px + 1em); display: grid; gap: 16px; border-top: 1px dashed var(--rule); }
+dl.spec { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 10px 20px; margin: 12px 0 0; }
+dl.spec dt { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+dl.spec dd { margin: 0; color: var(--ink); max-width: 75ch; }
+@media (max-width: 760px) { dl.spec { grid-template-columns: minmax(0, 1fr); gap: 2px; } dl.spec dd { margin-bottom: 10px; } }
+.e-run { display: grid; gap: 8px; }
+.e-run .facts { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: var(--step--1); color: var(--ink-2); }
+.e-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--step--1); }
+.e-sub { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.empty { padding: 28px 16px; color: var(--ink-2); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
+
+/* code */
+.code { position: relative; }
+.code pre { margin: 0; background: var(--code-bg); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-size: 0.8rem; line-height: 1.55; color: var(--ink); }
+.code button { position: absolute; top: 6px; right: 6px; font: inherit; font-size: 0.72rem; padding: 2px 8px; border: 1px solid var(--rule-strong); border-radius: 5px; background: var(--panel); color: var(--ink-2); cursor: pointer; }
+.code .cap { font-size: var(--step--1); color: var(--muted); margin-bottom: 6px; }
+
+/* setup */
+.setup-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+@media (max-width: 900px) { .setup-grid { grid-template-columns: minmax(0, 1fr); } }
+.pane { padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.pane > p, .pane li { color: var(--ink-2); font-size: var(--step--1); }
+.pane ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+
+/* pitfalls */
+.pits { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 14px; }
+.pit { padding: 18px; display: grid; gap: 8px; align-content: start; }
+.pit dl { margin: 0; display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 6px 10px; font-size: var(--step--1); }
+:root[data-lang="zh"] .pit dl { grid-template-columns: 3rem minmax(0, 1fr); }
+.pit dt { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+.pit dd { margin: 0; color: var(--ink-2); }
+
+/* sources */
+.src-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; }
+@media (max-width: 900px) { .src-grid { grid-template-columns: minmax(0, 1fr); } }
+.src-links { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: var(--step--1); }
+footer { padding-block: 28px 40px; color: var(--muted); font-size: var(--step--1); }
+@media (max-width: 760px) { section.block { scroll-margin-top: 100px; } details.entry { scroll-margin-top: 104px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#overview">Harness <b>×</b> DeepSeek <span class="l-en">Bench Atlas</span><span class="l-zh">评测图谱</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#board"><span class="l-en">Harness gap</span><span class="l-zh">差距实测</span></a>
+      <a href="#method"><span class="l-en">Method</span><span class="l-zh">比较方法</span></a>
+      <a href="#suites"><span class="l-en">Suites</span><span class="l-zh">推荐组合</span></a>
+      <a href="#catalog"><span class="l-en">Catalog</span><span class="l-zh">目录</span></a>
+      <a href="#setup"><span class="l-en">DeepSeek setup</span><span class="l-zh">接入 DeepSeek</span></a>
+      <a href="#pitfalls"><span class="l-en">Pitfalls</span><span class="l-zh">踩坑记录</span></a>
+      <a href="#sources"><span class="l-en">Sources</span><span class="l-zh">来源</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 语言">
+      <button type="button" id="lang-zh" data-lang-set="zh" aria-pressed="false">中文</button>
+      <button type="button" id="lang-en" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="overview">
+  <div class="wrap">
+    <p class="eyebrow"><span class="l-en">Benchmarks for agent harnesses on DeepSeek · as of 30 Nov 2026</span><span class="l-zh">用 DeepSeek 评测 agent harness 的 benchmark · 截至 2026 年 11 月 30 日</span></p>
+    <h1><span class="l-en">Same model, different harness. Which benchmarks can tell them apart?</span><span class="l-zh">同一个模型，换一个 harness，哪些 benchmark 测得出差别？</span></h1>
+    <p class="lede l-en">A harness is everything around the model: the system prompt, the tools, how edits are applied, when it stops, what it does when the context fills up. To compare harnesses, hold the model fixed and change only the harness. This atlas covers the 99 benchmarks that run under <a href="https://harborframework.com">Harbor</a> today. For each one it says what it measures, how much the harness can move the score, whether it suits DeepSeek's API, and what it needs in time and hardware.</p>
+    <p class="lede l-zh">harness 指模型外面的那一层：系统提示词、工具、改代码的方式、什么时候停、上下文满了怎么办。要比较 harness，就固定模型，只换 harness。这里收录了目前能在 <a href="https://harborframework.com">Harbor</a> 上跑的 99 个 benchmark，逐个说明它测什么、harness 能把分数拉开多少、适不适合用 DeepSeek 的 API 跑、要多少时间和机器。</p>
+    <dl class="readouts">
+      <div><dt><span class="l-en">Benchmarks catalogued</span><span class="l-zh">收录的 benchmark</span></dt><dd>99</dd></div>
+      <div><dt><span class="l-en">Highly harness-sensitive</span><span class="l-zh">对 harness 高度敏感</span></dt><dd>60</dd></div>
+      <div><dt><span class="l-en">Run on DeepSeek as is</span><span class="l-zh">DeepSeek 直接可跑</span></dt><dd>64</dd></div>
+      <div><dt><span class="l-en">Spread across 14 harnesses, same model</span><span class="l-zh">同一模型在 14 个 harness 间的分差</span></dt><dd>12.0<small><span class="l-en">pts</span><span class="l-zh">分</span></small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="block" id="board">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow"><span class="l-en">Measured</span><span class="l-zh">实测</span></p>
+      <h2><span class="l-en">One model, fourteen harnesses</span><span class="l-zh">一个模型，十四个 harness</span></h2>
+      <p class="prose l-en">The <a href="https://huggingface.co/spaces/joelniklaus/harness-leaderboard">Harness Leaderboard</a> ran DeepSeek-V4.1-Flash in 14 harnesses on Terminal-Bench 2.1 (87 tasks) and DeepSWE v1.1 (111 tasks). Every harness got the same weights, reasoning effort, time limits and internet access, and three attempts per task. The score is the mean of the two resolve rates.</p>
+      <p class="prose l-zh"><a href="https://huggingface.co/spaces/joelniklaus/harness-leaderboard">Harness Leaderboard</a> 把 DeepSeek-V4.1-Flash 放进 14 个 harness，跑 Terminal-Bench 2.1（87 题）和 DeepSWE v1.1（111 题）。所有 harness 用同一份权重、同样的推理强度、时限和网络条件，每题跑 3 次。分数是两个 benchmark 通过率的平均值。</p>
+    </div>
+    <div class="card board">
+      <div class="board-controls">
+        <div class="seg" role="group" aria-label="Reasoning effort">
+          <button type="button" id="eff-low" data-effort="low" aria-pressed="true"><span class="l-en">Low effort</span><span class="l-zh">低推理强度</span></button>
+          <button type="button" id="eff-high" data-effort="high" aria-pressed="false"><span class="l-en">High effort</span><span class="l-zh">高推理强度</span></button>
+        </div>
+        <div class="key">
+          <span><i style="background: var(--accent)"></i><span class="l-en">Tied for first: the 95% interval of the paired difference covers 0</span><span class="l-zh">并列第一：与第一名配对差值的 95% 区间包含 0</span></span>
+          <span><i style="background: var(--gray-mark)"></i><span class="l-en">Ranked lower</span><span class="l-zh">排名靠后</span></span>
+        </div>
+      </div>
+      <div class="bd" id="bd" role="list" aria-label="Score per harness"></div>
+      <p class="muted" style="font-size: var(--step--1)"><span class="l-en">Dot: score (mean of the two resolve rates). Line: 95% confidence interval. Hover or focus a row for details. Source: Harness Leaderboard v0.1.12, data generated 30 Nov 2026. Cost uses the board's token prices ($0.20 per million uncached input, $0.006 cached, $0.60 output), not DeepSeek's own.</span><span class="l-zh">圆点是得分（两个通过率的平均），横线是 95% 置信区间。鼠标悬停或键盘聚焦某一行可看详情。数据来源：Harness Leaderboard v0.1.12，30 Nov 2026 生成。成本按榜单的 token 价格计算（每百万未缓存输入 $0.20、缓存 $0.006、输出 $0.60），不是 DeepSeek 官方价格。</span></p>
+      <details class="tableview">
+        <summary><span class="l-en">Show the numbers</span><span class="l-zh">查看数值表</span></summary>
+        <div class="scroll"><table class="data" id="bd-table"></table></div>
+      </details>
+      <div class="findings">
+        <div><b class="num">12.0 <span class="l-en">pts</span><span class="l-zh">分</span></b><p class="l-en">between the best and the worst harness at low effort, on identical weights.</p><p class="l-zh">低推理强度下，同一份权重，最好和最差的 harness 之间的差距。</p></div>
+        <div><b class="num">10 / 14</b><p class="l-en">harnesses are statistically tied for first. Separating close harnesses takes more tasks or more attempts than this.</p><p class="l-zh">个 harness 在统计上并列第一。要分出相近的 harness，需要更多的题或更多次重复。</p></div>
+        <div><b class="num">37–54%</b><p class="l-en">of tasks solved on all three attempts, against 78–88% solved at least once. A single attempt hides this.</p><p class="l-zh">的题 3 次全过；至少过 1 次的是 78%–88%。只跑一次看不出这种差别。</p></div>
+        <div><b class="num">1.5×</b><p class="l-en">spread in cost per attempt: $0.048–$0.073 at the board's prices.</p><p class="l-zh">每次尝试的成本差距：按榜单价格是 $0.048–$0.073。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="method">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow"><span class="l-en">Method</span><span class="l-zh">方法</span></p>
+      <h2><span class="l-en">How to compare harnesses fairly</span><span class="l-zh">怎样公平地比较 harness</span></h2>
+    </div>
+    <ul class="rules">
+      <li><b class="l-en">Fix the model, the provider and the effort.</b><b class="l-zh">固定模型、服务商和推理强度。</b>
+        <p class="l-en">Use the same weights from the same provider. DeepSeek has three effort levels: it treats medium and xhigh as high, so a harness asking for medium and one asking for high send the same request.</p>
+        <p class="l-zh">同一份权重、同一个服务商。DeepSeek 只有 low、high、max 三档，medium 和 xhigh 都按 high 处理，所以一个 harness 设 medium、另一个设 high，发出去其实是同一档。</p></li>
+      <li><b class="l-en">Give every harness the same task.</b><b class="l-zh">题目条件完全一致。</b>
+        <p class="l-en">Same instructions, time limits, CPU and memory quota, and network access. A harness that gets more time or more cores is a different experiment.</p>
+        <p class="l-zh">题面、时限、CPU 和内存配额、能不能上网，都要一样。多给时间或多给核，就是另一个实验了。</p></li>
+      <li><b class="l-en">Repeat every task.</b><b class="l-zh">每题多跑几次。</b>
+        <p class="l-en">Run three or more attempts per task and compare harnesses task by task, with a bootstrap interval on the paired difference. On continuous scores one attempt per task is mostly noise.</p>
+        <p class="l-zh">每题至少 3 次，按题配对比较，用 bootstrap 给配对差值算区间。连续分数的题，每题只跑一次基本是噪声。</p></li>
+      <li><b class="l-en">Count leaked answers as failures.</b><b class="l-zh">碰到答案就算失败。</b>
+        <p class="l-en">Tests, reference solutions and upstream fixes are often online. Scan the trajectories. The Harness Leaderboard fails any trial that reached the answer, whatever its reward.</p>
+        <p class="l-zh">测试、参考解、上游的修复常常网上就有。要检查轨迹。Harness Leaderboard 只要 agent 接触到答案就判失败，不管得了多少分。</p></li>
+      <li><b class="l-en">Keep infrastructure failures out of the score.</b><b class="l-zh">基础设施故障不算分。</b>
+        <p class="l-en">Re-run trials that died before the agent could work: image builds, setup timeouts, provider errors such as HTTP 402, 429 or 5xx. Report how many there were.</p>
+        <p class="l-zh">agent 还没开始干活就挂掉的（镜像构建失败、setup 超时、服务商返回 402、429、5xx），要重跑，并报告数量。</p></li>
+      <li><b class="l-en">Price tokens, not invoices.</b><b class="l-zh">按 token 算成本，别看账单。</b>
+        <p class="l-en">DeepSeek doubles its prices at peak hours, and on Flash a cache hit costs 1/50 of a miss. Recompute cost from token counts at one fixed price.</p>
+        <p class="l-zh">DeepSeek 高峰时段价格翻倍；Flash 的缓存命中价只有未命中的 1/50。用 token 数乘同一套价格重新算。</p></li>
+      <li><b class="l-en">Write down the harness settings.</b><b class="l-zh">记下 harness 的设置。</b>
+        <p class="l-en">Harnesses ship new versions every week. Record the version, context window, compaction threshold, output limit and subagent model with every result.</p>
+        <p class="l-zh">harness 几乎每周都发新版。每个结果都要附上版本、上下文窗口、压缩阈值、输出上限和子 agent 用的模型。</p></li>
+      <li><b class="l-en">Read the logs of zero scores.</b><b class="l-zh">零分要看日志。</b>
+        <p class="l-en">A trial with no model calls, a crashed verifier or a harness that exited on an API error looks the same as a wrong answer in the summary. Check before you rank.</p>
+        <p class="l-zh">一次模型都没调用、判分器崩了、harness 因为 API 报错退出，在汇总表里都和答错一样是 0 分。排名前先查清楚。</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="suites">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow"><span class="l-en">Where to start</span><span class="l-zh">从哪开始</span></p>
+      <h2><span class="l-en">Pick benchmarks by the question</span><span class="l-zh">按要回答的问题挑 benchmark</span></h2>
+      <p class="prose l-en">Each suite links to entries in the catalog below.</p>
+      <p class="prose l-zh">每组都链接到下面目录里的条目。</p>
+    </div>
+    <div class="suites" id="suite-list"></div>
+  </div>
+</section>
+
+<section class="block" id="catalog">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow"><span class="l-en">Catalog</span><span class="l-zh">目录</span></p>
+      <h2><span class="l-en">Every benchmark, rated for harness work</span><span class="l-zh">全部 benchmark，按 harness 评测的需要打分</span></h2>
+      <p class="prose l-en">99 benchmarks: every Harbor adapter, the datasets that are only in the Harbor registry, and DeepSWE. The two ratings are our reading of each benchmark's design, not measurements.</p>
+      <p class="prose l-zh">共 99 个：Harbor 的全部 adapter、只在 Harbor registry 里的数据集，再加上 DeepSWE。两项评级是根据各 benchmark 的设计做出的判断，不是实测结果。</p>
+    </div>
+    <div class="card legend-grid" style="padding: 16px">
+      <div>
+        <h3><span class="l-en">Harness effect</span><span class="l-zh">harness 影响</span></h3>
+        <ul>
+          <li><span class="meter" data-level="3"><span class="bars"><i></i><i></i><i></i></span><span class="l-en">High</span><span class="l-zh">高</span></span><span><span class="l-en">Multi-step work in a container. Planning, tool use, testing and recovering from errors decide the score.</span><span class="l-zh">在容器里多步操作，规划、用工具、自测、出错后恢复决定分数。</span></span></li>
+          <li><span class="meter" data-level="2"><span class="bars"><i></i><i></i><i></i></span><span class="l-en">Medium</span><span class="l-zh">中</span></span><span><span class="l-en">An agent loop helps, for example by running tests, but one good answer often suffices.</span><span class="l-zh">有 agent 循环（比如跑测试）会更好，但一次答对也常常够了。</span></span></li>
+          <li><span class="meter" data-level="1"><span class="bars"><i></i><i></i><i></i></span><span class="l-en">Low</span><span class="l-zh">低</span></span><span><span class="l-en">The harness mostly passes a question to the model and returns the answer.</span><span class="l-zh">harness 基本只是把题目转给模型，再把答案交回去。</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="l-en">DeepSeek fit</span><span class="l-zh">DeepSeek 适配</span></h3>
+        <ul>
+          <li><span class="fit" data-fit="good"><i>✓</i><span class="l-en">Runs as is</span><span class="l-zh">直接可跑</span></span><span><span class="l-en">Text and code only. Works with any OpenAI- or Anthropic-compatible model.</span><span class="l-zh">只有文本和代码，任何兼容 OpenAI 或 Anthropic 接口的模型都能跑。</span></span></li>
+          <li><span class="fit" data-fit="partial"><i>!</i><span class="l-en">Needs setup</span><span class="l-zh">需额外准备</span></span><span><span class="l-en">Extra services or keys, a GPU, an LLM judge, very long runs, or image input (Flash reads images, V4 Pro does not).</span><span class="l-zh">要外部服务或别家 key、GPU、LLM 评判、超长运行，或要输入图片（Flash 能看图，V4 Pro 不能）。</span></span></li>
+          <li><span class="fit" data-fit="poor"><i>✕</i><span class="l-en">Poor fit</span><span class="l-zh">不适合</span></span><span><span class="l-en">Needs audio or video, or a desktop the model must see and drive.</span><span class="l-zh">要音频、视频，或要模型看着图形桌面去操作。</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card matrix-wrap">
+      <p class="muted" style="font-size: var(--step--1)"><span class="l-en">Benchmarks by category and harness effect. Select a cell to filter the list.</span><span class="l-zh">按类别和 harness 影响分布。点格子可筛选下面的列表。</span></p>
+      <div class="scroll"><table class="matrix" id="matrix"></table></div>
+    </div>
+    <div class="cat-layout">
+      <div class="card rail" id="rail">
+        <div>
+          <label for="q"><span class="l-en">Search</span><span class="l-zh">搜索</span></label>
+          <input type="search" id="q" autocomplete="off">
+        </div>
+        <div>
+          <label for="cat"><span class="l-en">Category</span><span class="l-zh">类别</span></label>
+          <select id="cat"></select>
+        </div>
+        <div>
+          <span class="rl"><span class="l-en">Harness effect</span><span class="l-zh">harness 影响</span></span>
+          <div class="toggles" id="f-sens"></div>
+        </div>
+        <div>
+          <span class="rl"><span class="l-en">DeepSeek fit</span><span class="l-zh">DeepSeek 适配</span></span>
+          <div class="toggles" id="f-fit"></div>
+        </div>
+        <div>
+          <label for="sort"><span class="l-en">Order</span><span class="l-zh">排序</span></label>
+          <select id="sort"></select>
+        </div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <button type="button" class="reset" id="reset"><span class="l-en">Clear filters</span><span class="l-zh">清除筛选</span></button>
+      </div>
+      <div class="list">
+        <div class="list-head" aria-hidden="true">
+          <span><span class="l-en">Benchmark</span><span class="l-zh">Benchmark</span></span>
+          <span><span class="l-en">Tasks</span><span class="l-zh">题数</span></span>
+          <span><span class="l-en">Harness effect</span><span class="l-zh">harness 影响</span></span>
+          <span><span class="l-en">DeepSeek</span><span class="l-zh">DeepSeek</span></span>
+        </div>
+        <div class="entries" id="entries"><p class="empty"><span class="l-en">Loading the catalog…</span><span class="l-zh">正在加载目录……</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="setup">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">DeepSeek</p>
+      <h2><span class="l-en">Running DeepSeek in a harness</span><span class="l-zh">在 harness 里接入 DeepSeek</span></h2>
+      <p class="prose l-en">From DeepSeek's API documentation as of 30 Nov 2026. Check the <a href="https://api-docs.deepseek.com/quick_start/pricing">pricing page</a> before you budget a run.</p>
+      <p class="prose l-zh">以下取自 DeepSeek API 文档（2026 年 11 月 30 日）。估算预算前请再看一眼<a href="https://api-docs.deepseek.com/quick_start/pricing">官方价格页</a>。</p>
+    </div>
+    <div class="card pane">
+      <h3><span class="l-en">Models and prices</span><span class="l-zh">模型与价格</span></h3>
+      <div class="scroll">
+        <table class="data">
+          <thead><tr><th></th><th>deepseek-flash</th><th>deepseek-v4-pro</th></tr></thead>
+          <tbody>
+            <tr><th><span class="l-en">Model version</span><span class="l-zh">模型版本</span></th><td>DeepSeek-V4.1-Flash-1017</td><td>DeepSeek-V4-Pro-0813</td></tr>
+            <tr><th><span class="l-en">Context / max output</span><span class="l-zh">上下文 / 最大输出</span></th><td>1M / 384K</td><td>1M / 384K</td></tr>
+            <tr><th><span class="l-en">Image input</span><span class="l-zh">图片输入</span></th><td><span class="l-en">Yes</span><span class="l-zh">支持</span></td><td><span class="l-en">No</span><span class="l-zh">不支持</span></td></tr>
+            <tr><th><span class="l-en">Concurrency limit</span><span class="l-zh">并发上限</span></th><td>2,500</td><td>500</td></tr>
+            <tr><th><span class="l-en">Off-peak, per 1M tokens: cache hit / miss / output</span><span class="l-zh">非高峰，每百万 token：缓存命中 / 未命中 / 输出</span></th><td>$0.003 / $0.15 / $0.60</td><td>$0.022 / $0.66 / $1.98</td></tr>
+            <tr><th><span class="l-en">Peak, per 1M tokens: cache hit / miss / output</span><span class="l-zh">高峰，每百万 token：缓存命中 / 未命中 / 输出</span></th><td>$0.006 / $0.30 / $1.20</td><td>$0.044 / $1.32 / $3.96</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="l-en">Peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday, except Chinese public holidays. Every other hour is off-peak at half price. The old names <code>deepseek-v4-flash</code> and <code>deepseek-v4-flash-vision-exp</code> still work and are served by V4.1-Flash.</p>
+      <p class="l-zh">高峰时段为周一至周五 UTC 01:00–04:00 和 06:00–10:00（北京时间 09:00–12:00 和 14:00–18:00），中国法定节假日除外；其余时间半价。旧名 <code>deepseek-v4-flash</code>、<code>deepseek-v4-flash-vision-exp</code> 仍可用，实际由 V4.1-Flash 提供服务。</p>
+    </div>
+    <div class="card pane">
+      <h3><span class="l-en">Three API formats</span><span class="l-zh">三种 API 格式</span></h3>
+      <div class="scroll">
+        <table class="data">
+          <thead><tr><th><span class="l-en">Format</span><span class="l-zh">格式</span></th><th>Base URL</th><th><span class="l-en">Effort parameter</span><span class="l-zh">推理强度参数</span></th><th><span class="l-en">Used by</span><span class="l-zh">典型使用者</span></th></tr></thead>
+          <tbody>
+            <tr><td>OpenAI Chat Completions</td><td><code>https://api.deepseek.com</code></td><td><code>reasoning_effort</code></td><td><span class="l-en">LiteLLM-based agents: Terminus-2, mini-swe-agent, OpenHands, Aider</span><span class="l-zh">基于 LiteLLM 的 agent：Terminus-2、mini-swe-agent、OpenHands、Aider</span></td></tr>
+            <tr><td>Anthropic Messages</td><td><code>https://api.deepseek.com/anthropic</code></td><td><code>output_config.effort</code></td><td>Claude Code</td></tr>
+            <tr><td>OpenAI Responses</td><td><code>https://api.deepseek.com</code></td><td><code>reasoning.effort</code></td><td>Codex</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="l-en">Thinking is on by default at high effort. Requested effort maps as: minimal and low to <b>low</b>; medium, high and xhigh to <b>high</b>; max and ultra to <b>max</b>. On the Anthropic format <code>thinking.budget_tokens</code> is ignored.</p>
+      <p class="l-zh">默认开启思考，强度为 high。请求的强度这样映射：minimal、low → <b>low</b>；medium、high、xhigh → <b>high</b>；max、ultra → <b>max</b>。Anthropic 格式下 <code>thinking.budget_tokens</code> 会被忽略。</p>
+    </div>
+    <div class="setup-grid">
+      <div class="card pane">
+        <h3>Claude Code</h3>
+        <p class="l-en">Point Claude Code at the Anthropic-format endpoint and set every model variable, so subagents and background tasks stay on Flash. Names starting with <code>claude-opus</code> are mapped to deepseek-v4-pro and billed at the Pro price.</p>
+        <p class="l-zh">把 Claude Code 指到 Anthropic 格式的接口，并把所有模型变量都设上，让子 agent 和后台任务也用 Flash。以 <code>claude-opus</code> 开头的模型名会被映射到 deepseek-v4-pro，按 Pro 计价。</p>
+        <div class="code"><pre><code>export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+export ANTHROPIC_AUTH_TOKEN=&lt;DeepSeek API key&gt;
+export ANTHROPIC_MODEL='deepseek-flash[1m]'
+export ANTHROPIC_DEFAULT_OPUS_MODEL='deepseek-flash[1m]'
+export ANTHROPIC_DEFAULT_SONNET_MODEL='deepseek-flash[1m]'
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-flash
+export CLAUDE_CODE_SUBAGENT_MODEL=deepseek-flash
+export CLAUDE_CODE_EFFORT_LEVEL=low
+export CLAUDE_CODE_AUTO_COMPACT_WINDOW=786432</code></pre></div>
+        <p class="l-en">The same setup through Harbor's built-in agent. The base URL and token come from the shell; <code>--ae</code> passes the rest into the container. We used this to run Claude Code on AlgoTune and Frontier-CS, and every model call went to deepseek-flash.</p>
+        <p class="l-zh">用 Harbor 自带的 claude-code agent 也是这套配置：base URL 和 token 从当前 shell 读取，其余用 <code>--ae</code> 传进容器。我们用它在 AlgoTune 和 Frontier-CS 上跑过 Claude Code，所有模型调用都走的 deepseek-flash。</p>
+        <div class="code"><pre><code>harbor run -d &lt;dataset@version&gt; -a claude-code \
+  -m 'deepseek-flash[1m]' --effort low -k 3 \
+  --ae 'ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-flash[1m]' \
+  --ae 'ANTHROPIC_DEFAULT_SONNET_MODEL=deepseek-flash[1m]' \
+  --ae ANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-flash \
+  --ae CLAUDE_CODE_SUBAGENT_MODEL=deepseek-flash \
+  --ae CLAUDE_CODE_AUTO_COMPACT_WINDOW=786432</code></pre></div>
+      </div>
+      <div class="card pane">
+        <h3>Codex</h3>
+        <p class="l-en">Codex speaks only the Responses API, which DeepSeek serves natively. DeepSeek's setup script writes a model catalog (<code>~/.codex/models.json</code>) and the provider entry below; it needs Codex 0.164 or later and turns web search on, so switch search off for benchmark runs.</p>
+        <p class="l-zh">Codex 只支持 Responses API，DeepSeek 原生提供。DeepSeek 的安装脚本会写好模型目录（<code>~/.codex/models.json</code>）和下面的 provider 配置；需要 Codex 0.164 以上，而且默认打开联网搜索，跑 benchmark 时要关掉。</p>
+        <div class="code"><pre><code># ~/.codex/config.toml
+model = "deepseek-flash"
+model_provider = "deepseek"
+preferred_auth_method = "apikey"
+forced_login_method = "api"
+model_reasoning_effort = "low"
+model_catalog_json = "~/.codex/models.json"
+web_search = "disabled"
+
+[model_providers.deepseek]
+name = "deepseek"
+base_url = "https://api.deepseek.com/"
+wire_api = "responses"
+experimental_bearer_token = "&lt;DeepSeek API key&gt;"</code></pre></div>
+        <h3><span class="l-en">LiteLLM-based agents</span><span class="l-zh">基于 LiteLLM 的 agent</span></h3>
+        <p class="l-en">Terminus-2, mini-swe-agent, OpenHands and Aider reach models through LiteLLM, whose DeepSeek provider reads <code>DEEPSEEK_API_KEY</code>. In Harbor, Terminus-2 assumes a 1M-token window for models LiteLLM does not know.</p>
+        <p class="l-zh">Terminus-2、mini-swe-agent、OpenHands、Aider 通过 LiteLLM 调模型，LiteLLM 的 DeepSeek provider 读取 <code>DEEPSEEK_API_KEY</code>。Harbor 里的 Terminus-2 遇到 LiteLLM 不认识的模型时，按 1M token 上下文处理。</p>
+        <div class="code"><pre><code>export DEEPSEEK_API_KEY=&lt;DeepSeek API key&gt;
+harbor run -d &lt;dataset@version&gt; -a terminus-2 \
+  -m deepseek/deepseek-flash --effort low -k 3</code></pre></div>
+      </div>
+    </div>
+    <div class="setup-grid">
+      <div class="card pane">
+        <h3><span class="l-en">Compatibility notes</span><span class="l-zh">兼容性要点</span></h3>
+        <ul class="l-en">
+          <li><b>Pass reasoning back.</b> In thinking mode with tools, DeepSeek expects earlier turns' reasoning in the next request: <code>reasoning_content</code> on the OpenAI format, the whole content array with thinking blocks on the Anthropic format. If it is missing and the service cannot recover it, the request fails with HTTP 400.</li>
+          <li><b>No forced tool in thinking mode.</b> Naming a specific tool in <code>tool_choice</code> returns HTTP 400 while thinking is on.</li>
+          <li><b>Sampling settings are ignored when thinking.</b> temperature, presence_penalty and frequency_penalty have no effect; on Flash, top_p below 0.95 counts as 0.95.</li>
+          <li><b>Concurrency.</b> Flash allows 2,500 concurrent requests and V4 Pro 500. Many parallel trials, each with subagents, can reach the Pro limit.</li>
+        </ul>
+        <ul class="l-zh">
+          <li><b>推理内容要回传。</b>思考模式下用工具时，DeepSeek 要求下一次请求带上之前各轮的推理：OpenAI 格式是 <code>reasoning_content</code>，Anthropic 格式是包含 thinking 块的完整 content 数组。缺了且服务端恢复不了，就返回 HTTP 400。</li>
+          <li><b>思考模式下不能强制指定工具。</b><code>tool_choice</code> 指定某个工具会返回 HTTP 400。</li>
+          <li><b>思考模式忽略采样参数。</b>temperature、presence_penalty、frequency_penalty 不起作用；Flash 的 top_p 低于 0.95 按 0.95 算。</li>
+          <li><b>并发。</b>Flash 并发上限 2,500，V4 Pro 只有 500。并行跑很多 trial、每个还开子 agent 时，Pro 容易碰到上限。</li>
+        </ul>
+      </div>
+      <div class="card pane">
+        <h3><span class="l-en">Before a long run</span><span class="l-zh">长时间运行之前</span></h3>
+        <p class="l-en">The API is prepaid. When the balance runs out, calls fail with HTTP 402 and many harnesses simply stop. Check the balance first:</p>
+        <p class="l-zh">API 是预付费的。余额用完后调用返回 HTTP 402，很多 harness 会直接退出。开跑前先查余额：</p>
+        <div class="code"><pre><code>curl -s https://api.deepseek.com/user/balance \
+  -H "Authorization: Bearer $DEEPSEEK_API_KEY"</code></pre></div>
+        <p class="l-en">Tasks that forbid internet (<code>allow_internet = false</code>, as in DeepSWE) also block the model API. Allow just the API host for the agent, with Harbor's <code>--allow-agent-host api.deepseek.com</code> (Harbor 0.24) or DeepSWE's own runner, Pier.</p>
+        <p class="l-zh">禁止联网的题（<code>allow_internet = false</code>，比如 DeepSWE）连模型 API 也会被挡住。只给 agent 放行 API 域名：Harbor 0.24 用 <code>--allow-agent-host api.deepseek.com</code>，或者用 DeepSWE 自己的运行器 Pier。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="pitfalls">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow"><span class="l-en">Field notes</span><span class="l-zh">实战记录</span></p>
+      <h2><span class="l-en">Pitfalls we hit</span><span class="l-zh">我们踩过的坑</span></h2>
+      <p class="prose l-en">From our own Harbor runs with DeepSeek V4.1 Flash on AlgoTune, Frontier-CS and Terminal-Bench 2.1, November 2026.</p>
+      <p class="prose l-zh">来自我们 2026 年 11 月用 DeepSeek V4.1 Flash 在 Harbor 上跑 AlgoTune、Frontier-CS 和 Terminal-Bench 2.1 的经历。</p>
+    </div>
+    <div class="pits">
+      <article class="card pit">
+        <h3><span class="l-en">Agents look up the answers online</span><span class="l-zh">agent 会上网找答案</span></h3>
+        <dl class="l-en"><dt>Symptom</dt><dd>In our Frontier-CS runs, about half of the trials searched the web for the original contest problem, and some fetched its editorial or accepted code, such as a complete IOI 2025 solution. On AlgoTune, agents downloaded the task's source from the AlgoTune repository and read other models' runs on algotune.io.</dd><dt>Cause</dt><dd>Most Frontier-CS problems are adapted from public contests (Codeforces, IOI, ICPC regionals, UOJ), and both datasets let the agent reach the internet. Claude Code's WebSearch is carried out by the model API itself (DeepSeek's Anthropic endpoint answered it with real results), so a firewall on the container does not stop it.</dd><dt>Fix</dt><dd>Limit the agent phase to the model API: in each task.toml set <code>[agent] network_mode = "allowlist"</code> and <code>allowed_hosts = ["api.deepseek.com"]</code>, plus package mirrors if installs are allowed. Setup and the verifier keep their own network. Also turn off the harness's web tools (Claude Code: <code>--ak disable_web_search=true</code>). Harbor builds its egress control with the docker buildx plugin, and the Frontier-CS judge service needs <code>networks: [default]</code>, or the verifier cannot reach it. The alternative is the Harness Leaderboard's rule: keep the internet, audit trajectories, and count a trial that fetched answers as a fail.</dd></dl>
+        <dl class="l-zh"><dt>现象</dt><dd>我们跑的 Frontier-CS 里，约一半的 trial 会上网搜原题，有的直接拿到了题解或通过的代码，比如一份完整的 IOI 2025 解法。AlgoTune 上，agent 会从 AlgoTune 仓库下载任务源码，或者去 algotune.io 看其他模型的运行记录。</dd><dt>原因</dt><dd>Frontier-CS 的题大多改编自公开比赛（Codeforces、IOI、ICPC 区域赛、UOJ），而这两个数据集都允许 agent 上网。Claude Code 的 WebSearch 由模型 API 自己执行（DeepSeek 的 Anthropic 接口返回了真实的搜索结果），所以只给容器加防火墙拦不住它。</dd><dt>办法</dt><dd>把 agent 阶段的网络限制为只能访问模型 API：在每个 task.toml 里设置 <code>[agent] network_mode = "allowlist"</code> 和 <code>allowed_hosts = ["api.deepseek.com"]</code>，允许装包的话再加上包镜像；setup 和 verifier 阶段的网络不受影响。同时关掉 harness 自带的联网工具（Claude Code 用 <code>--ak disable_web_search=true</code>）。Harbor 的出网控制要用 docker 的 buildx 插件构建；Frontier-CS 的 judge 服务还要加上 <code>networks: [default]</code>，否则 verifier 连不上它。另一种做法是 Harness Leaderboard 的规则：保留联网，检查轨迹，把拿到答案的 trial 记为失败。</dd></dl>
+      </article>
+      <article class="card pit">
+        <h3><span class="l-en">An empty balance looks like a bad agent</span><span class="l-zh">余额用完，看起来像 agent 太差</span></h3>
+        <dl class="l-en"><dt>Symptom</dt><dd>Dozens of trials end within seconds, with zero model calls and a score of 0. Harbor records no error.</dd><dt>Cause</dt><dd>The balance ran out mid-run. DeepSeek answered HTTP 402 "Insufficient Balance" and the harness exited quietly.</dd><dt>Fix</dt><dd>Check <code>/user/balance</code> first, search agent logs for 402, drop those trials and run them again.</dd></dl>
+        <dl class="l-zh"><dt>现象</dt><dd>几十个 trial 几秒就结束，模型调用 0 次，得 0 分，Harbor 不报任何错。</dd><dt>原因</dt><dd>跑到一半余额用完，DeepSeek 返回 HTTP 402 "Insufficient Balance"，harness 悄悄退出。</dd><dt>办法</dt><dd>先查 <code>/user/balance</code>；在 agent 日志里搜 402，剔除这些 trial 后重跑。</dd></dl>
+      </article>
+      <article class="card pit">
+        <h3><span class="l-en"><code>nproc</code> shows the host, not the container</span><span class="l-zh">容器里 <code>nproc</code> 报的是宿主机核数</span></h3>
+        <dl class="l-en"><dt>Symptom</dt><dd>An agent starts 10 parallel experiments in a 2-CPU container. Each runs about 5× slower than it will in grading, and timed runs hit their limits.</dd><dt>Cause</dt><dd>Harbor caps CPUs with a cgroup quota (<code>cpu.max</code>), while <code>nproc</code> and Python's <code>os.cpu_count()</code> report every host core.</dd><dt>Fix</dt><dd>Read <code>/sys/fs/cgroup/cpu.max</code>, tell the agent the real number, and give every harness the same quota.</dd></dl>
+        <dl class="l-zh"><dt>现象</dt><dd>agent 在 2 核容器里同时开 10 个实验，每个比判分时慢 5 倍左右，计时的实验纷纷超时。</dd><dt>原因</dt><dd>Harbor 用 cgroup 配额（<code>cpu.max</code>）限制 CPU，而 <code>nproc</code> 和 Python 的 <code>os.cpu_count()</code> 报的是宿主机全部核数。</dd><dt>办法</dt><dd>读 <code>/sys/fs/cgroup/cpu.max</code>，把真实核数告诉 agent；所有 harness 用同样的配额。</dd></dl>
+      </article>
+      <article class="card pit">
+        <h3><span class="l-en">Harbor 0.24 rejects text in reward.json</span><span class="l-zh">Harbor 0.24 不接受带文字的 reward.json</span></h3>
+        <dl class="l-en"><dt>Symptom</dt><dd>Frontier-CS trials end with <code>VerifierOutputParseError</code>.</dd><dt>Cause</dt><dd>The dataset's evaluate.py writes its full judge result, including <code>"status": "done"</code>, to reward.json. Harbor 0.24 accepts only numbers there.</dd><dt>Fix</dt><dd>Have the verifier write the details to another file. Harbor then reads reward.txt, which holds the same score.</dd></dl>
+        <dl class="l-zh"><dt>现象</dt><dd>Frontier-CS 的 trial 以 <code>VerifierOutputParseError</code> 结束。</dd><dt>原因</dt><dd>数据集的 evaluate.py 把完整判题结果（含 <code>"status": "done"</code>）写进 reward.json，而 Harbor 0.24 只接受数字。</dd><dt>办法</dt><dd>让判分脚本把详情写到别的文件；Harbor 就会改读 reward.txt，分数一样。</dd></dl>
+      </article>
+      <article class="card pit">
+        <h3><span class="l-en">Upstream images break over time</span><span class="l-zh">上游镜像会随时间失效</span></h3>
+        <dl class="l-en"><dt>Symptom</dt><dd>The Frontier-CS judge image stopped building. Terminal-Bench trials died in setup with <code>AgentSetupTimeoutError</code>.</dd><dt>Cause</dt><dd>The judge Dockerfile runs <code>npm install -g npm@latest</code>, and npm 12 needs Node 22 while the image has Node 20. Many Terminal-Bench tasks run apt-get at setup, which fails when the Ubuntu archive is slow or down.</dd><dt>Fix</dt><dd>Pin <code>npm@10</code>. Pre-pull images, use a package mirror, and re-run infrastructure failures.</dd></dl>
+        <dl class="l-zh"><dt>现象</dt><dd>Frontier-CS 判题镜像构建失败；Terminal-Bench 的 trial 在 setup 阶段以 <code>AgentSetupTimeoutError</code> 挂掉。</dd><dt>原因</dt><dd>判题 Dockerfile 执行 <code>npm install -g npm@latest</code>，npm 12 要 Node 22，镜像里是 Node 20。很多 Terminal-Bench 题 setup 时要 apt-get，Ubuntu 源慢或宕机就失败。</dd><dt>办法</dt><dd>固定 <code>npm@10</code>；提前拉好镜像，用软件源镜像站，基础设施失败的 trial 重跑。</dd></dl>
+      </article>
+      <article class="card pit">
+        <h3><span class="l-en">The time limit decides what you measure</span><span class="l-zh">时限决定了测的是什么</span></h3>
+        <dl class="l-en"><dt>Symptom</dt><dd>With 30 minutes per Frontier-CS problem, agents worked until the limit in almost every trial. On AlgoTune they stopped by themselves after a few edits.</dd><dt>Cause</dt><dd>Open-ended problems reward more search. The official Frontier-CS v1.1 board allows up to 5 hours with judge feedback.</dd><dt>Fix</dt><dd>Report the limit next to every score. Scores at different limits are not comparable.</dd></dl>
+        <dl class="l-zh"><dt>现象</dt><dd>Frontier-CS 每题给 30 分钟，agent 几乎每次都干到时限；AlgoTune 上改几次就自己停了。</dd><dt>原因</dt><dd>开放式问题，搜得越久分越高。Frontier-CS v1.1 官方榜允许最多 5 小时，并且能拿到判题反馈。</dd><dt>办法</dt><dd>每个分数都注明时限；时限不同的分数不能直接比。</dd></dl>
+      </article>
+      <article class="card pit">
+        <h3><span class="l-en">More CPUs can change what the agent builds</span><span class="l-zh">多给 CPU 会改变 agent 写出的东西</span></h3>
+        <dl class="l-en"><dt>Symptom</dt><dd>Given 8 CPUs, an agent wrote a Frontier-CS solution that started 8 threads. In the judge every test case crashed with <code>std::system_error: Resource temporarily unavailable</code>, and the problem scored 0.</dd><dt>Cause</dt><dd>The judge runs each solution in its own sandbox with its own process and memory limits. Nothing in the agent's container shows them.</dd><dt>Fix</dt><dd>Keep the task's own CPU count when you compare with published results. If you raise it, check the judge logs for crashes like this one.</dd></dl>
+        <dl class="l-zh"><dt>现象</dt><dd>容器给了 8 核，agent 给 Frontier-CS 写了开 8 个线程的解法；在判题器里每个测试点都崩溃（<code>std::system_error: Resource temporarily unavailable</code>），整题 0 分。</dd><dt>原因</dt><dd>判题器在自己的沙箱里运行解法，有单独的进程和内存限制，agent 的容器里看不到这些限制。</dd><dt>办法</dt><dd>要和公开结果比，就用任务默认的 CPU 数；如果加了核，要检查判题日志里有没有这种崩溃。</dd></dl>
+      </article>
+      <article class="card pit">
+        <h3><span class="l-en">One attempt per task is noise</span><span class="l-zh">每题只跑一次就是噪声</span></h3>
+        <dl class="l-en"><dt>Symptom</dt><dd>On Frontier-CS the same problem scored 54 in one trial and 0 in another with nearly the same setup.</dd><dt>Cause</dt><dd>Partial-credit problems swing with one early design decision.</dd><dt>Fix</dt><dd>Three or more attempts per task, paired comparisons, and a bootstrap interval. Report it even when it covers zero.</dd></dl>
+        <dl class="l-zh"><dt>现象</dt><dd>Frontier-CS 上同一道题，几乎相同的配置，一次 54 分，另一次 0 分。</dd><dt>原因</dt><dd>按测试点给部分分的题，开头一个设计选择就能决定成败。</dd><dt>办法</dt><dd>每题 3 次以上，配对比较，算 bootstrap 区间；区间包含 0 也照实报告。</dd></dl>
+      </article>
+      <article class="card pit">
+        <h3><span class="l-en">Answers are often online</span><span class="l-zh">答案常常在网上</span></h3>
+        <dl class="l-en"><dt>Risk</dt><dd>Terminal-Bench tests and solutions are published on the web and the Harbor hub. DeepSWE fixes exist upstream.</dd><dt>Why now</dt><dd>Claude Code's web search works through DeepSeek's API, and DeepSeek's Codex setup turns search on by default.</dd><dt>Fix</dt><dd>Decide the network policy per benchmark, switch search off where it is not needed, and scan trajectories for answer lookups.</dd></dl>
+        <dl class="l-zh"><dt>风险</dt><dd>Terminal-Bench 的测试和题解在网上和 Harbor hub 上都能找到；DeepSWE 的修复在上游仓库里。</dd><dt>为什么要注意</dt><dd>Claude Code 的联网搜索通过 DeepSeek API 可以直接用；DeepSeek 给 Codex 的安装脚本默认打开搜索。</dd><dt>办法</dt><dd>每个 benchmark 定好网络策略，不需要就关掉搜索，并检查轨迹里有没有查答案。</dd></dl>
+      </article>
+      <article class="card pit">
+        <h3><span class="l-en">Verifier crashes score like wrong answers</span><span class="l-zh">判分器崩溃也记成答错</span></h3>
+        <dl class="l-en"><dt>Symptom</dt><dd>About 1 in 5 of our AlgoTune trials ended with a crashed verifier and a reward of 0.</dd><dt>Cause</dt><dd>Mostly a numba <code>cache=True</code> cache left behind by the agent's own test runs, which broke the verifier's import of the solver.</dd><dt>Fix</dt><dd>Read the verifier log of every zero before blaming the harness, and count these separately.</dd></dl>
+        <dl class="l-zh"><dt>现象</dt><dd>我们的 AlgoTune trial 里约五分之一以判分器崩溃结束，reward 为 0。</dd><dt>原因</dt><dd>多数是 agent 自测时留下的 numba <code>cache=True</code> 缓存，让判分器导入 solver 时出错。</dd><dt>办法</dt><dd>每个 0 分先看判分日志再怪 harness，这类情况单独统计。</dd></dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sources">
+  <div class="wrap src-grid">
+    <div class="head" style="align-content: start">
+      <p class="eyebrow"><span class="l-en">Sources</span><span class="l-zh">来源</span></p>
+      <h2><span class="l-en">How this page was made</span><span class="l-zh">这个页面怎么来的</span></h2>
+      <p class="prose l-en">The catalog comes from the Harbor repository (adapters at commit cf4bd00, 25 Nov 2026): each adapter's README, parity records and task templates, the Harbor registry list, and each benchmark's own paper or repository. Entries were drafted with AI assistance (Claude) and checked against those files. DeepSeek facts come from DeepSeek's API documentation and the harness scores from the Harness Leaderboard, both read on 30 Nov 2026.</p>
+      <p class="prose l-zh">目录来自 Harbor 仓库（adapter 取自 cf4bd00 提交，2026 年 11 月 25 日）：各 adapter 的 README、一致性验证记录和任务模板，Harbor registry 列表，以及各 benchmark 自己的论文或仓库。条目在 AI（Claude）协助下起草，并对照这些文件核对过。DeepSeek 的信息来自其 API 文档，harness 分数来自 Harness Leaderboard，均读取于 2026 年 11 月 30 日。</p>
+      <p class="prose l-en">Numbers change. Check the linked source before you rely on one. This page is not affiliated with DeepSeek, Harbor or any benchmark's authors.</p>
+      <p class="prose l-zh">数字会变，引用前请看原始来源。本页与 DeepSeek、Harbor 及各 benchmark 作者均无关联。</p>
+    </div>
+    <ul class="src-links">
+      <li><a href="https://harborframework.com">Harbor</a> · <a href="https://github.com/harbor-framework/harbor">GitHub</a> · <a href="https://hub.harborframework.com">Harbor hub</a></li>
+      <li><a href="https://huggingface.co/spaces/joelniklaus/harness-leaderboard">Harness Leaderboard</a> · <a href="https://huggingface.co/spaces/harness-hub/harness-lens">Harness Lens</a></li>
+      <li><a href="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek: models &amp; pricing</a></li>
+      <li><a href="https://api-docs.deepseek.com/guides/thinking_mode">DeepSeek: thinking mode</a> · <a href="https://api-docs.deepseek.com/guides/anthropic_api">Anthropic API</a> · <a href="https://api-docs.deepseek.com/guides/responses_api">Responses API</a></li>
+      <li><a href="https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code">DeepSeek + Claude Code</a> · <a href="https://api-docs.deepseek.com/quick_start/agent_integrations/codex">DeepSeek + Codex</a></li>
+      <li><a href="https://github.com/harbor-framework/terminal-bench-2-1">Terminal-Bench 2.1</a> · <a href="https://www.tbench.ai">tbench.ai</a></li>
+      <li><a href="https://deepswe.datacurve.ai/">DeepSWE</a> · <a href="https://github.com/datacurve-ai/deep-swe">GitHub</a> · <a href="https://github.com/datacurve-ai/pier">Pier</a> · <a href="https://epoch.ai/benchmarks/deepswe/review">Epoch AI review</a></li>
+      <li><a href="https://algotune.io">AlgoTune</a> · <a href="https://frontier-cs.org/v1/">Frontier-CS</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span class="l-en">Harness × DeepSeek Bench Atlas · 30 Nov 2026</span><span class="l-zh">Harness × DeepSeek 评测图谱 · 2026 年 11 月 30 日</span></div>
+</footer>
+
+<div class="tip" id="tip" hidden></div>
+
+<script type="application/json" id="hlb-data">{"version":"0.1.12","generated_at":"2026-11-30T01:23:06Z","efforts":{"low":[{"harness":"opencode","rank":1,"group":1,"macro":0.718,"ci":[0.6562,0.7798],"tb":0.7663,"deepswe":0.6697,"cost_per_trial":0.0593,"tokens_per_trial":7794000.0,"pass_all3":0.5413,"pass_any3":0.8582},{"harness":"kimi-code","rank":1,"group":1,"macro":0.7016,"ci":[0.6396,0.7636],"tb":0.7816,"deepswe":0.6216,"cost_per_trial":0.0586,"tokens_per_trial":7253000.0,"pass_all3":0.502,"pass_any3":0.8762},{"harness":"grok-build","rank":1,"group":1,"macro":0.7006,"ci":[0.638,0.7633],"tb":0.7586,"deepswe":0.6426,"cost_per_trial":0.059,"tokens_per_trial":7299000.0,"pass_all3":0.5098,"pass_any3":0.8692},{"harness":"claude-code","rank":1,"group":1,"macro":0.6947,"ci":[0.6314,0.7581],"tb":0.7318,"deepswe":0.6577,"cost_per_trial":0.0735,"tokens_per_trial":6559000.0,"pass_all3":0.5151,"pass_any3":0.8487},{"harness":"deepseek-harness","rank":1,"group":1,"macro":0.6924,"ci":[0.6288,0.756],"tb":0.7241,"deepswe":0.6607,"cost_per_trial":0.0712,"tokens_per_trial":8993000.0,"pass_all3":0.5163,"pass_any3":0.8475},{"harness":"antigravity","rank":1,"group":1,"macro":0.6893,"ci":[0.6261,0.7525],"tb":0.751,"deepswe":0.6276,"cost_per_trial":0.0659,"tokens_per_trial":8296000.0,"pass_all3":0.5073,"pass_any3":0.85},{"harness":"codex","rank":1,"group":1,"macro":0.686,"ci":[0.623,0.749],"tb":0.7625,"deepswe":0.6096,"cost_per_trial":0.0536,"tokens_per_trial":6698000.0,"pass_all3":0.4795,"pass_any3":0.8647},{"harness":"fx","rank":1,"group":1,"macro":0.6804,"ci":[0.6174,0.7435],"tb":0.7663,"deepswe":0.5946,"cost_per_trial":0.0541,"tokens_per_trial":6115000.0,"pass_all3":0.4873,"pass_any3":0.8454},{"harness":"mini-swe-agent","rank":1,"group":1,"macro":0.68,"ci":[0.6169,0.7432],"tb":0.7625,"deepswe":0.5976,"cost_per_trial":0.0648,"tokens_per_trial":7709000.0,"pass_all3":0.4585,"pass_any3":0.8729},{"harness":"pi","rank":1,"group":1,"macro":0.6765,"ci":[0.6127,0.7402],"tb":0.7433,"deepswe":0.6096,"cost_per_trial":0.0528,"tokens_per_trial":5736000.0,"pass_all3":0.4765,"pass_any3":0.8569},{"harness":"qwen-code","rank":11,"group":2,"macro":0.6658,"ci":[0.6014,0.7301],"tb":0.728,"deepswe":0.6036,"cost_per_trial":0.0607,"tokens_per_trial":6175000.0,"pass_all3":0.4868,"pass_any3":0.8307},{"harness":"oh-my-pi","rank":12,"group":3,"macro":0.609,"ci":[0.5421,0.676],"tb":0.6475,"deepswe":0.5706,"cost_per_trial":0.0556,"tokens_per_trial":6334000.0,"pass_all3":0.374,"pass_any3":0.7975},{"harness":"hermes","rank":12,"group":3,"macro":0.6051,"ci":[0.5384,0.6718],"tb":0.6667,"deepswe":0.5435,"cost_per_trial":0.053,"tokens_per_trial":6191000.0,"pass_all3":0.4183,"pass_any3":0.7819},{"harness":"openclaw","rank":12,"group":3,"macro":0.5981,"ci":[0.531,0.6652],"tb":0.6437,"deepswe":0.5526,"cost_per_trial":0.0483,"tokens_per_trial":5330000.0,"pass_all3":0.4122,"pass_any3":0.7765}],"high":[{"harness":"grok-build","rank":1,"group":1,"macro":0.7196,"ci":[0.6583,0.781],"tb":0.7816,"deepswe":0.6577,"cost_per_trial":0.075,"tokens_per_trial":9250000.0,"pass_all3":0.5405,"pass_any3":0.8692},{"harness":"deepseek-harness","rank":1,"group":1,"macro":0.7151,"ci":[0.6527,0.7774],"tb":0.7395,"deepswe":0.6907,"cost_per_trial":0.0838,"tokens_per_trial":11090000.0,"pass_all3":0.5433,"pass_any3":0.8565},{"harness":"codex","rank":1,"group":1,"macro":0.7066,"ci":[0.6442,0.769],"tb":0.7586,"deepswe":0.6547,"cost_per_trial":0.0629,"tokens_per_trial":8183000.0,"pass_all3":0.5233,"pass_any3":0.8577},{"harness":"antigravity","rank":1,"group":1,"macro":0.7013,"ci":[0.6385,0.7641],"tb":0.751,"deepswe":0.6517,"cost_per_trial":0.0806,"tokens_per_trial":10900000.0,"pass_all3":0.5598,"pass_any3":0.8475},{"harness":"claude-code","rank":1,"group":1,"macro":0.698,"ci":[0.6354,0.7607],"tb":0.7625,"deepswe":0.6336,"cost_per_trial":0.0987,"tokens_per_trial":7940000.0,"pass_all3":0.511,"pass_any3":0.8692},{"harness":"opencode","rank":1,"group":1,"macro":0.6979,"ci":[0.6349,0.7609],"tb":0.7471,"deepswe":0.6486,"cost_per_trial":0.0722,"tokens_per_trial":9869000.0,"pass_all3":0.5155,"pass_any3":0.868},{"harness":"mini-swe-agent","rank":1,"group":1,"macro":0.6909,"ci":[0.6273,0.7545],"tb":0.7241,"deepswe":0.6577,"cost_per_trial":0.0929,"tokens_per_trial":11880000.0,"pass_all3":0.5203,"pass_any3":0.8352},{"harness":"kimi-code","rank":1,"group":1,"macro":0.6896,"ci":[0.6273,0.752],"tb":0.7816,"deepswe":0.5976,"cost_per_trial":0.0738,"tokens_per_trial":9099000.0,"pass_all3":0.4955,"pass_any3":0.8782},{"harness":"pi","rank":1,"group":1,"macro":0.6842,"ci":[0.6205,0.748],"tb":0.7318,"deepswe":0.6366,"cost_per_trial":0.0667,"tokens_per_trial":7543000.0,"pass_all3":0.5048,"pass_any3":0.8307},{"harness":"fx","rank":10,"group":2,"macro":0.6724,"ci":[0.6086,0.7361],"tb":0.7471,"deepswe":0.5976,"cost_per_trial":0.0807,"tokens_per_trial":9606000.0,"pass_all3":0.4815,"pass_any3":0.8295},{"harness":"qwen-code","rank":10,"group":2,"macro":0.6599,"ci":[0.5958,0.724],"tb":0.7433,"deepswe":0.5766,"cost_per_trial":0.077,"tokens_per_trial":7637000.0,"pass_all3":0.459,"pass_any3":0.8442},{"harness":"openclaw","rank":10,"group":2,"macro":0.6444,"ci":[0.5784,0.7104],"tb":0.6552,"deepswe":0.6336,"cost_per_trial":0.0644,"tokens_per_trial":7913000.0,"pass_all3":0.4458,"pass_any3":0.8048},{"harness":"hermes","rank":10,"group":2,"macro":0.6392,"ci":[0.5731,0.7053],"tb":0.6628,"deepswe":0.6156,"cost_per_trial":0.0728,"tokens_per_trial":8770000.0,"pass_all3":0.4498,"pass_any3":0.8122},{"harness":"oh-my-pi","rank":14,"group":3,"macro":0.6203,"ci":[0.5541,0.6865],"tb":0.682,"deepswe":0.5586,"cost_per_trial":0.0776,"tokens_per_trial":8586000.0,"pass_all3":0.415,"pass_any3":0.8192}]},"names":{"claude-code":"Claude Code","codex":"Codex","pi":"Pi","opencode":"OpenCode","hermes":"Hermes Agent","mini-swe-agent":"mini-swe-agent","kimi-code":"Kimi Code","qwen-code":"Qwen Code","openclaw":"OpenClaw","oh-my-pi":"oh-my-pi","deepseek-harness":"DeepSeek Harness","grok-build":"Grok Build","fx":"fx","antigravity":"Antigravity CLI"},"versions":{"claude-code":"2.1.300","codex":"0.162.1","pi":"1.2.0","opencode":"2.2.6","hermes":"v0.22.1","mini-swe-agent":"2.4.6","kimi-code":"2.2.0","qwen-code":"0.25.2","openclaw":"2026.11.1","oh-my-pi":"18.18.3","deepseek-harness":"0.2.2-rc.1","grok-build":"1.0.77","fx":"0.0.16","antigravity":"1.5.6"}}</script>
+<script type="application/json" id="suite-data">[{"title":{"en":"Where does my harness rank?","zh":"我的 harness 排在哪？"},"text":{"en":"Run what the Harness Leaderboard runs, under its rules, and compare with 14 harnesses on DeepSeek-V4.1-Flash without running them yourself.","zh":"按 Harness Leaderboard 的规则跑同样的题，就能直接和 14 个 harness 在 DeepSeek-V4.1-Flash 上的结果比，不用自己再跑一遍。"},"items":[{"id":"terminal-bench","name":"Terminal-Bench 2.x"},{"id":"deepswe","name":"DeepSWE v1.1"}],"note":{"en":"About 600 attempts. At the board's $0.05–0.07 per attempt, about $30–45 per harness.","zh":"约 600 次尝试；按榜单每次 $0.05–0.07 计，每个 harness 约 $30–45。"}},{"title":{"en":"Can it finish long repository work?","zh":"能不能做完长链条的仓库任务？"},"text":{"en":"Real issues and features in real repositories, graded by hidden tests. Planning, code search and running tests decide the outcome.","zh":"真实仓库里的真实问题和需求，用隐藏测试判分。规划、搜代码、跑测试决定成败。"},"items":[{"id":"swebench-verified","name":"SWE-bench Verified"},{"id":"swebenchpro","name":"SWE-bench Pro"},{"id":"multi-swe-bench","name":"Multi-SWE-bench"},{"id":"swebench-multilingual","name":"SWE-bench Multilingual"},{"id":"swe-lancer-diamond","name":"SWE-Lancer Diamond"},{"id":"featurebench","name":"FeatureBench"}],"note":null},{"title":{"en":"Does it iterate: test, measure, keep the best?","zh":"会不会迭代：测、量、留最好的？"},"text":{"en":"Continuous scores with no fixed answer. They reward agents that run experiments, measure, keep the best version and manage their time. Use several attempts per task.","zh":"连续分数，没有标准答案。奖励会做实验、会测量、会保留最好版本、会安排时间的 agent。每题要多跑几次。"},"items":[{"id":"algotune","name":"AlgoTune"},{"id":"frontier-cs-algorithm","name":"Frontier-CS (Algorithmic)"},{"id":"gso","name":"GSO"},{"id":"mlgym-bench","name":"MLGym-Bench"},{"id":"codepde","name":"CodePDE"},{"id":"llm-srbench","name":"LLM-SRBench"}],"note":null},{"title":{"en":"Can it work in a terminal?","zh":"能不能在终端里干活？"},"text":{"en":"Building, configuring, debugging and operating software inside a container. Terminal-Bench 2.x is the common reference.","zh":"在容器里构建、配置、调试、运维软件。Terminal-Bench 2.x 是最常用的参照。"},"items":[{"id":"terminal-bench-pro","name":"Terminal-Bench Pro"},{"id":"devopsgym","name":"DevOps-Gym"},{"id":"compilebench","name":"CompileBench"},{"id":"openthoughts-tblite","name":"OpenThoughts-TBLite"},{"id":"otel-bench","name":"otel-bench (OpenTelemetry Benchmark)"}],"note":null},{"title":{"en":"Tool calls with a simulated user","zh":"和模拟用户对话时调用工具"},"text":{"en":"Conversational agents that call APIs on behalf of a user played by another model. Tool-call formatting and policy-following matter more than coding.","zh":"对话型 agent 代用户调用 API，用户由另一个模型扮演。工具调用格式和遵守规则比写代码更重要。"},"items":[{"id":"tau3-bench","name":"tau3-bench"},{"id":"bfcl","name":"BFCL (Berkeley Function-Calling Leaderboard)"},{"id":"crmarena","name":"CRMArena"},{"id":"gaia2","name":"GAIA2"}],"note":null},{"title":{"en":"Is the plumbing right?","zh":"接线对不对？"},"text":{"en":"Cheap, quick and only mildly harness-sensitive. Good for checking the model connection, effort setting and cost accounting before an expensive run, not for ranking harnesses.","zh":"便宜、快、对 harness 不太敏感。适合在花大钱之前检查模型连接、推理强度设置和成本统计，不适合给 harness 排名。"},"items":[{"id":"aider-polyglot","name":"Aider Polyglot Benchmark"},{"id":"livecodebench","name":"LiveCodeBench"},{"id":"humanevalfix","name":"HumanEvalFix"},{"id":"quixbugs","name":"QuixBugs"}],"note":null}]</script>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var LANG = root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  var HLB = JSON.parse(document.getElementById("hlb-data").textContent);
+  var SUITES = JSON.parse(document.getElementById("suite-data").textContent);
+  var DATA = null;
+  var BYID = {};
+  var effort = "low";
+  var state = { q: "", cat: "all", sens: {}, fit: {}, sort: "rec" };
+
+  var CATS = ["terminal", "swe", "coding", "optimization", "ml-science", "data", "security", "tool-use", "knowledge", "multimodal"];
+  var CAT = {
+    "terminal": { en: "Terminal & ops", zh: "终端与运维" },
+    "swe": { en: "Repository SWE", zh: "仓库级软件工程" },
+    "coding": { en: "Coding", zh: "代码生成与竞赛编程" },
+    "optimization": { en: "Open-ended optimization", zh: "开放式优化" },
+    "ml-science": { en: "ML & science", zh: "机器学习与科研" },
+    "data": { en: "Data & SQL", zh: "数据与 SQL" },
+    "security": { en: "Security & safety", zh: "安全" },
+    "tool-use": { en: "Tool use & web", zh: "工具调用与网页" },
+    "knowledge": { en: "Knowledge & reasoning", zh: "知识与推理问答" },
+    "multimodal": { en: "Multimodal & GUI", zh: "多模态与图形界面" }
+  };
+  var SENS = { high: { en: "High", zh: "高", n: 3 }, medium: { en: "Medium", zh: "中", n: 2 }, low: { en: "Low", zh: "低", n: 1 } };
+  var FIT = { good: { en: "Runs as is", zh: "直接可跑", g: "✓" }, partial: { en: "Needs setup", zh: "需额外准备", g: "!" }, poor: { en: "Poor fit", zh: "不适合", g: "✕" } };
+  var UI = {
+    allCats: { en: "All categories", zh: "全部类别" },
+    search: { en: "Name, keyword, dataset", zh: "名称、关键词、数据集" },
+    showing: { en: function (a, b) { return "Showing " + a + " of " + b; }, zh: function (a, b) { return "显示 " + a + " / " + b + " 个"; } },
+    none: { en: "No benchmark matches these filters.", zh: "没有符合筛选条件的 benchmark。" },
+    loadFail: { en: "The catalog file did not load. Reload the page to try again.", zh: "目录文件没有加载成功，请刷新页面重试。" },
+    tasks: { en: "tasks", zh: "题" },
+    tasksLbl: { en: "Tasks", zh: "题数" },
+    effectLbl: { en: "Harness", zh: "harness" },
+    fitLbl: { en: "DeepSeek", zh: "DeepSeek" },
+    what: { en: "What it tests", zh: "测什么" },
+    format: { en: "Task format", zh: "任务形式" },
+    scoring: { en: "Scoring", zh: "怎么判分" },
+    resources: { en: "Resources", zh: "资源与时限" },
+    hnotes: { en: "Harness notes", zh: "harness 相关" },
+    dnotes: { en: "DeepSeek notes", zh: "DeepSeek 相关" },
+    caveats: { en: "Caveats", zh: "注意" },
+    parity: { en: "Parity runs: original harness vs Harbor", zh: "一致性验证：原版 vs Harbor" },
+    run: { en: "Run it", zh: "怎么跑" },
+    links: { en: "Links", zh: "链接" },
+    dataset: { en: "Harbor dataset", zh: "Harbor 数据集" },
+    adapter: { en: "Adapter", zh: "Adapter" },
+    noReg: { en: "Not in the registry: generate the tasks with the adapter (see its README).", zh: "不在 registry 里：需要用 adapter 自己生成任务（见其 README）。" },
+    cmdNote: { en: "# Claude Code + DeepSeek Flash; set ANTHROPIC_BASE_URL and ANTHROPIC_AUTH_TOKEN first (see DeepSeek setup)", zh: "# Claude Code + DeepSeek Flash；先设置 ANTHROPIC_BASE_URL 和 ANTHROPIC_AUTH_TOKEN（见「接入 DeepSeek」）" },
+    permalink: { en: "Link to this entry", zh: "本条链接" },
+    copy: { en: "Copy", zh: "复制" },
+    copied: { en: "Copied", zh: "已复制" },
+    sortRec: { en: "Most useful for harness work first", zh: "对 harness 评测最有用的在前" },
+    sortName: { en: "Name", zh: "名称" },
+    sortTasks: { en: "Most tasks first", zh: "题数多的在前" },
+    total: { en: "Total", zh: "合计" },
+    pAgent: { en: "Agent", zh: "Agent" }, pModel: { en: "Model", zh: "模型" }, pMetric: { en: "Metric", zh: "指标" },
+    pOrig: { en: "Original", zh: "原版" }, pHarbor: { en: "Harbor", zh: "Harbor" }, pTasks: { en: "Tasks", zh: "题数" },
+    tHarness: { en: "Harness", zh: "Harness" }, tVersion: { en: "Version", zh: "版本" }, tScore: { en: "Score", zh: "得分" },
+    tCi: { en: "95% CI", zh: "95% 区间" }, tAll3: { en: "Solved 3/3", zh: "3 次全过" }, tAny3: { en: "Solved ≥1/3", zh: "至少过 1 次" },
+    tCost: { en: "Cost per attempt", zh: "每次成本" }, tied: { en: "tied for first", zh: "并列第一" }, rank: { en: "rank", zh: "第" }
+  };
+  function t(k) { var v = UI[k]; return v ? v[LANG] : k; }
+  function L(o) { if (!o) return ""; if (typeof o === "string") return o; return o[LANG] || o.en || o.zh || ""; }
+
+  function el(tag, attrs) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (!Object.prototype.hasOwnProperty.call(attrs, k) || attrs[k] == null) continue;
+      if (k === "text") e.textContent = attrs[k];
+      else if (k === "cls") e.className = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c == null || c === false) continue;
+      if (Array.isArray(c)) c.forEach(function (x) { if (x != null && x !== false) e.appendChild(typeof x === "string" ? document.createTextNode(x) : x); });
+      else e.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    }
+    return e;
+  }
+  /* Text with `code` spans, built as nodes. */
+  function rich(s) {
+    var frag = document.createDocumentFragment();
+    String(s || "").split("`").forEach(function (part, i) {
+      if (!part) return;
+      frag.appendChild(i % 2 ? el("code", { text: part }) : document.createTextNode(part));
+    });
+    return frag;
+  }
+  function pct(x) { return (100 * x).toFixed(1); }
+
+  /* ---------- language ---------- */
+  function setLang(l, save) {
+    LANG = l === "zh" ? "zh" : "en";
+    root.setAttribute("data-lang", LANG);
+    root.lang = LANG === "zh" ? "zh-CN" : "en";
+    document.title = LANG === "zh" ? "Harness × DeepSeek 评测图谱" : "Harness × DeepSeek Bench Atlas";
+    if (save) { try { localStorage.setItem("atlas-lang", LANG); } catch (e) {} }
+    document.getElementById("lang-zh").setAttribute("aria-pressed", String(LANG === "zh"));
+    document.getElementById("lang-en").setAttribute("aria-pressed", String(LANG === "en"));
+    document.getElementById("q").placeholder = t("search");
+    renderBoard();
+    renderSuites();
+    renderControls();
+    if (DATA) { renderMatrix(); renderEntries(); }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lang-set]"), function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang-set"), true); });
+  });
+
+  /* ---------- harness board chart ---------- */
+  var DMIN = 0.5, DMAX = 0.8;
+  function xp(v) { return Math.max(0, Math.min(100, 100 * (v - DMIN) / (DMAX - DMIN))); }
+  var tip = document.getElementById("tip");
+  function showTip(row, anchor, evt) {
+    tip.textContent = "";
+    var h = HLB.names[row.harness] || row.harness;
+    tip.appendChild(el("div", null, el("strong", { text: pct(row.macro) + "%" }), " ", el("span", { cls: "tip-sub", text: h + (row.group === 1 ? " · " + t("tied") : "") })));
+    tip.appendChild(el("dl", null,
+      el("dt", { text: t("tCi") }), el("dd", { text: pct(row.ci[0]) + "–" + pct(row.ci[1]) + "%" }),
+      el("dt", { text: "Terminal-Bench 2.1" }), el("dd", { text: pct(row.tb) + "%" }),
+      el("dt", { text: "DeepSWE v1.1" }), el("dd", { text: pct(row.deepswe) + "%" }),
+      el("dt", { text: t("tAll3") }), el("dd", { text: pct(row.pass_all3) + "%" }),
+      el("dt", { text: t("tCost") }), el("dd", { text: "$" + row.cost_per_trial.toFixed(3) }),
+      el("dt", { text: t("tVersion") }), el("dd", { text: HLB.versions[row.harness] || "" })));
+    tip.hidden = false;
+    var host = document.querySelector(".board").getBoundingClientRect();
+    var r = anchor.getBoundingClientRect();
+    var x = evt && evt.clientX != null ? evt.clientX : r.left + r.width / 2;
+    var left = x - host.left + 14, top = r.bottom - host.top + 6;
+    var w = tip.offsetWidth;
+    if (left + w > host.width - 8) left = Math.max(8, x - host.left - w - 14);
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+  function hideTip() { tip.hidden = true; }
+  document.querySelector(".board").appendChild(tip);
+
+  function renderBoard() {
+    var rows = HLB.efforts[effort];
+    var box = document.getElementById("bd");
+    box.textContent = "";
+    rows.forEach(function (r, i) {
+      var name = HLB.names[r.harness] || r.harness;
+      var col = r.group === 1 ? "var(--accent)" : "var(--gray-mark)";
+      var label = name + ": " + pct(r.macro) + "%, 95% CI " + pct(r.ci[0]) + "–" + pct(r.ci[1]) + "%" + (r.group === 1 ? ", " + t("tied") : "");
+      var showVal = i === 0 || i === rows.length - 1;
+      var row = el("div", { cls: "bd-row", role: "listitem", tabindex: "0", "aria-label": label },
+        el("span", { cls: "bd-name", text: name }),
+        el("span", { cls: "bd-track" },
+          el("span", { cls: "bd-ci", style: "left:" + xp(r.ci[0]) + "%;width:" + (xp(r.ci[1]) - xp(r.ci[0])) + "%;background:" + col }),
+          el("span", { cls: "bd-dot", style: "left:" + xp(r.macro) + "%;background:" + col })),
+        el("span", { cls: "bd-val", text: showVal ? pct(r.macro) + "%" : "" }));
+      row.addEventListener("pointermove", function (e) { showTip(r, row, e); });
+      row.addEventListener("pointerleave", hideTip);
+      row.addEventListener("focus", function () { showTip(r, row, null); });
+      row.addEventListener("blur", hideTip);
+      box.appendChild(row);
+    });
+    var axis = el("div", { cls: "bd-axis", "aria-hidden": "true" }, el("div"), el("div"), el("div"));
+    for (var k = 0; k <= 6; k++) {
+      var v = DMIN + k * (DMAX - DMIN) / 6;
+      axis.children[1].appendChild(el("span", { style: "left:" + (100 * k / 6) + "%", text: Math.round(v * 100) + "%" }));
+    }
+    box.appendChild(axis);
+    var tb = document.getElementById("bd-table");
+    tb.textContent = "";
+    tb.appendChild(el("thead", null, el("tr", null,
+      el("th", { text: t("tHarness") }), el("th", { text: t("tVersion") }), el("th", { cls: "r", text: t("tScore") }), el("th", { cls: "r", text: t("tCi") }),
+      el("th", { cls: "r", text: "TB 2.1" }), el("th", { cls: "r", text: "DeepSWE" }), el("th", { cls: "r", text: t("tAll3") }),
+      el("th", { cls: "r", text: t("tAny3") }), el("th", { cls: "r", text: t("tCost") }))));
+    var body = el("tbody");
+    rows.forEach(function (r) {
+      body.appendChild(el("tr", null,
+        el("td", { text: HLB.names[r.harness] || r.harness }), el("td", { text: HLB.versions[r.harness] || "" }),
+        el("td", { cls: "r", text: pct(r.macro) + "%" }), el("td", { cls: "r", text: pct(r.ci[0]) + "–" + pct(r.ci[1]) }),
+        el("td", { cls: "r", text: pct(r.tb) + "%" }), el("td", { cls: "r", text: pct(r.deepswe) + "%" }),
+        el("td", { cls: "r", text: pct(r.pass_all3) + "%" }), el("td", { cls: "r", text: pct(r.pass_any3) + "%" }),
+        el("td", { cls: "r", text: "$" + r.cost_per_trial.toFixed(3) })));
+    });
+    tb.appendChild(body);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-effort]"), function (b) {
+    b.addEventListener("click", function () {
+      effort = b.getAttribute("data-effort");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-effort]"), function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      hideTip();
+      renderBoard();
+    });
+  });
+
+  /* ---------- suites ---------- */
+  function renderSuites() {
+    var box = document.getElementById("suite-list");
+    box.textContent = "";
+    SUITES.forEach(function (s) {
+      var chips = el("div", { cls: "chips" });
+      s.items.forEach(function (it) {
+        var b = el("a", { cls: "chip", href: "#b-" + it.id, text: it.name });
+        b.addEventListener("click", function (ev) { if (!DATA) return; ev.preventDefault(); openEntry(it.id); });
+        chips.appendChild(b);
+      });
+      (s.ext || []).forEach(function (x) { chips.appendChild(el("a", { cls: "chip ext", href: x.url, target: "_blank", rel: "noopener", text: x.label })); });
+      box.appendChild(el("article", { cls: "card suite" }, el("h3", { text: L(s.title) }), el("p", { text: L(s.text) }), chips, s.note ? el("p", { cls: "muted", text: L(s.note) }) : null));
+    });
+  }
+
+  /* ---------- catalog controls ---------- */
+  function renderControls() {
+    var cat = document.getElementById("cat");
+    cat.textContent = "";
+    cat.appendChild(el("option", { value: "all", text: t("allCats") }));
+    CATS.forEach(function (c) { cat.appendChild(el("option", { value: c, text: CAT[c][LANG] })); });
+    cat.value = state.cat;
+    var fs = document.getElementById("f-sens");
+    fs.textContent = "";
+    ["high", "medium", "low"].forEach(function (k) {
+      var b = el("button", { type: "button", "aria-pressed": String(!!state.sens[k]) },
+        el("span", { cls: "meter", "data-level": String(SENS[k].n) }, el("span", { cls: "bars" }, el("i"), el("i"), el("i"))), SENS[k][LANG]);
+      b.addEventListener("click", function () { state.sens[k] = !state.sens[k]; b.setAttribute("aria-pressed", String(!!state.sens[k])); applyFilters(); renderMatrixSel(); });
+      fs.appendChild(b);
+    });
+    var ff = document.getElementById("f-fit");
+    ff.textContent = "";
+    ["good", "partial", "poor"].forEach(function (k) {
+      var b = el("button", { type: "button", "aria-pressed": String(!!state.fit[k]) },
+        el("span", { cls: "fit", "data-fit": k }, el("i", { text: FIT[k].g })), FIT[k][LANG]);
+      b.addEventListener("click", function () { state.fit[k] = !state.fit[k]; b.setAttribute("aria-pressed", String(!!state.fit[k])); applyFilters(); });
+      ff.appendChild(b);
+    });
+    var so = document.getElementById("sort");
+    so.textContent = "";
+    [["rec", "sortRec"], ["name", "sortName"], ["tasks", "sortTasks"]].forEach(function (p) { so.appendChild(el("option", { value: p[0], text: t(p[1]) })); });
+    so.value = state.sort;
+  }
+  document.getElementById("cat").addEventListener("change", function (e) { state.cat = e.target.value; applyFilters(); renderMatrixSel(); });
+  document.getElementById("sort").addEventListener("change", function (e) { state.sort = e.target.value; renderEntries(); });
+  document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value; applyFilters(); });
+  document.getElementById("reset").addEventListener("click", function () { resetFilters(); });
+  function resetFilters() {
+    state.q = ""; state.cat = "all"; state.sens = {}; state.fit = {};
+    document.getElementById("q").value = "";
+    renderControls(); applyFilters(); renderMatrixSel();
+  }
+
+  /* ---------- matrix ---------- */
+  function heat(n) { return n === 0 ? "" : n <= 2 ? "h1" : n <= 4 ? "h2" : n <= 7 ? "h3" : n <= 10 ? "h4" : "h5"; }
+  function renderMatrix() {
+    var m = document.getElementById("matrix");
+    m.textContent = "";
+    m.appendChild(el("thead", null, el("tr", null, el("th"),
+      el("th", { cls: "c", text: SENS.high[LANG] }), el("th", { cls: "c", text: SENS.medium[LANG] }), el("th", { cls: "c", text: SENS.low[LANG] }), el("th", { cls: "c", text: t("total") }))));
+    var body = el("tbody");
+    CATS.forEach(function (c) {
+      var inCat = DATA.filter(function (e) { return e.category === c; });
+      var tr = el("tr", null, el("th", { scope: "row", text: CAT[c][LANG] }));
+      ["high", "medium", "low"].forEach(function (s) {
+        var n = inCat.filter(function (e) { return e.harness_sensitivity === s; }).length;
+        var b = el("button", { type: "button", cls: heat(n), "data-cat": c, "data-sens": s, "aria-label": CAT[c][LANG] + " · " + SENS[s][LANG] + ": " + n, text: n ? String(n) : "·" });
+        b.addEventListener("click", function () {
+          state.cat = c; state.sens = {}; state.sens[s] = true; state.q = ""; state.fit = {};
+          document.getElementById("q").value = "";
+          renderControls(); applyFilters(); renderMatrixSel();
+          document.getElementById("rail").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        tr.appendChild(el("td", null, b));
+      });
+      tr.appendChild(el("td", { cls: "tot", text: String(inCat.length) }));
+      body.appendChild(tr);
+    });
+    m.appendChild(body);
+    renderMatrixSel();
+  }
+  function renderMatrixSel() {
+    var sel = Object.keys(state.sens).filter(function (k) { return state.sens[k]; });
+    Array.prototype.forEach.call(document.querySelectorAll("#matrix button"), function (b) {
+      var on = state.cat === b.getAttribute("data-cat") && sel.length === 1 && sel[0] === b.getAttribute("data-sens");
+      b.style.outline = on ? "2px solid var(--ink)" : "";
+      b.style.outlineOffset = on ? "-2px" : "";
+    });
+  }
+
+  /* ---------- entries ---------- */
+  var SR = { high: 0, medium: 1, low: 2 }, FR = { good: 0, partial: 1, poor: 2 };
+  function sorted() {
+    var a = DATA.slice();
+    if (state.sort === "name") a.sort(function (x, y) { return x.name.localeCompare(y.name); });
+    else if (state.sort === "tasks") a.sort(function (x, y) { return ((y.harbor && y.harbor.tasks) || 0) - ((x.harbor && x.harbor.tasks) || 0) || x.name.localeCompare(y.name); });
+    else a.sort(function (x, y) { return (SR[x.harness_sensitivity] * 3 + FR[x.deepseek_fit]) - (SR[y.harness_sensitivity] * 3 + FR[y.deepseek_fit]) || x.name.localeCompare(y.name); });
+    return a;
+  }
+  function meter(level) {
+    return el("span", { cls: "meter", "data-level": String(SENS[level].n), "aria-label": t("effectLbl") + ": " + SENS[level][LANG] },
+      el("span", { cls: "bars", "aria-hidden": "true" }, el("i"), el("i"), el("i")), SENS[level][LANG]);
+  }
+  function fitPill(k) { return el("span", { cls: "fit", "data-fit": k }, el("i", { "aria-hidden": "true", text: FIT[k].g }), FIT[k][LANG]); }
+  function codeBlock(text) {
+    var pre = el("pre", null, el("code", { text: text }));
+    var b = el("button", { type: "button", text: t("copy") });
+    b.addEventListener("click", function () { copyText(text, b, pre); });
+    return el("div", { cls: "code" }, pre, b);
+  }
+  function copyText(text, btn, pre) {
+    function done() { btn.textContent = t("copied"); setTimeout(function () { btn.textContent = t("copy"); }, 1500); }
+    function fallback() { var r = document.createRange(); r.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  }
+  function entryBody(e) {
+    var spec = el("dl", { cls: "spec" });
+    [["what_it_tests", "what"], ["task_format", "format"], ["scoring", "scoring"], ["resources", "resources"], ["harness_notes", "hnotes"], ["deepseek_notes", "dnotes"], ["caveats", "caveats"]].forEach(function (p) {
+      var v = L(e[p[0]]);
+      if (v) spec.appendChild(el("div", { style: "display:contents" }, el("dt", { text: t(p[1]) }), el("dd", null, rich(v))));
+    });
+    var hb = e.harbor || {};
+    var facts = el("div", { cls: "facts" });
+    if (hb.registry) facts.appendChild(el("span", null, t("dataset") + " ", el("code", { text: hb.registry })));
+    if (hb.adapter) facts.appendChild(el("span", null, t("adapter") + " ", el("a", { href: "https://github.com/harbor-framework/harbor/tree/main/adapters/" + hb.adapter, target: "_blank", rel: "noopener", text: hb.adapter })));
+    if (hb.tasks) facts.appendChild(el("span", { text: hb.tasks.toLocaleString() + " " + t("tasks") }));
+    var run = el("div", { cls: "e-run" }, el("p", { cls: "e-sub", text: t("run") }), facts);
+    if (e.run) run.appendChild(codeBlock(e.run));
+    else if (hb.registry) run.appendChild(codeBlock(t("cmdNote") + "\nharbor run -d " + hb.registry + " -a claude-code -m 'deepseek-flash[1m]' --effort low -k 3"));
+    else run.appendChild(el("p", { cls: "muted", style: "font-size: var(--step--1)", text: t("noReg") }));
+    var parts = [spec, run];
+    if (e.parity && e.parity.length) {
+      var tbl = el("table", { cls: "data" }, el("thead", null, el("tr", null,
+        el("th", { text: t("pAgent") }), el("th", { text: t("pModel") }), el("th", { text: t("pMetric") }), el("th", { cls: "r", text: t("pOrig") }), el("th", { cls: "r", text: t("pHarbor") }), el("th", { cls: "r", text: t("pTasks") }))));
+      var tb = el("tbody");
+      e.parity.forEach(function (p) {
+        tb.appendChild(el("tr", null, el("td", { text: String(p.agent || "") }), el("td", { text: String(p.model || "") }), el("td", { text: String(p.metric || "") }),
+          el("td", { cls: "r", text: String(p.original == null ? "" : p.original) }), el("td", { cls: "r", text: String(p.harbor == null ? "" : p.harbor) }), el("td", { cls: "r", text: String(p.tasks == null ? "" : p.tasks) })));
+      });
+      tbl.appendChild(tb);
+      parts.push(el("div", null, el("p", { cls: "e-sub", text: t("parity") }), el("div", { cls: "scroll" }, tbl)));
+    }
+    var links = el("div", { cls: "e-links" });
+    (e.links || []).forEach(function (l) { if (/^https?:\/\//.test(l.url || "")) links.appendChild(el("a", { href: l.url, target: "_blank", rel: "noopener", text: l.label || l.url })); });
+    links.appendChild(el("a", { href: "#b-" + e.id, text: "# " + t("permalink") }));
+    parts.push(el("div", null, el("p", { cls: "e-sub", text: t("links") }), links));
+    return el("div", { cls: "e-body" }, parts);
+  }
+  function entry(e) {
+    var hb = e.harbor || {};
+    var d = el("details", { cls: "entry", id: "b-" + e.id });
+    var sum = el("summary", null,
+      el("div", { cls: "e-title" }, el("span", { cls: "e-name", text: e.name }), el("span", { cls: "e-cat", text: CAT[e.category] ? CAT[e.category][LANG] : e.category })),
+      el("div", { cls: "e-meta" },
+        el("span", { cls: "e-tasks" }, el("span", { cls: "e-lbl", text: t("tasksLbl") }), hb.tasks ? hb.tasks.toLocaleString() : "–"),
+        el("span", { cls: "e-cell" }, el("span", { cls: "e-lbl", text: t("effectLbl") }), meter(e.harness_sensitivity)),
+        el("span", { cls: "e-cell" }, el("span", { cls: "e-lbl", text: t("fitLbl") }), fitPill(e.deepseek_fit))),
+      el("p", { cls: "e-sum" }, rich(L(e.summary))));
+    d.appendChild(sum);
+    var built = false;
+    d.addEventListener("toggle", function () { if (d.open && !built) { d.appendChild(entryBody(e)); built = true; } });
+    return d;
+  }
+  function renderEntries() {
+    var box = document.getElementById("entries");
+    var open = {};
+    Array.prototype.forEach.call(box.querySelectorAll("details[open]"), function (d) { open[d.id] = true; });
+    box.textContent = "";
+    sorted().forEach(function (e) { var d = entry(e); box.appendChild(d); if (open[d.id]) d.open = true; });
+    box.appendChild(el("p", { cls: "empty", id: "noresults", hidden: "", text: t("none") }));
+    applyFilters();
+  }
+  function hay(e) {
+    if (e._hay) return e._hay;
+    var parts = [e.id, e.name, (e.harbor || {}).registry, (e.harbor || {}).adapter, CAT[e.category] && CAT[e.category].en, CAT[e.category] && CAT[e.category].zh];
+    ["summary", "what_it_tests", "task_format"].forEach(function (k) { if (e[k]) { parts.push(e[k].en, e[k].zh); } });
+    e._hay = parts.filter(Boolean).join(" ").toLowerCase();
+    return e._hay;
+  }
+  function applyFilters() {
+    if (!DATA) return;
+    var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    var sens = Object.keys(state.sens).filter(function (k) { return state.sens[k]; });
+    var fit = Object.keys(state.fit).filter(function (k) { return state.fit[k]; });
+    var n = 0;
+    DATA.forEach(function (e) {
+      var ok = (state.cat === "all" || e.category === state.cat) &&
+        (!sens.length || sens.indexOf(e.harness_sensitivity) >= 0) &&
+        (!fit.length || fit.indexOf(e.deepseek_fit) >= 0) &&
+        terms.every(function (w) { return hay(e).indexOf(w) >= 0; });
+      var d = document.getElementById("b-" + e.id);
+      if (d) d.hidden = !ok;
+      if (ok) n++;
+    });
+    document.getElementById("count").textContent = UI.showing[LANG](n, DATA.length);
+    var nr = document.getElementById("noresults");
+    if (nr) nr.hidden = n > 0;
+  }
+  function openEntry(id) {
+    var d = document.getElementById("b-" + id);
+    if (!d) return;
+    if (d.hidden) resetFilters();
+    d.open = true;
+    d.scrollIntoView({ behavior: "smooth", block: "start" });
+    try { history.replaceState(null, "", "#b-" + id); } catch (e) { location.hash = "b-" + id; }
+  }
+  function fromHash() {
+    var h = (location.hash || "").slice(1);
+    if (h === "zh" || h === "en") { if (h !== LANG) setLang(h, true); return; }
+    if (h.indexOf("b-") === 0 && DATA) openEntry(h.slice(2));
+  }
+  window.addEventListener("hashchange", fromHash);
+
+  /* ---------- boot ---------- */
+  setLang(LANG, false);
+  fetch("catalog.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    DATA = d;
+    DATA.forEach(function (e) { BYID[e.id] = e; });
+    renderSuites(); renderMatrix(); renderEntries();
+    fromHash();
+  }).catch(function () {
+    var box = document.getElementById("entries");
+    box.textContent = "";
+    box.appendChild(el("p", { cls: "empty", text: t("loadFail") }));
+  });
+})();
+</script>

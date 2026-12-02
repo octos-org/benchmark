@@ -1,0 +1,18 @@
+== tb21-full-m-20261201-0728: 261 trials, 87 tasks
+  verdicts {'fail': 78, 'pass': 183}
+  exceptions {'AgentTimeoutError': 22, 'VerifierTimeoutError': 1}
+  octos_exit {0: 236, 137: 23, 143: 2}
+  bin sha {'c9ef2baf60c1': 261}
+  tasks with <3 scored trials: {}
+  signal-killed (137/143, no timeout): 3 [('install-windows-3.11', 1), ('rstan-to-pystan', 1), ('sam-cell-seg', 1)]
+  timeouts: 22 [('extract-moves-from-video', 3), ('make-doom-for-mips', 3), ('train-fasttext', 3), ('caffe-cifar-10', 2), ('gpt2-codegolf', 2), ('largest-eigenval', 2), ('rstan-to-pystan', 2), ('schemelike-metacircular-eval', 2), ('gcode-to-text', 1), ('path-tracing', 1)]
+  zero-call trials: 0 []
+== tb21-full-s23-20261201-0728: 261 trials, 87 tasks
+  verdicts {'pass': 197, 'fail': 64}
+  exceptions {'AgentTimeoutError': 23}
+  octos_exit {0: 238, 137: 23}
+  bin sha {'7c180d93e5d8': 261}
+  tasks with <3 scored trials: {}
+  signal-killed (137/143, no timeout): 0 []
+  timeouts: 23 [('extract-moves-from-video', 3), ('make-doom-for-mips', 3), ('train-fasttext', 3), ('caffe-cifar-10', 2), ('gpt2-codegolf', 2), ('largest-eigenval', 2), ('overfull-hbox', 2), ('compile-compcert', 1), ('feal-linear-cryptanalysis', 1), ('path-tracing', 1)]
+  zero-call trials: 0 []
