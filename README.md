@@ -39,7 +39,7 @@ The list of known Octos weaknesses these runs found, and the plan to fix them, i
   - None of the top six's leads over Octos with steps 2 and 3 is statistically significant.
   - Octos with the steps is significantly ahead of hermes and openclaw.
 - **Step 2** keeps every image on the message that first showed it, instead of swapping older images for a "read it again" note. That note caused re-read loops and was Octos's only prompt-cache breaker. It is merged as [octos#3466](https://github.com/octos-org/octos/pull/3466).
-- **Step 3** tells the model to start with the simplest approach that could work, and adds a progress note every 25 model calls. It is not merged yet.
+- **Step 3** tells the model to start with the simplest approach that could work, and adds a progress note every 25 model calls. It is merged as [octos#3662](https://github.com/octos-org/octos/pull/3662), without its unit test, which main's CI rules no longer allow to grow.
 - **Steps 2 and 3 against main:**
   - Passes rose by 5.4 points (95% interval −1.1 to +11.9).
   - Cost per trial fell 15%.
@@ -165,7 +165,7 @@ Every `*/results/<job>.csv` has one row per trial, written by [tools/export_tria
 - **Agent transcripts, tool outputs and the agents' solutions.** They hold working answers to public benchmark tasks, and agents in these very runs went looking for answers online. Publishing them would make the benchmarks easier to game.
 - **Task files and datasets.** Terminal-Bench 2.1 comes from [harbor-framework/terminal-bench-2-1](https://github.com/harbor-framework/terminal-bench-2-1) at commit `d49e28f`. AlgoTune and Frontier-CS come from Harbor's registry: `harbor datasets download algotune` and `harbor datasets download yanagiorigami/frontier-cs`.
 - **The leaderboard's per-trial data.** It is published with the Harness Leaderboard.
-- **Octos source.** It lives at [octos-org/octos](https://github.com/octos-org/octos). The workflow tool and plan step 3 are on branches that are not merged.
+- **Octos source.** It lives at [octos-org/octos](https://github.com/octos-org/octos). The workflow tool is on a branch that is not merged; plan steps 2 and 3 are in main as [#3466](https://github.com/octos-org/octos/pull/3466) and [#3662](https://github.com/octos-org/octos/pull/3662).
 
 ## License
 

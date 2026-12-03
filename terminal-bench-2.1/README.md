@@ -57,7 +57,7 @@ A local replica of the [Harness Leaderboard](https://huggingface.co/spaces/joeln
 - **Step 3: simplest approach first, plus a progress check.**
   - The system prompt gains: "Start with the simplest approach that could meet the requirements. Build elaborate tooling (search harnesses, parameter sweeps, custom frameworks) only after the direct route has failed. When a test or check reports defects, fix every reported defect before running it again."
   - Every 25 model calls, a short progress note is appended to the newest tool result. It gives calls and minutes so far, and asks the model to switch to the simplest approach if it is not converging, to fix every reported defect before checking again, and to stop once the requirements are met and verified. Appending it there keeps the prompt cache intact.
-  - Not merged yet.
+  - Merged as [octos#3662](https://github.com/octos-org/octos/pull/3662) on 2026-12-03, without its unit test. headless-terminal stays on watch (see below).
 
 ### Full round, 2026-12-01
 
