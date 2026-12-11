@@ -4,11 +4,14 @@ Controlled, same-model harness evaluation run on 2026-12-08 to 2026-12-11 using 
 
 ## Verdict: Does `octos` add value as a harness?
 
-**Yes — clearly on real multi-language engineering tasks (SWE-bench Pro), and Pareto-optimal on efficiency across both benchmarks.**
+**Yes — `octos` ranks #1 overall on CRUST-bench (C-to-safe-Rust) and is Pareto-optimal across both high-signal multi-language engineering benchmarks.**
 
+- **CRUST-bench (50 C-to-safe-Rust tasks, 0 infra across 4/5 harnesses)**: `octos` (**34/50 = 68.0%**) ranks **#1 outright**, **statistically significantly beating `claude-code` (+16.0 pp, 95% CI `[+4.0, +28.0]`), `qwen-code` (+20.0 pp, `[+8.0, +32.0]`), and `dsh` (+46.9 pp, `[+32.7, +61.2]`)**, and leading `pi` by **+8.0 pp** (`[-2.0, +18.0]`). `octos` solved 2 exclusive tasks (`utf8`, `xopt`) and shared 6 tasks solved only by `octos` + `pi`.
 - **SWE-bench Pro (42 glibc tasks scored identically across all 5 harnesses)**: `octos` (**64.3%**) **statistically significantly beats `pi` (+14.3 pp, 95% CI `[+2.4, +28.6]`) and `dsh` (+19.0 pp, 95% CI `[+2.4, +35.7]`)**, edges out `qwen-code` (+4.8 pp while using **5.3× fewer tokens**), and **statistically ties `claude-code`** (-4.8 pp, 95% CI `[-21.4, +11.9]`) while running **2.2× faster**, using **2.3× fewer tokens**, and hitting **0 timeouts** (vs `claude-code`'s 5).
 - **Where `octos` wins vs trails on SWE-bench Pro**: `octos` dominates or ties on `tutao/tutanota` (3/5 vs `pi`/`dsh`/`qwen-code` all 0/5), `element-web` (4/4), `nodebb` (3/4), and `navidrome` (3/5). It trails `claude-code` slightly on `internetarchive/openlibrary` (3/5 vs 5/5) and `ansible`/`qutebrowser`/`vuls` (1 task each); 1 of `octos`'s 15 SWE-bench Pro failures was caused by its headless retry-budget stop ([octos#4120](https://github.com/octos-org/octos/issues/4120)).
 - **Terminal-Bench 4.1 (63 CPU tasks)**: At the difficulty floor for a 35B MoE across all five harnesses (`0.0%–3.3%`: `pi` 2/61, `octos` 1/62, `dsh`/`claude-code`/`qwen-code` 0/61; all CIs span 0). Even here, `octos` had the shortest runtime (`640s`), fewest timeouts (`9` vs `pi`'s `26`), and 96.8% prompt-cache hit rate (vs `qwen-code`'s 49.3%).
+
+> **Wire-protocol note on reasoning effort**: Packet capture against the Anthropic-compatible Qwen4 gateway revealed that `octos`, `pi`, and `dsh` emit legacy `thinking: {"type":"enabled","budget_tokens":...}` without `output_config.effort` (which Qwen4 ignores, falling back to default thinking), whereas `claude-code` emits `thinking: {"type":"adaptive"}` + `output_config: {"effort":"low"}` (and cannot natively turn thinking off). Full effort-normalized `harness × effort` (`off/low/high/xhigh`) grids on SWE-bench Pro and CRUST-bench are running next to isolate effort vs harness effects cleanly.
 
 ---
 
@@ -30,7 +33,25 @@ All 42 glibc Linux tasks completed with 0 infra loss across all 5 harnesses. The
 
 ---
 
-## 2. Terminal-Bench 4.1 (`terminal-bench/terminal-bench`, 63 CPU tasks, 1 trial/task)
+## 2. CRUST-bench (`crustbench`, 50 C-to-Safe-Rust tasks, 1 trial/task)
+
+50 randomly sampled (seed=42) C-to-safe-Rust transpilation tasks evaluated in `rust:1.83-slim` containers (`128K` context window, `max_output_tokens=16384`). 0 infra errors on 4/5 harnesses (`dsh` had 1 infra error on `impcheck`).
+
+| Harness | Pass Rate (Scored) | `octos − Other` (95% CI) | Timeouts | Mean Calls | Mean Total Tokens (Cache Hit) | Mean / Median Time |
+|---|---:|---:|---:|---:|---:|---:|
+| **octos** (`571a73561`) | **34 / 50 (68.0%)** | — | 13 | 18.8 | 839K (90.9%) | 926.7s / 804.5s |
+| **pi** (`1.6.1`) | **30 / 50 (60.0%)** | +8.0 pp (`[-2.0, +18.0]`) | **5** | 18.8 | **649K** (92.4%) | **567.8s** / 386.0s |
+| **claude-code** (`2.1.336`) | **26 / 50 (52.0%)** | **+16.0 pp** (`[+4.0, +28.0]`) | 20 | 22.8 | 834K (75.2%) | 1205.5s / 1321.4s |
+| **qwen-code** (`0.29.7`) | **24 / 50 (48.0%)** | **+20.0 pp** (`[+8.0, +32.0]`) | 25 | 17.7 | 1.53M (47.4%) | 1313.4s / 1697.4s |
+| **dsh** (`0.1.1-rc.2`) | **11 / 49 (22.4%)** | **+46.9 pp** (`[+32.7, +61.2]`) | 1 | 9.2 | 284K (81.6%) | 490.1s / 347.9s |
+
+![CRUST-bench Pass Rate](charts/crust-pass-rate.png)
+![CRUST-bench Pass Rate vs Tokens](charts/crust-pass-vs-tokens.png)
+![CRUST-bench Task Heatmap](charts/crust-task-heatmap.png)
+
+---
+
+## 3. Terminal-Bench 4.1 (`terminal-bench/terminal-bench`, 63 CPU tasks, 1 trial/task)
 
 3 H100/CUDA≥13.2 GPU tasks (`fp8-rmsnorm-gemm`, `jax-speedrun-gpu`, `math-eval-grader`) were excluded on this CPU-only Docker host. `medical-claims-processing` errored identically across all 5 harnesses.
 
@@ -50,7 +71,7 @@ All 42 glibc Linux tasks completed with 0 infra loss across all 5 harnesses. The
 
 ---
 
-## 3. Historical TB 2.1 `octos` Baseline & L9 Orthogonal Parameter Scan
+## 4. Historical TB 2.1 `octos` Baseline & L9 Orthogonal Parameter Scan
 
 Before moving to TB 4.1, we ran `octos` (`aa43a81e9`) on Terminal-Bench 2.1:
 - **Full 87-task baseline**: **24 / 87 (27.6%)**, 0 infra, mean 65.2 calls, 97.6% prompt-cache hit (`data/tb21-baseline-octos.csv`).
