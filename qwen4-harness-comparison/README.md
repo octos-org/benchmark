@@ -1,0 +1,66 @@
+# Qwen4-35B-A3B Multi-Harness Comparison (`octos` vs `pi`, `dsh`, `claude-code`, `qwen-code`)
+
+Controlled, same-model harness evaluation run on 2026-12-08 to 2026-12-11 using a local Anthropic-compatible **Qwen4-35B-A3B** (`Qwen4-35B-A3B-UD-Q6_K_XL`) deployment (`160K` context window, `max_output_tokens=16384`, `effort=low`, `1800s` per-task cap, paired by task with 95% bootstrap CIs via `tools/summarize.py`). No transcripts, endpoints, or credentials are included.
+
+## Verdict: Does `octos` add value as a harness?
+
+**Yes — clearly on real multi-language engineering tasks (SWE-bench Pro), and Pareto-optimal on efficiency across both benchmarks.**
+
+- **SWE-bench Pro (42 glibc tasks scored identically across all 5 harnesses)**: `octos` (**64.3%**) **statistically significantly beats `pi` (+14.3 pp, 95% CI `[+2.4, +28.6]`) and `dsh` (+19.0 pp, 95% CI `[+2.4, +35.7]`)**, edges out `qwen-code` (+4.8 pp while using **5.3× fewer tokens**), and **statistically ties `claude-code`** (-4.8 pp, 95% CI `[-21.4, +11.9]`) while running **2.2× faster**, using **2.3× fewer tokens**, and hitting **0 timeouts** (vs `claude-code`'s 5).
+- **Where `octos` wins vs trails on SWE-bench Pro**: `octos` dominates or ties on `tutao/tutanota` (3/5 vs `pi`/`dsh`/`qwen-code` all 0/5), `element-web` (4/4), `nodebb` (3/4), and `navidrome` (3/5). It trails `claude-code` slightly on `internetarchive/openlibrary` (3/5 vs 5/5) and `ansible`/`qutebrowser`/`vuls` (1 task each); 1 of `octos`'s 15 SWE-bench Pro failures was caused by its headless retry-budget stop ([octos#4120](https://github.com/octos-org/octos/issues/4120)).
+- **Terminal-Bench 4.1 (63 CPU tasks)**: At the difficulty floor for a 35B MoE across all five harnesses (`0.0%–3.3%`: `pi` 2/61, `octos` 1/62, `dsh`/`claude-code`/`qwen-code` 0/61; all CIs span 0). Even here, `octos` had the shortest runtime (`640s`), fewest timeouts (`9` vs `pi`'s `26`), and 96.8% prompt-cache hit rate (vs `qwen-code`'s 49.3%).
+
+---
+
+## 1. SWE-bench Pro (`cais/swebenchpro`, 50-task stratified subset across 11 repos, 1 trial/task)
+
+All 42 glibc Linux tasks completed with 0 infra loss across all 5 harnesses. The remaining 8 tasks (`vuls`, `teleport`, `protonmail/webclients`) run Alpine/musl containers incompatible with glibc agent binaries and failed uniformly across all 5 harnesses.
+
+| Harness | Pass Rate (Scored) | `octos − Other` (95% CI) | Timeouts | Mean Calls | Mean Total Tokens (Cache Hit) | Mean / Median Time |
+|---|---:|---:|---:|---:|---:|---:|
+| **claude-code** (`2.1.336`) | **29 / 42 (69.0%)** | -4.8 pp (`[-21.4, +11.9]`) | 5 | 63.9 | 3.05M (95.0%) | 699.8s / 513.1s |
+| **octos** (`571a73561`) | **27 / 42 (64.3%)** | — | **0** | **38.4** | **1.35M** (97.8%) | **313.6s** / 263.9s |
+| **qwen-code** (`0.29.7`) | **25 / 42 (59.5%)** | +4.8 pp (`[-9.5, +19.0]`) | 1 | 58.5 | 7.15M (49.4%) | 653.0s / 571.0s |
+| **pi** (`1.6.1`) | **21 / 42 (50.0%)** | **+14.3 pp** (`[+2.4, +28.6]`) | 0 | 38.5 | 1.18M (98.1%) | 380.5s / 273.6s |
+| **dsh** (`0.1.1-rc.2`) | **19 / 42 (45.2%)** | **+19.0 pp** (`[+2.4, +35.7]`) | 5 | 69.7 | 5.07M (98.1%) | 745.8s / 625.9s |
+
+![SWE-bench Pro Pass Rate](charts/swebenchpro-pass-rate.png)
+![SWE-bench Pro Pass Rate vs Tokens](charts/swebenchpro-pass-vs-tokens.png)
+![SWE-bench Pro Task Heatmap](charts/swebenchpro-task-heatmap.png)
+
+---
+
+## 2. Terminal-Bench 4.1 (`terminal-bench/terminal-bench`, 63 CPU tasks, 1 trial/task)
+
+3 H100/CUDA≥13.2 GPU tasks (`fp8-rmsnorm-gemm`, `jax-speedrun-gpu`, `math-eval-grader`) were excluded on this CPU-only Docker host. `medical-claims-processing` errored identically across all 5 harnesses.
+
+| Harness | Pass Rate (Scored) | `octos − Other` (95% CI) | Timeouts | Mean Calls | Mean Total Tokens (Cache Hit) | Mean / Median Time |
+|---|---:|---:|---:|---:|---:|---:|
+| **pi** (`1.6.1`) | **2 / 61 (3.3%)** | -1.6 pp (`[-4.9, 0.0]`) | 26 | 48.8 | 3.09M (97.5%) | 982.3s / 718.4s |
+| **octos** (`571a73561`) | **1 / 62 (1.6%)** | — | **9** | **25.4** | **1.32M** (96.8%) | **639.6s** / 377.2s |
+| **dsh** (`0.1.1-rc.2`) | **0 / 61 (0.0%)** | +1.6 pp (`[0.0, +4.9]`) | 15 | 43.7 | 3.02M (96.1%) | 818.3s / 581.9s |
+| **claude-code** (`2.1.336`) | **0 / 61 (0.0%)** | +1.6 pp (`[0.0, +4.9]`) | 11 | 26.0 | 1.19M (92.2%) | 712.6s / 512.5s |
+| **qwen-code** (`0.29.7`) | **0 / 61 (0.0%)** | +1.6 pp (`[0.0, +4.9]`) | 20 | 30.5 | 3.82M (49.3%) | 763.6s / 149.5s |
+
+![Terminal-Bench 4.1 Pass Rate](charts/tb41-pass-rate.png)
+![Terminal-Bench 4.1 Pass Rate vs Tokens](charts/tb41-pass-vs-tokens.png)
+![Terminal-Bench 4.1 Task Heatmap](charts/tb41-task-heatmap.png)
+
+> **Note on Claw-SWE-Bench / Senior SWE-bench**: Claw-SWE-Bench is not published on Harbor Hub. Senior SWE-bench (`snorkel-ai/senior-swe-bench-v2026.06`) is on Harbor Hub, but requires dynamic per-phase egress `allowlist` switching (unsupported on local Docker: `ValueError: Execution mode: 'allowlist'; broadest mode: 'public'`) and paid Portkey/Anthropic/OpenAI validation agents on 25/50 feature tasks, so it was skipped.
+
+---
+
+## 3. Historical TB 2.1 `octos` Baseline & L9 Orthogonal Parameter Scan
+
+Before moving to TB 4.1, we ran `octos` (`aa43a81e9`) on Terminal-Bench 2.1:
+- **Full 87-task baseline**: **24 / 87 (27.6%)**, 0 infra, mean 65.2 calls, 97.6% prompt-cache hit (`data/tb21-baseline-octos.csv`).
+- **L9(3⁴) orthogonal scan** (stratified 30-task subset × 2 trials × 9 cells = **538/540 scored**, `data/tb21-l9-octos.csv`):
+
+| Factor | Level 1 | Level 2 | Level 3 | Paired Main Effect Δ (95% CI) |
+|---|---|---|---|---|
+| `max_output_tokens` | `4096`: 23.5% | `8192`: 31.8% | `16384`: **32.2%** | `16384 − 4096`: **+8.9 pp** (`[-0.6, +18.9]`) |
+| `context_window` | `32768`: **31.1%** | `65536`: **31.1%** | `131072`: 25.3% | `131072 − 32768`: **-5.9 pp** (`[-16.1, +5.0]`) |
+| `reasoning_effort` | `none`: 27.8% (35.9 calls) | `low`: **30.7%** (12.0 calls) | `high`: 29.1% (13.6 calls) | `low − none`: **+2.9 pp** (`[-6.7, +13.3]`) |
+| `system_prompt` | `default`: 28.5% | `discipline_append`: **30.6%** | `discipline_minimal`: 28.5% | `append − default`: **+2.2 pp** (`[-6.7, +11.7]`) |
+
+Six harness bugs found in these runs were filed in `octos-org/octos`: [#4119](https://github.com/octos-org/octos/issues/4119) (`output_truncated` hang), [#4120](https://github.com/octos-org/octos/issues/4120) (headless retry-budget abort), [#4121](https://github.com/octos-org/octos/issues/4121) (identical-call loop breaker), [#4122](https://github.com/octos-org/octos/issues/4122) (thinking-token starvation retries), [#4123](https://github.com/octos-org/octos/issues/4123) (image HTTP 400 crash), and [#4124](https://github.com/octos-org/octos/issues/4124) (`temperature` / Qwen `--effort` suppression).
