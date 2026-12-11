@@ -31,6 +31,19 @@ All 42 glibc Linux tasks completed with 0 infra loss across all 5 harnesses. The
 ![SWE-bench Pro Pass Rate vs Tokens](charts/swebenchpro-pass-vs-tokens.png)
 ![SWE-bench Pro Task Heatmap](charts/swebenchpro-task-heatmap.png)
 
+### 1a. `octos v3-slim` (13,977 LOC) vs Legacy 490K `octos` Paired Acceptance (30 glibc tasks)
+
+Paired evaluation on the 30-task verified glibc subset (`data/swebenchpro-octos-v3-slim-{low,high}.csv`) using the 6-crate `v3-slim` rewrite (`5bda0160d`, 2.85% of legacy codebase size, 0 infra errors, effort-normalized via `output_config.effort`):
+
+| Engine | Codebase Size | Effort | Pass Rate (30 tasks) | `v3 − Legacy` (95% CI) | Timeouts | Mean Calls | Mean Tokens (Cache Hit) |
+|---|---:|---|---:|---:|---:|---:|---:|
+| **Legacy `octos`** (`571a73561`) | ~490K LOC | default (`high`*) | **21 / 30 (70.0%)** | — | 0 | 40.6 | 1.42M (97.9%) |
+| **`octos v3-slim`** (`5bda0160d`) | **13,977 LOC (2.85%)** | **`high`** | **21 / 30 (70.0%)** | **0.0 pp** (`[-13.3, +13.3]`) | 2 | 49.7 | 1.67M (94.4%) |
+| **`octos v3-slim`** (`5bda0160d`) | **13,977 LOC (2.85%)** | **`low`** | **20 / 30 (66.7%)** | -3.3 pp (`[-20.0, +13.3]`) | 1 | 45.0 | **1.26M** (94.0%) |
+
+- **`v3-slim` ties the 490K monolith dead even at `high` (21/30)** and uses **11.5% fewer tokens at `low` (1.26M vs 1.42M)** while solving 2–3 hard tasks that legacy failed (`vuls-8d5ea98e`, `tutanota-fbdb72a2`, plus `nodebb-18c45b44` at `low`).
+- **Two actionable findings surfaced**: (1) `navidrome-1e96b858` (`low`) exited on turn 1 (`EndTurn`, 0 tool calls, `"I'll start by exploring..."`) — fixing premature 0-tool exit brings `low` to 21/30; (2) `octos-llm` only marks `system[0]` with `cache_control: ephemeral` (no trailing-message breakpoint), lowering cache hit from 97.9% to 94.0–94.4% and wiping cache after compaction on `ansible-1b70260d`.
+
 ---
 
 ## 2. CRUST-bench (`crustbench`, 50 C-to-Safe-Rust tasks, 1 trial/task)
