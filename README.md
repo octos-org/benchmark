@@ -6,6 +6,8 @@ Same-model benchmark runs of [Octos](https://github.com/octos-org/octos) on Deep
 - **Frontier-CS and AlgoTune,** with Claude Code run on the same model, the same tasks and the same machine.
 - **A/B tests of Octos changes:** a workflow tool that runs many jobs in parallel, an image-handling fix, and a progress check.
 
+`octos --minimal`, the small four-tool entry point, is compared with pi in [octos-minimal/](octos-minimal/), on other models and dates; that folder is updated as runs finish.
+
 The repository holds numbers and code: one CSV row per trial (about 2,300 trials), the scripts that ran and scored them, and the reports. Agent transcripts and the solutions agents wrote are left out; see [What is not here](#what-is-not-here).
 
 The list of known Octos weaknesses these runs found, and the plan to fix them, is in [docs/octos-performance-gaps.md](docs/octos-performance-gaps.md).
@@ -121,6 +123,7 @@ algotune/                  launchers, report and answer-caching scripts, per-tri
 tools/                     shared scripts: per-trial export, headline summary, harness comparison,
                            offline datasets, web-use audits, lost-trial listing
 atlas/                     a bilingual catalog of 99 benchmarks that can compare agent harnesses
+octos-minimal/             octos --minimal against pi on the same model and tasks
 ```
 
 ## Per-trial CSV columns
