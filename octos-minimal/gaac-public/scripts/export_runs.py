@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Turn the GAAC runner's summary.json files (one per task and arm) into one CSV row per run,
-adding the practice grader's score when there is one.
+adding the grading service's score when there is one.
 
 usage: python3 -I export_runs.py OUT.csv GRADES.jsonl ARM=WORKDIR [ARM=WORKDIR ...]
 
 WORKDIR/<task>/r1/summary.json is the runner output for that task; the last attempt is used.
-GRADES.jsonl: the practice grader's results, one object per submission, with "summary" (the
+GRADES.jsonl: the grading service's results, one object per submission, with "summary" (the
 summary.json path, .../<arm>/<task>/r1/summary.json), "quality_score" and, if the grader refused
-the upload, "rejected". The last line for a run wins.
+the upload, a "rejected" key. The last line for a run wins.
 Only counted fields are copied; task text, agent output and request bodies are not read.
 """
 import csv, glob, json, os, sys
@@ -20,7 +20,7 @@ grades = {}
 for line in open(sys.argv[2]):
     g = json.loads(line)
     arm, task = g["summary"].split(os.sep)[-4:-2]
-    grades[(arm, task)] = {"score": g.get("quality_score"), "note": "upload rejected" if g.get("rejected") else ""}
+    grades[(arm, task)] = {"score": g.get("quality_score"), "note": "upload refused" if g.get("rejected") else ""}
 
 with open(sys.argv[1], "w", newline="") as f:
     w = csv.DictWriter(f, COLS); w.writeheader()
