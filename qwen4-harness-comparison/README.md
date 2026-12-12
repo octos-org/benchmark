@@ -74,6 +74,22 @@ Balanced Taguchi L9(3³) scan on the same 30 glibc tasks (`128K` context, `max_o
 ![CRUST-bench Pass Rate vs Tokens](charts/crust-pass-vs-tokens.png)
 ![CRUST-bench Task Heatmap](charts/crust-task-heatmap.png)
 
+### 2a. CRUST-bench Harness × Effort (4×4) Orthogonal Comparison (30 tasks, effort-normalized)
+
+Full factorial evaluation across all 4 Qwen4 reasoning effort levels (`off / low / high / xhigh` normalized via `output_config.effort`, `128K` context, `16K` max output, `data/crust-eff-*.csv`):
+
+| Harness | `off` (Best for All 4!) | `low` | `high` | `xhigh` | Best-vs-Best `octos − Other` (95% CI) |
+|---|---:|---:|---:|---:|---:|
+| **octos** | **24/30 (80.0%)** · 2.54M · **373s** · 1 to | 20/30 (66.7%) · 0.74M · 778s | 20/30 (66.7%) · 0.85M · 726s | 11/30 (36.7%) · 0.74M · 1385s | — |
+| **pi** | **24/30 (80.0%)** · 2.40M · 450s · 3 to | 22/30 (73.3%) · 0.87M · 378s | 21/29 (72.4%) · 0.81M · 324s | 13/29 (44.8%) · 0.80M · 555s | `0.0 pp` (`[-10.0, +10.0]`, `octos` 21% faster) |
+| **claude-code** | **23/30 (76.7%)** · 6.87M · 858s · 8 to | 17/30 (56.7%) · 0.87M · 1238s | 13/30 (43.3%) · 0.81M · 899s | 15/29 (51.7%) · 1.28M · 1007s | `+3.3 pp` (`[-10.0, +16.7]`, `octos` 2.3× faster, 2.7× fewer tok) |
+| **dsh** | **22/30 (73.3%)** · 10.19M · 990s · 8 to | 13/29 (44.8%) · 0.39M · 324s | 10/29 (34.5%) · 0.26M · 338s | 8/29 (27.6%) · 0.31M · 340s | `+6.7 pp` (`[-6.7, +20.0]`, `octos` 2.7× faster, 4.0× fewer tok) |
+
+- **Optimal effort per harness**: **All 4 harnesses peak at `off`** on compiler-guided C→Rust transpilation (`80.0% / 80.0% / 76.7% / 73.3%`), while `xhigh` collapses pass rate across every harness (`-25 pp` to `-46 pp`) by burning the 1800s budget in thinking tokens instead of fast `cargo test` iterations. (By contrast, on SWE-bench Pro bug-fixing, `octos` L9 showed `high` beats `off` by +8.9 pp and cuts calls by 2.5× — demonstrating that **optimal reasoning effort is task-regime dependent**.)
+- **Best-vs-Best & Matched-effort**: At each harness's own optimal effort (`off`), `octos` (**80.0%, 373s, 1 timeout**) ties #1 with `pi` (`80.0%`, 21% faster with 3× fewer timeouts) and outperforms `claude-code` (+3.3 pp, 2.7× fewer tokens) and `dsh` (+6.7 pp, 4.0× fewer tokens). At matched `high`, `octos` significantly beats `claude-code` (+23.3 pp, `[+10.0, +40.0]`) and `dsh` (+34.5 pp, `[+17.2, +51.7]`).
+
+![CRUST-bench Harness x Effort](charts/crust-harness-x-effort.png)
+
 ---
 
 ## 3. Terminal-Bench 4.1 (`terminal-bench/terminal-bench`, 63 CPU tasks, 1 trial/task)
