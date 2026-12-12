@@ -9,6 +9,7 @@ Results are added here as each run finishes. Every result comes with its per-run
 | Folder | What | Model | Status |
 |---|---|---|---|
 | [gaac-5x5/](gaac-5x5/) | minimal and pi, 5 tasks × 5 runs, scored by the GAAC competition runner | Kimi K3.1 Pro | done, 2026-12-11 |
+| [gaac-public/](gaac-public/) | minimal and pi on the GAAC public debugging set, 12 tasks × 1 run | Qwen4-35B-A3B | done, 2026-12-11 |
 
 ## Runs in progress
 
@@ -16,7 +17,7 @@ These are not reported yet; they will be added when complete.
 
 - **Terminal-Bench 4.1,** the 63 CPU tasks, minimal and pi, one run each.
 - **SWE-bench Verified,** 500 tasks, minimal and pi, scored by the official harness.
-- **GAAC public debugging tasks, Aider Polyglot (225 exercises) and LiveCodeBench release_v6,** minimal and pi. Polyglot runs with the exercise source and tests moved out of the agent's reach, after earlier runs showed that an agent could read the hidden tests and reference solutions.
+- **Aider Polyglot (225 exercises) and LiveCodeBench release_v6,** minimal and pi. Polyglot runs with the exercise source and tests moved out of the agent's reach, after earlier runs showed that an agent could read the hidden tests and reference solutions.
 
 ## Rules these runs follow
 
