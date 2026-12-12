@@ -60,6 +60,19 @@ Balanced Taguchi L9(3³) scan on the same 30 glibc tasks (`128K` context, `max_o
 
 ![SWE-bench Pro Octos L9 Main Effects](charts/swebenchpro-l9pt-main-effects.png)
 
+### 1c. Context Compaction A (`trim`) vs B (`summary`) on `octos 3.0.0 next` (`9434097bf`, 120 trials, 0 infra)
+
+Paired evaluation of default `trim` vs `OCTOS_COMPACTION=summary` (#4222/#4223) on `swebenchpro-glibc30` (`effort=high`, `max_output_tokens=16384`, `data/swebenchpro-next-9434097bf-cw{64k,128k}-{trim,summary}.csv`). Total tokens reconcile both `LLM response received` and `Context compacted` calls against `octos.json` ground-truth `usage` (zero summary-call undercounting):
+
+| Context Window | Mode | All 30 Tasks | Compacted Tasks (`comp > 0`) | Total Compactions | Post-Compaction Cache Hit | Overall Cache Hit | Ground-Truth Total Tokens | Timeouts |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **64K** (stress) | **A (`trim`)** | 19 / 30 (63.3%) | 5 / 13 (38.5%) | **301** (23.2×/task) | 72.0% | 81.7% | 1.70M | 3 |
+| **64K** (stress) | **B (`summary`)** | 17 / 30 (56.7%) | **6 / 13 (46.2%, +7.7 pp)** | **25** (1.9×/task, **-12×**) | **95.0% (+23.0 pp)** | **95.2%** | **1.38M (-18.5%)** | **1** |
+| **128K** (default) | **A (`trim`)** | **22 / 30 (73.3%)** | 0 / 0 | 0 | — | 94.5% | **1.71M** | **0** |
+| **128K** (default) | **B (`summary`)** | 19 / 30 (63.3%) | 1 / 2 (50.0%) | 2 | **96.9%** | 94.9% | 2.04M | **0** |
+
+- **Key mechanism**: At 128K, compaction barely triggers (`0–2/30` tasks), and `next @ 9434097bf` again achieves **22/30 (73.3%) with 0 timeouts**. Under 64K pressure (`13/30` tasks compacted in each arm), `trim`'s narrow hysteresis (51K→44K, freeing only ~7K) causes **25–40 back-to-back sawtooth trims** on long tasks (`301` total), shredding post-compaction prefix cache to **72.0%**. `summary` frees ~35K in one shot (48.7K→13.9K), slashing compactions 12×, keeping post-compaction cache hit at **95.0% (+23.0 pp)**, cutting total tokens by **18.5%** even after counting every summary & fallback-summary call, and winning **+7.7 pp** on compacted tasks.
+
 ---
 
 ## 2. CRUST-bench (`crustbench`, 50 C-to-Safe-Rust tasks, 1 trial/task)
