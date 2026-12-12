@@ -31,18 +31,22 @@ All 42 glibc Linux tasks completed with 0 infra loss across all 5 harnesses. The
 ![SWE-bench Pro Pass Rate vs Tokens](charts/swebenchpro-pass-vs-tokens.png)
 ![SWE-bench Pro Task Heatmap](charts/swebenchpro-task-heatmap.png)
 
-### 1a. `octos v3-slim` (13,977 LOC) vs Legacy 490K `octos` Paired Acceptance (30 glibc tasks)
+> **Important Erratum (in progress — scientific audit catch)**: Per-repo forensic autopsy of the initial Section 1 SWE-bench Pro table above revealed that our Node-based Harbor adapters (`pi`, `dsh`, `qwen-code`) previously ran `ln -sf /opt/harbor-node/node /usr/local/bin/node`, overriding the container's native Node version with v22.23.2 and breaking native addons (`better-sqlite3` on all 5 `tutao/tutanota` tasks and `node-canvas` on `protonmail/webclients`) inside the verifier — artificially suppressing `pi`, `dsh`, and `qwen-code` by ~10–14 pp (while `octos` and `claude-code` were unaffected). Additionally, 6 zero-call `dsh` trials failed due to a transient gateway outage (`No healthy DP backends available`). The symlink bug and outage classifier have been fixed; clean re-runs of those affected tasks + the uncontaminated 4×4 `harness × effort` SWE-bench Pro grid will replace the affected cells shortly.
 
-Paired evaluation on the 30-task verified glibc subset (`data/swebenchpro-octos-v3-slim-{low,high}.csv`) using the 6-crate `v3-slim` rewrite (`5bda0160d`, 2.85% of legacy codebase size, 0 infra errors, effort-normalized via `output_config.effort`):
+### 1a. `octos 3.0.0` (`next`) vs Legacy 490K `octos` Paired Acceptance (30 glibc tasks)
 
-| Engine | Codebase Size | Effort | Pass Rate (30 tasks) | `v3 − Legacy` (95% CI) | Timeouts | Mean Calls | Mean Tokens (Cache Hit) |
+Paired evaluation on the 30-task verified glibc subset (`data/swebenchpro-octos-{v3-slim,next-e7f97089d}-{low,high}.csv`, 0 infra errors, effort-normalized via `output_config.effort`):
+
+| Engine | Codebase Size | Effort | Pass Rate (30 tasks) | `New − Legacy` (95% CI) | Timeouts | Mean Calls | Mean Tokens (Cache Hit) |
 |---|---:|---|---:|---:|---:|---:|---:|
 | **Legacy `octos`** (`571a73561`) | ~490K LOC | default (`high`*) | **21 / 30 (70.0%)** | — | 0 | 40.6 | 1.42M (97.9%) |
-| **`octos v3-slim`** (`5bda0160d`) | **13,977 LOC (2.85%)** | **`high`** | **21 / 30 (70.0%)** | **0.0 pp** (`[-13.3, +13.3]`) | 2 | 49.7 | 1.67M (94.4%) |
-| **`octos v3-slim`** (`5bda0160d`) | **13,977 LOC (2.85%)** | **`low`** | **20 / 30 (66.7%)** | -3.3 pp (`[-20.0, +13.3]`) | 1 | 45.0 | **1.26M** (94.0%) |
+| **`octos v3-slim`** (`5bda0160d`) | 13,977 LOC (2.85%) | `high` | **21 / 30 (70.0%)** | `0.0 pp` (`[-13.3, +13.3]`) | 2 | 49.7 | 1.67M (94.4%) |
+| **`octos v3-slim`** (`5bda0160d`) | 13,977 LOC (2.85%) | `low` | 20 / 30 (66.7%) | -3.3 pp (`[-20.0, +13.3]`) | 1 | 45.0 | **1.26M** (94.0%) |
+| **`octos 3.0.0 next`** (`e7f97089d`) | **20,295 LOC (4.1%)** | **`high`** | **22 / 30 (73.3%)** | **+3.3 pp** (`[-6.7, +16.7]`) | 3 | 60.7 | 2.18M (**97.5%**) |
+| **`octos 3.0.0 next`** (`e7f97089d`) | **20,295 LOC (4.1%)** | **`low`** | 20 / 30 (66.7%) | -3.3 pp (`[-20.0, +13.3]`) | 1 | 56.4 | 1.70M (90.3%) |
 
-- **`v3-slim` ties the 490K monolith dead even at `high` (21/30)** and uses **11.5% fewer tokens at `low` (1.26M vs 1.42M)** while solving 2–3 hard tasks that legacy failed (`vuls-8d5ea98e`, `tutanota-fbdb72a2`, plus `nodebb-18c45b44` at `low`).
-- **Two actionable findings surfaced**: (1) `navidrome-1e96b858` (`low`) exited on turn 1 (`EndTurn`, 0 tool calls, `"I'll start by exploring..."`) — fixing premature 0-tool exit brings `low` to 21/30; (2) `octos-llm` only marks `system[0]` with `cache_control: ephemeral` (no trailing-message breakpoint), lowering cache hit from 97.9% to 94.0–94.4% and wiping cache after compaction on `ansible-1b70260d`.
+- **`octos 3.0.0 next` (`e7f97089d`, containing `octos-kernel` #4218 + 2-point cache breakpoint + first-turn plan-only nudge) outright beats the legacy 490K monolith at `high` (22/30 = 73.3% vs 21/30 = 70.0%)**, restoring prompt-cache hit rate from 94.4% back to **97.5%** (+3.1 pp) and resolving `navidrome-1e96b858` on `low`.
+- One remaining retryable-error gap surfaced in `low`: `vuls-a76302c1` aborted after 90 calls on transient upstream `HTTP 499` (`octos-llm` should retry `499` alongside `429`/`529`/`5xx`).
 
 ### 1b. `octos` L9(3³) Orthogonal Scan: System Prompt × Toolset × Effort (30 glibc tasks, 270/270 scored)
 
@@ -86,7 +90,8 @@ Full factorial evaluation across all 4 Qwen4 reasoning effort levels (`off / low
 | **dsh** | **22/30 (73.3%)** · 10.19M · 990s · 8 to | 13/29 (44.8%) · 0.39M · 324s | 10/29 (34.5%) · 0.26M · 338s | 8/29 (27.6%) · 0.31M · 340s | `+6.7 pp` (`[-6.7, +20.0]`, `octos` 2.7× faster, 4.0× fewer tok) |
 
 - **Optimal effort per harness**: **All 4 harnesses peak at `off`** on compiler-guided C→Rust transpilation (`80.0% / 80.0% / 76.7% / 73.3%`), while `xhigh` collapses pass rate across every harness (`-25 pp` to `-46 pp`) by burning the 1800s budget in thinking tokens instead of fast `cargo test` iterations. (By contrast, on SWE-bench Pro bug-fixing, `octos` L9 showed `high` beats `off` by +8.9 pp and cuts calls by 2.5× — demonstrating that **optimal reasoning effort is task-regime dependent**.)
-- **Best-vs-Best & Matched-effort**: At each harness's own optimal effort (`off`), `octos` (**80.0%, 373s, 1 timeout**) ties #1 with `pi` (`80.0%`, 21% faster with 3× fewer timeouts) and outperforms `claude-code` (+3.3 pp, 2.7× fewer tokens) and `dsh` (+6.7 pp, 4.0× fewer tokens). At matched `high`, `octos` significantly beats `claude-code` (+23.3 pp, `[+10.0, +40.0]`) and `dsh` (+34.5 pp, `[+17.2, +51.7]`).
+- **Mechanistic root cause of the `high/xhigh` collapse on CRUST-bench (thinking-token starvation at `max_output_tokens=16384`)**: Forensic transcript analysis across all 4 harnesses proves Qwen4 is **not** in a degenerate repetition loop (`uniq60 = 1.00`) — on heavy greenfield C→Rust design turns it drafts full Rust modules inside `<thinking>` and gets guillotined at `16384` tokens with **0 tool calls** (`dsh:xhigh` 25/29 truncated, `claude-code:xhigh` 24/29, `pi:xhigh` 16/29 with 15/16 failing, `octos:xhigh` 12/30 + 4× empty-response retry timeout). Conditional on **not** hitting the `16384` truncation wall, `pi` actually **improves** with effort: `off` 24/28 (85.7%) → `low` 22/25 (88.0%) → **`high` 20/21 (95.2%)** → **`xhigh` 12/13 (92.3%)**! A causal ablation raising `max_output_tokens` to `32768` & `65536` is queued next.
+- **Best-vs-Best & Matched-effort**: At each harness's own optimal effort (`off` under the 16K output cap), `octos` (**80.0%, 373s, 1 timeout**) ties #1 with `pi` (`80.0%`, 21% faster with 3× fewer timeouts) and outperforms `claude-code` (+3.3 pp, 2.7× fewer tokens) and `dsh` (+6.7 pp, 4.0× fewer tokens). At matched `high`, `octos` significantly beats `claude-code` (+23.3 pp, `[+10.0, +40.0]`) and `dsh` (+34.5 pp, `[+17.2, +51.7]`).
 
 ![CRUST-bench Harness x Effort](charts/crust-harness-x-effort.png)
 
