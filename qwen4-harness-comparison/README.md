@@ -44,6 +44,18 @@ Paired evaluation on the 30-task verified glibc subset (`data/swebenchpro-octos-
 - **`v3-slim` ties the 490K monolith dead even at `high` (21/30)** and uses **11.5% fewer tokens at `low` (1.26M vs 1.42M)** while solving 2–3 hard tasks that legacy failed (`vuls-8d5ea98e`, `tutanota-fbdb72a2`, plus `nodebb-18c45b44` at `low`).
 - **Two actionable findings surfaced**: (1) `navidrome-1e96b858` (`low`) exited on turn 1 (`EndTurn`, 0 tool calls, `"I'll start by exploring..."`) — fixing premature 0-tool exit brings `low` to 21/30; (2) `octos-llm` only marks `system[0]` with `cache_control: ephemeral` (no trailing-message breakpoint), lowering cache hit from 97.9% to 94.0–94.4% and wiping cache after compaction on `ansible-1b70260d`.
 
+### 1b. `octos` L9(3³) Orthogonal Scan: System Prompt × Toolset × Effort (30 glibc tasks, 270/270 scored)
+
+Balanced Taguchi L9(3³) scan on the same 30 glibc tasks (`128K` context, `max_output_tokens=16384`, effort-normalized via `output_config.effort`, 0 infra errors, `data/swebenchpro-l9pt-octos.csv`). The winning cell **`o5` (`discipline_append` + `coding` toolset + `effort=high`) reached 22 / 30 (73.3%, 0 timeouts, 33.6 calls, 1.07M input tokens)** — matching `claude-code` (`22/30`) at 2.85× lower token cost.
+
+| Factor | Level 1 | Level 2 | Level 3 | Paired Main Effect Δ (95% CI) |
+|---|---|---|---|---|
+| **System Prompt** | `default`: 58.9% (42.4c, 1.43M) | `discipline_append`: **68.9%** (49.3c, 1.68M) | `minimal`: 64.4% (69.4c, 2.72M) | `append − default`: **+10.0 pp** (`[-2.2, +22.2]`) |
+| **Toolset Scope** | `full`: 60.0% (45.0c, 1.55M) | `coding`: **67.8%** (62.1c, 2.36M) | `minimal4`: 64.4% (54.0c, 1.93M) | `coding − full`: **+7.8 pp** (`[-3.3, +18.9]`) |
+| **Reasoning Effort** | `off`: 60.0% (87.0c, 3.42M, 897s) | `low`: 63.3% (39.2c, 1.37M, 724s) | `high`: **68.9%** (**34.9c, 1.05M, 612s**) | `high − off`: **+8.9 pp** (`[-3.3, +22.2]`) |
+
+![SWE-bench Pro Octos L9 Main Effects](charts/swebenchpro-l9pt-main-effects.png)
+
 ---
 
 ## 2. CRUST-bench (`crustbench`, 50 C-to-Safe-Rust tasks, 1 trial/task)
