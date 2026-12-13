@@ -95,6 +95,17 @@ Full uncontaminated factorial evaluation across all 4 Qwen4 reasoning effort lev
 
 ![SWE-bench Pro Harness x Effort](charts/swebenchpro-harness-x-effort.png)
 
+### 1e. Paired System Prompt A/B on `octos 3.0.0 next` (`1a10c6a21`, 30 tasks × 2 arms = 60/60 scored, 0 infra)
+
+Following the stage-split diagnosis showing excess churn between first and last edit, we ran a same-batch paired A/B test on `swebenchpro-glibc30` (`octos 3.0.0 1a10c6a21`, `128K` context, `16K` max output, `effort=high`, `60/60` complete `OCTOS_RECORD` trajectories with `#4232` millisecond timestamps, `data/swebenchpro-next-1a10c6a21-prompt-{default,plan}.csv`). Arm B (`plan`) adds a single one-time 3–6 step planning & minimal-change discipline instruction to `DEFAULT_PROMPT` while keeping "Keep working through ordinary command and test failures":
+
+| Arm | Pass Rate | Timeouts | Calls (Med / Mean) | Mean Tokens (Cache Hit) | Wall Time (Mean / Med) | `#4232 ms` LLM / Tool Split | `OCTOS_RECORD` Stage Calls (Pre / First→Last Edit / Post Med) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **A: `default`** | 17 / 30 (56.7%) | 9 | 45.0 / 53.3 | 1.69M (89.9%) | 1384.3s / 715.5s | 865.1s (16.2s/c) · 456.0s (8.6s/c) | 18.0 / 15.5 / 10.0 |
+| **B: `plan`** | **20 / 30 (66.7%)** | **4 (-56%)** | **35.5 / 45.0 (-21%)** | **1.32M (-22.3%)** (88.7%) | **1088.1s / 678.8s (-21%)** | **760.2s** · **310.7s (-32%)** | **14.0 (-22%) / 10.0 (-36%) / 9.0** |
+
+- **Result (`plan − default` = `+10.0 pp`, 95% CI `[-3.3, +23.3]`, `4` plan-only wins vs `1` default-only win)**: Adding concise upfront planning cut first-to-last-edit churn by **-35.5%** (median `15.5 → 10.0` calls) and pre-edit exploration by **-22.2%** (`18.0 → 14.0`) without reducing post-edit verification (`10.0 → 9.0`), halving timeouts (`9 → 4`), cutting tool wall time by **-31.9%**, and saving **22.3%** total tokens (`-377K`/task).
+
 ---
 
 ## 2. CRUST-bench (`crustbench`, 50 C-to-Safe-Rust tasks, 1 trial/task)
@@ -147,6 +158,7 @@ To prove causality (not just correlation), we selected the **16 tasks that hit `
 - **Two concrete `octos 3.0.0 next` harness bugs exposed by the ablation**:
   1. **Output-cap / compaction-budget coupling (`crates/octos-harness/src/agent.rs:242`)**: `octos-next` computes `budget = context_window - fixed - max_output_tokens`. Raising `max_output_tokens` to `65536` at `128K` context **halved the compaction trigger to `65K`**, causing narrow-hysteresis `trim` to explode from `51 → 257` compactions on `high` (and `184 → 559` on `xhigh`!), dropping cache hit to `78.2%` / `68.6%` (vs `pi`'s `0` compactions & `90.6%` / `95.9%` cache hit) and turning two `32K` passes into `64K` timeouts. Fix: cap output headroom reserved from the compaction trigger (e.g. `min(max_output_tokens, 16384)`).
   2. **Sticky `MaxTokens` recovery (`crates/octos-harness/src/agent.rs:314`)**: On any `MaxTokens` stop, `agent.rs` mutates `model.effort = Some(Effort::Off)` and sets `recovered_tokens = true` outside the iteration loop — permanently disabling thinking for all remaining turns of the task and hard-aborting on any second truncation (`4/20` hard aborts in `octos-next:xhigh @ 32K`).
+  - **Fix verified in `fecbc11b3`**: Re-running all 4 `32K`/`64K` cells after patching both bugs cut compactions **92–257×** (`high 32K: 51→0`, `high 64K: 257→1`, `xhigh 32K: 184→2`, `xhigh 64K: 559→6`) and eliminated all `MaxTokens` hard stops (`4→0`).
 
 ![CRUST-bench Thinking-Token Starvation Causal Ablation](charts/crust-thinking-starvation.png)
 
