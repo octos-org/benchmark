@@ -122,10 +122,30 @@ Full factorial evaluation across all 4 Qwen4 reasoning effort levels (`off / low
 | **dsh** | **22/30 (73.3%)** · 10.19M · 990s · 8 to | 13/29 (44.8%) · 0.39M · 324s | 10/29 (34.5%) · 0.26M · 338s | 8/29 (27.6%) · 0.31M · 340s | `+6.7 pp` (`[-6.7, +20.0]`, `octos` 2.7× faster, 4.0× fewer tok) |
 
 - **Optimal effort per harness**: **All 4 harnesses peak at `off`** on compiler-guided C→Rust transpilation (`80.0% / 80.0% / 76.7% / 73.3%`), while `xhigh` collapses pass rate across every harness (`-25 pp` to `-46 pp`) by burning the 1800s budget in thinking tokens instead of fast `cargo test` iterations. (By contrast, on SWE-bench Pro bug-fixing, `octos` L9 showed `high` beats `off` by +8.9 pp and cuts calls by 2.5× — demonstrating that **optimal reasoning effort is task-regime dependent**.)
-- **Mechanistic root cause of the `high/xhigh` collapse on CRUST-bench (thinking-token starvation at `max_output_tokens=16384`)**: Forensic transcript analysis across all 4 harnesses proves Qwen4 is **not** in a degenerate repetition loop (`uniq60 = 1.00`) — on heavy greenfield C→Rust design turns it drafts full Rust modules inside `<thinking>` and gets guillotined at `16384` tokens with **0 tool calls** (`dsh:xhigh` 25/29 truncated, `claude-code:xhigh` 24/29, `pi:xhigh` 16/29 with 15/16 failing, `octos:xhigh` 12/30 + 4× empty-response retry timeout). Conditional on **not** hitting the `16384` truncation wall, `pi` actually **improves** with effort: `off` 24/28 (85.7%) → `low` 22/25 (88.0%) → **`high` 20/21 (95.2%)** → **`xhigh` 12/13 (92.3%)**! A causal ablation raising `max_output_tokens` to `32768` & `65536` is queued next.
+- **Mechanistic root cause of the `high/xhigh` collapse on CRUST-bench (thinking-token starvation at `max_output_tokens=16384`)**: Forensic transcript analysis across all 4 harnesses proves Qwen4 is **not** in a degenerate repetition loop (`uniq60 = 1.00`) — on heavy greenfield C→Rust design turns it drafts full Rust modules inside `<thinking>` and gets guillotined at `16384` tokens with **0 tool calls** (`dsh:xhigh` 25/29 truncated, `claude-code:xhigh` 24/29, `pi:xhigh` 16/29 with 15/16 failing, `octos:xhigh` 12/30 + 4× empty-response retry timeout). Conditional on **not** hitting the `16384` truncation wall, `pi` actually **improves** with effort: `off` 24/28 (85.7%) → `low` 22/25 (88.0%) → **`high` 20/21 (95.2%)** → **`xhigh` 12/13 (92.3%)**!
 - **Best-vs-Best & Matched-effort**: At each harness's own optimal effort (`off` under the 16K output cap), `octos` (**80.0%, 373s, 1 timeout**) ties #1 with `pi` (`80.0%`, 21% faster with 3× fewer timeouts) and outperforms `claude-code` (+3.3 pp, 2.7× fewer tokens) and `dsh` (+6.7 pp, 4.0× fewer tokens). At matched `high`, `octos` significantly beats `claude-code` (+23.3 pp, `[+10.0, +40.0]`) and `dsh` (+34.5 pp, `[+17.2, +51.7]`).
 
 ![CRUST-bench Harness x Effort](charts/crust-harness-x-effort.png)
+
+### 2b. Thinking-Token Starvation Causal Ablation (`max_output_tokens`: `16K → 32K → 64K`, 20 tasks, 160/160 scored, 0 infra)
+
+To prove causality (not just correlation), we selected the **16 tasks that hit `16,384`-token truncation** in Section `2a` plus **4 untruncated controls** (`20` tasks total) and swept `max_output_tokens ∈ {32768, 65536}` on `pi` and `octos 3.0.0 next` (`9434097bf`) at `high` and `xhigh` (`128K` context, `1800s` cap, `data/crust-starv-*.csv`):
+
+| Harness & Effort | `16,384` (baseline) | `32,768` (2× cap) | `65,536` (4× cap) | Peak Single-Turn Out (`64K` p50 / p90 / max) | Compactions (`32K` → `64K`) |
+|---|---:|---:|---:|---:|---:|
+| **`pi:off`** (ref) | **15/20 (75.0%)** · 2 to · 519s | — | — | — | `0` |
+| **`octos:off`** (ref) | **15/20 (75.0%)** · 1 to · 476s | — | — | — | `0` |
+| **`pi:high`** | 12/20 (60.0%) · 0 to · 357s | 14/20 (70.0%) · 2 to · 678s | **15/20 (75.0%)** · 2 to · 817s · **90.6% cache** | 12.1K / 26.8K / 39.3K (35% >16K) | `0 → 0` |
+| **`pi:xhigh`** | 5/20 (25.0%) · 2 to · 458s | 10/20 (50.0%) · 4 to · 977s | **12/20 (60.0%, +35 pp)** · 7 to · 1116s · **95.9% cache** | 27.1K / 65.5K / 65.5K (65% >16K) | `0 → 0` |
+| **`octos-next:high`** | 11/20 (55.0%, leg) · 6 to | **12/20 (60.0%)** · 3 to · 726s | 11/20 (55.0%) · 6 to · 805s · 78.2% cache | 12.3K / 29.0K / 34.7K (35% >16K) | **`51 → 257` (5×)** |
+| **`octos-next:xhigh`** | 4/20 (20.0%, leg) · 12 to | 10/20 (50.0%) · 9 to · 1332s | **11/20 (55.0%, +35 pp)** · 6 to · 1208s · 68.6% cache | 31.1K / 58.9K / 59.4K (**90% >16K**) | **`184 → 559` (3×)** |
+
+- **Causal proof**: Raising `max_output_tokens` from `16K → 32K → 64K` completely eliminates the `high` collapse on `pi` (**`60% → 70% → 75%`**, matching `effort=off` `15/20`!) and **more than doubles `xhigh`** (`pi`: `25% → 50% → 60%`, `octos-next`: `20% → 50% → 55%`). Untruncated ECDF measurement at `64K` shows **65–90% of `xhigh` tasks** and **35% of `high` tasks** genuinely demand `>16,384` tokens in a single C→Rust synthesis turn (`xhigh` median = `27K–31K`, p90 = `59K–65K`). The remaining `xhigh` gap (`60%` vs `75%`) is wall-time budget (`7` timeouts at `82K` output tokens/task = `1116s` mean latency under the `1800s` cap), not reasoning failure.
+- **Two concrete `octos 3.0.0 next` harness bugs exposed by the ablation**:
+  1. **Output-cap / compaction-budget coupling (`crates/octos-harness/src/agent.rs:242`)**: `octos-next` computes `budget = context_window - fixed - max_output_tokens`. Raising `max_output_tokens` to `65536` at `128K` context **halved the compaction trigger to `65K`**, causing narrow-hysteresis `trim` to explode from `51 → 257` compactions on `high` (and `184 → 559` on `xhigh`!), dropping cache hit to `78.2%` / `68.6%` (vs `pi`'s `0` compactions & `90.6%` / `95.9%` cache hit) and turning two `32K` passes into `64K` timeouts. Fix: cap output headroom reserved from the compaction trigger (e.g. `min(max_output_tokens, 16384)`).
+  2. **Sticky `MaxTokens` recovery (`crates/octos-harness/src/agent.rs:314`)**: On any `MaxTokens` stop, `agent.rs` mutates `model.effort = Some(Effort::Off)` and sets `recovered_tokens = true` outside the iteration loop — permanently disabling thinking for all remaining turns of the task and hard-aborting on any second truncation (`4/20` hard aborts in `octos-next:xhigh @ 32K`).
+
+![CRUST-bench Thinking-Token Starvation Causal Ablation](charts/crust-thinking-starvation.png)
 
 ---
 
