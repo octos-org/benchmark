@@ -60,18 +60,20 @@ Balanced Taguchi L9(3³) scan on the same 30 glibc tasks (`128K` context, `max_o
 
 ![SWE-bench Pro Octos L9 Main Effects](charts/swebenchpro-l9pt-main-effects.png)
 
-### 1c. Context Compaction A (`trim`) vs B (`summary`) on `octos 3.0.0 next` (`9434097bf`, 120 trials, 0 infra)
+### 1c. Context Compaction A (`trim`) vs B (`summary`) on `octos 3.0.0 next` (`9434097bf` → `fecbc11b3`, 180 trials, 0 infra)
 
-Paired evaluation of default `trim` vs `OCTOS_COMPACTION=summary` (#4222/#4223) on `swebenchpro-glibc30` (`effort=high`, `max_output_tokens=16384`, `data/swebenchpro-next-9434097bf-cw{64k,128k}-{trim,summary}.csv`). Total tokens reconcile both `LLM response received` and `Context compacted` calls against `octos.json` ground-truth `usage` (zero summary-call undercounting):
+Paired evaluation of default `trim` vs `OCTOS_COMPACTION=summary` (#4222/#4223) and the `trim-50%` hysteresis fix (`fecbc11b3`, #4224–#4230) on `swebenchpro-glibc30` (`effort=high`, `max_output_tokens=16384`, `data/swebenchpro-next-{9434097bf,fecbc11b3}-cw{64k,128k}-{trim,summary}.csv`). Total tokens reconcile both `LLM response received` and `Context compacted` calls against `octos.json` ground-truth `usage` (100% exact reconciliation across all non-timeout trials in `fecbc11b3`: `26/26` trim, `29/29` summary):
 
-| Context Window | Mode | All 30 Tasks | Compacted Tasks (`comp > 0`) | Total Compactions | Post-Compaction Cache Hit | Overall Cache Hit | Ground-Truth Total Tokens | Timeouts |
+| Build & Context Window | Mode | All 30 Tasks | Compacted Tasks (`comp > 0`) | Total Compactions (`how`) | Post-Compaction Cache Hit | Overall Cache Hit | Ground-Truth Total Tokens | Timeouts |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| **64K** (stress) | **A (`trim`)** | 19 / 30 (63.3%) | 5 / 13 (38.5%) | **301** (23.2×/task) | 72.0% | 81.7% | 1.70M | 3 |
-| **64K** (stress) | **B (`summary`)** | 17 / 30 (56.7%) | **6 / 13 (46.2%, +7.7 pp)** | **25** (1.9×/task, **-12×**) | **95.0% (+23.0 pp)** | **95.2%** | **1.38M (-18.5%)** | **1** |
-| **128K** (default) | **A (`trim`)** | **22 / 30 (73.3%)** | 0 / 0 | 0 | — | 94.5% | **1.71M** | **0** |
-| **128K** (default) | **B (`summary`)** | 19 / 30 (63.3%) | 1 / 2 (50.0%) | 2 | **96.9%** | 94.9% | 2.04M | **0** |
+| **`9434097bf` · 64K** | **A (old narrow `trim`)** | 19 / 30 (63.3%) | 5 / 13 (38.5%) | **301** (23.2×/task) | 72.0% | 81.7% | 1.70M | 3 |
+| **`9434097bf` · 64K** | **B (`summary`)** | 17 / 30 (56.7%) | 6 / 13 (46.2%) | 25 (1.9×/task) | **95.0%** | **95.2%** | 1.38M (-18.5%) | **1** |
+| **`fecbc11b3` · 64K** | **A (new `trim-50%`)** | **18 / 30 (60.0%)** | **7 / 13 (53.8%, +15.3 pp)** | **26** (`26 trim`, 2.0×/task, **-11.6×**) | **86.6% (+14.6 pp)** | 85.1% | **1.31M (-22.9%)** | 4 |
+| **`fecbc11b3` · 64K** | **B (`summary`)** | **18 / 30 (60.0%)** | 6 / 12 (50.0%) | **17** (`17 summary, 0 fallback`) | 84.9% | 83.8% | **1.13M (-14.2% vs A)** | **1** |
+| **`9434097bf` · 128K** | **A (`trim`)** | **22 / 30 (73.3%)** | 0 / 0 | 0 | — | 94.5% | **1.71M** | **0** |
+| **`9434097bf` · 128K** | **B (`summary`)** | 19 / 30 (63.3%) | 1 / 2 (50.0%) | 2 | **96.9%** | 94.9% | 2.04M | **0** |
 
-- **Key mechanism**: At 128K, compaction barely triggers (`0–2/30` tasks), and `next @ 9434097bf` again achieves **22/30 (73.3%) with 0 timeouts**. Under 64K pressure (`13/30` tasks compacted in each arm), `trim`'s narrow hysteresis (51K→44K, freeing only ~7K) causes **25–40 back-to-back sawtooth trims** on long tasks (`301` total), shredding post-compaction prefix cache to **72.0%**. `summary` frees ~35K in one shot (48.7K→13.9K), slashing compactions 12×, keeping post-compaction cache hit at **95.0% (+23.0 pp)**, cutting total tokens by **18.5%** even after counting every summary & fallback-summary call, and winning **+7.7 pp** on compacted tasks.
+- **Key mechanism & verdict**: Under `9434097bf` at 64K, narrow-hysteresis `trim` (51K→44K, freeing ~7K) triggered **301** sawtooth trims (23.2×/compacted task), shredding post-compaction cache hit to **72.0%**. In **`fecbc11b3`**, widening `trim` to `50%` hysteresis slashed compactions **11.6× (`301 → 26`)**, boosted post-compaction cache hit **+14.6 pp (`72.0% → 86.6%`)**, cut total tokens **-22.9% (`1.70M → 1.31M`)**, and lifted pass rate on compacted tasks **+15.3 pp (`38.5% → 53.8%`)** — tying `summary` (`18/30` vs `18/30`, `0.0 pp`, 95% CI `[-16.7, +16.7]`). Meanwhile `summary` achieved **0 fallbacks** (`17/17` pure `how=summary`, `9.6K` tok/task), saved an additional **14.2% total tokens** (`1.13M`), and cut timeouts 4× (`1` vs `4`). `Output truncated` across all 60 `fecbc11b3` trials was just 1 recovered `how=retry` (`0` `how=stop`).
 
 ### 1d. SWE-bench Pro Harness × Effort (4×4) Orthogonal Comparison (30 glibc tasks, 480/480 scored, 0 infra)
 
