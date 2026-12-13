@@ -172,7 +172,27 @@ To prove causality (not just correlation), we selected the **16 tasks that hit `
 
 ---
 
-## 4. Terminal-Bench 4.1 (`terminal-bench/terminal-bench`, 63 CPU tasks, 1 trial/task)
+## 4. FeatureBench-Lite (`featurebench-lite`, 21 CPU tasks, `effort=high`, `mo=32K`, `octos 3.0.0 1a10c6a21`)
+
+All 23 CPU-only tasks from FeatureBench-Lite (7/30 tasks require NVIDIA GPUs; 2 tasks hit upstream container build errors identically across all 5 harnesses, leaving **21 scored tasks** across pandas, pydantic, xarray, sphinx, sympy, astropy, etc.; `128K` context, `max_output_tokens=32768`, effort-normalized at `high`, `data/featurebench-*.csv`). During an initial high-concurrency run, transient gateway `HTTP 529` capacity responses aborted short-retry harnesses (`octos` pre-`fd5928c44` 7 tasks, `pi` 6 tasks, `dsh` 2 tasks); all 15 `529`-aborted trials were cleanly re-run at low contention (upgrading `octos` to `1a10c6a21` with 7× exponential `429/529` backoff) for a **100% 0-529 fair comparison**:
+
+| Harness | Pass Rate (Scored) | `octos − Other` (95% CI) | Timeouts | Mean Calls | Mean Total Tokens (Cache Hit) | Mean / Median Time |
+|---|---:|---:|---:|---:|---:|---:|
+| **`octos 3.0.0`** (`1a10c6a21`) | **19 / 21 (90.5%)** — **#1 tied** | — | **2** | 29.2 | **624K** (**73.2%**) | **957.0s** / 861.2s |
+| **dsh** (`0.1.1-rc.2`) | **19 / 21 (90.5%)** | 0.0 pp (`[0.0, 0.0]`) | 10 | 30.2 | 1.08M (73.0%) | 1368.5s / 1403.5s |
+| **claude-code** (`2.1.336`) | 18 / 21 (85.7%) | +4.8 pp (`[0.0, +14.3]`) | 9 | 27.7 | 942K (67.6%) | 1205.4s / 1261.9s |
+| **qwen-code** (`0.29.7`) | 18 / 21 (85.7%) | +4.8 pp (`[0.0, +14.3]`) | 6 | 27.2 | 1.72M (42.3%) | 1176.9s / 1172.7s |
+| **pi** (`1.6.1`) | 15 / 21 (71.4%) | **`+19.0 pp`** (`[+4.8, +38.1]`) | **1** | 22.7 | **338K** (**74.3%**) | **534.9s** / **377.0s** |
+
+- **`octos 3.0.0` (`1a10c6a21`) ties #1 at `90.5%` (19/21)** while sitting cleanly on the Pareto frontier: **statistically significantly outperforming `pi` (+19.0 pp, 95% CI `[+4.8, +38.1]`)**, beating `claude-code` and `qwen-code` (+4.8 pp each) with **34–64% fewer tokens** and **3×–4.5× fewer timeouts**, and matching `dsh`'s 90.5% at **42% fewer tokens** (`624K` vs `1.08M`), **30% lower latency** (`957s` vs `1369s`), and **5× fewer timeouts** (`2` vs `10`).
+
+![FeatureBench-Lite Pass Rate](charts/featurebench-pass-rate.png)
+![FeatureBench-Lite Pass Rate vs Tokens](charts/featurebench-pass-vs-tokens.png)
+![FeatureBench-Lite Task Heatmap](charts/featurebench-task-heatmap.png)
+
+---
+
+## 5. Terminal-Bench 4.1 (`terminal-bench/terminal-bench`, 63 CPU tasks, 1 trial/task)
 
 3 H100/CUDA≥13.2 GPU tasks (`fp8-rmsnorm-gemm`, `jax-speedrun-gpu`, `math-eval-grader`) were excluded on this CPU-only Docker host. `medical-claims-processing` errored identically across all 5 harnesses.
 
@@ -192,7 +212,7 @@ To prove causality (not just correlation), we selected the **16 tasks that hit `
 
 ---
 
-## 5. Historical TB 2.1 `octos` Baseline & L9 Orthogonal Parameter Scan
+## 6. Historical TB 2.1 `octos` Baseline & L9 Orthogonal Parameter Scan
 
 Before moving to TB 4.1, we ran `octos` (`aa43a81e9`) on Terminal-Bench 2.1:
 - **Full 87-task baseline**: **24 / 87 (27.6%)**, 0 infra, mean 65.2 calls, 97.6% prompt-cache hit (`data/tb21-baseline-octos.csv`).
