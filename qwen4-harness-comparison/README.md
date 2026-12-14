@@ -1,11 +1,13 @@
 # Qwen4-35B-A3B Multi-Harness Comparison (`octos` vs `pi`, `dsh`, `claude-code`, `qwen-code`)
 
-Controlled, same-model harness evaluation run on 2026-12-08 to 2026-12-11 using a local Anthropic-compatible **Qwen4-35B-A3B** (`Qwen4-35B-A3B-UD-Q6_K_XL`) deployment (`160K` context window, `max_output_tokens=16384`, `effort=low`, `1800s` per-task cap, paired by task with 95% bootstrap CIs via `tools/summarize.py`). No transcripts, endpoints, or credentials are included.
+Controlled, same-model harness evaluation run on 2026-12-08 to 2026-12-14 using a local Anthropic-compatible **Qwen4-35B-A3B** (`Qwen4-35B-A3B-UD-Q6_K_XL`) deployment (`128K–160K` context window, paired by task with 95% bootstrap CIs via `tools/summarize.py`). No transcripts, endpoints, or credentials are included.
 
 ## Verdict: Does `octos` add value as a harness?
 
-**Yes — `octos` ranks #1 outright on BOTH CRUST-bench (C-to-safe-Rust) AND OpenThoughts TB-Lite (general Linux/terminal engineering), and sits on the speed/token Pareto frontier on SWE-bench Pro.**
+**Yes — across all 5 high-signal 2026 engineering benchmarks, `octos` ranks #1 outright on CRUST-bench & OpenThoughts TB-Lite, #1 tied on FeatureBench-Lite (90.5%) & SWE-rebench 07-2026 (64.0%), and sits cleanly on the speed/token Pareto frontier on SWE-bench Pro.**
 
+- **SWE-rebench 07-2026 (50 fresh multi-language GitHub issues, `effort=high`, `mo=32K`, 0 infra, 0-529 clean, `octos 3.0.0 1a10c6a21`)**: **`octos` (`32/50 = 64.0%`) ties #1 with `qwen-code` (`32/50 = 64.0%`)** at **40% fewer tokens** (`2.74M` vs `4.53M`), **2.2× higher cache hit** (`88.2%` vs `40.4%`), **3.2× fewer timeouts** (`9` vs `29`), and **40% faster wall time** (`1559s` vs `2588s`) — while **statistically significantly beating `dsh` (`+22.0 pp`, 95% CI `[+8.0, +38.0]`)**, leading `claude-code` by **`+14.0 pp`** (`[0.0, +28.0]`, 3.9× fewer timeouts), and edging `pi` (`31/50 = 62.0%`, `+2.0 pp`).
+- **FeatureBench-Lite (21 CPU feature-implementation tasks, `effort=high`, `mo=32K`, 0-529 clean, `octos 3.0.0 1a10c6a21`)**: **`octos` (`19/21 = 90.5%`) ties #1 with `dsh`** at **42% fewer tokens** (`624K` vs `1.08M`), **30% lower latency** (`957s` vs `1369s`), and **5× fewer timeouts** (`2` vs `10`) — **statistically significantly beating `pi` (`+19.0 pp`, `[+4.8, +38.1]`)** and leading `claude-code` / `qwen-code` (`18/21 = 85.7%`, `+4.8 pp`) with 34–64% fewer tokens.
 - **OpenThoughts TB-Lite (50 terminal/systems tasks, `effort=high`, `mo=32K`, `octos 3.0.0 fecbc11b3`)**: **`octos` (`25/44 = 56.8%`; `25/42 = 59.5%` on 42 common tasks) ranks #1 outright**, **statistically significantly beating `dsh` (+16.7 pp, 95% CI `[+2.4, +31.0]`)**, leading `claude-code` & `qwen-code` by **+7.1 pp** (with half as many timeouts: `9` vs `18–20`, and `1.7×–3.3×` fewer tokens), and edging `pi` (+2.4 pp).
 - **CRUST-bench (50 C-to-safe-Rust tasks, 0 infra across 4/5 harnesses)**: `octos` (**34/50 = 68.0%**) ranks **#1 outright**, **statistically significantly beating `claude-code` (+16.0 pp, 95% CI `[+4.0, +28.0]`), `qwen-code` (+20.0 pp, `[+8.0, +32.0]`), and `dsh` (+46.9 pp, `[+32.7, +61.2]`)**, and leading `pi` by **+8.0 pp** (`[-2.0, +18.0]`). `octos` solved 2 exclusive tasks (`utf8`, `xopt`) and shared 6 tasks solved only by `octos` + `pi`.
 - **SWE-bench Pro (42 glibc tasks scored identically across all 5 harnesses, uncontaminated)**: All 5 harnesses sit within overlapping 95% CIs (`claude-code` & `qwen-code` `29/42 = 69.0%`, `octos` `27/42 = 64.3%`, `dsh` `26/42 = 61.9%`, `pi` `25/42 = 59.5%`), with `octos` achieving the **fastest runtime (`313.6s` — 2.2×–2.7× faster than `claude-code`/`qwen-code`/`dsh`), 0 timeouts** (vs `claude-code`/`dsh`'s 5), **2.3×–4.9× fewer tokens** (`1.35M`), and **97.8% cache hit**. On the 30-task effort-normalized grid (`1a`/`1d`), `octos 3.0.0 next` (`9434097bf`/`e7f97089d`) rises to **22/30 (73.3%, 0 timeouts)** vs `claude-code:high`/`dsh:high` (`24/30 = 80.0%`, 4–9 timeouts).
@@ -204,7 +206,27 @@ All 23 CPU-only tasks from FeatureBench-Lite (7/30 tasks require NVIDIA GPUs; 2 
 
 ---
 
-## 5. Terminal-Bench 4.1 (`terminal-bench/terminal-bench`, 63 CPU tasks, 1 trial/task)
+## 5. SWE-rebench 07-2026 (`swe-rebench-07-2026`, 50 tasks, `effort=high`, `mo=32K`, `octos 3.0.0 1a10c6a21`)
+
+50 fresh multi-language real-world GitHub issues (Rust, Go, Python, TypeScript, Java, etc.) from SWE-rebench 07-2026 (`128K` context, `max_output_tokens=32768`, effort-normalized at `high`, `250/250` scored with **0 infra** across all 5 harnesses, `data/swerebench-*.csv`). During an initial high-concurrency run alongside other suites, transient gateway `HTTP 529` responses aborted short-retry harnesses (`octos` pre-`fd5928c44` 30 tasks, `pi` 28 tasks, `dsh` 4 tasks, `claude-code` 1 task, plus 1 `qwen-code` infra). All 64 affected trials across all 5 harnesses were symmetrically re-run at low contention (upgrading `octos` to `1a10c6a21` with 7× exponential `429/529` backoff) for a **100% 0-529, 0-infra fair 50-task comparison**:
+
+| Harness | Pass Rate (50/50 Scored) | `octos − Other` (95% CI) | Timeouts | Mean Calls | Mean Total Tokens (Cache Hit) | Mean / Median Time |
+|---|---:|---:|---:|---:|---:|---:|
+| **`octos 3.0.0`** (`1a10c6a21`) | **32 / 50 (64.0%)** — **#1 tied** | — | **9** | 66.8 | **2.74M** (**88.2%**) | **1558.8s** / **1396.4s** |
+| **qwen-code** (`0.29.7`) | **32 / 50 (64.0%)** | 0.0 pp (`[-16.0, +16.0]`) | 29 | 51.9 | 4.53M (40.4%) | 2588.4s / 3000.1s |
+| **pi** (`1.6.1`) | **31 / 50 (62.0%)** | +2.0 pp (`[-10.0, +16.0]`) | **5** | 53.7 | **1.73M** (**91.3%**) | **1439.9s** / **1201.4s** |
+| **claude-code** (`2.1.336`) | 25 / 50 (50.0%) | **`+14.0 pp`** (`[0.0, +28.0]`) | 35 | 57.4 | 2.48M (67.4%) | 2700.5s / 3000.1s |
+| **dsh** (`0.1.1-rc.2`) | 21 / 50 (42.0%) | **`+22.0 pp`** (`[+8.0, +38.0]`) | 38 | 64.9 | 4.20M (72.8%) | 2703.1s / 3000.1s |
+
+- **`octos 3.0.0` (`1a10c6a21`) ties #1 at `64.0%` (32/50) and dominates the efficiency Pareto frontier alongside `pi`**: matching `qwen-code`'s `32/50` with **40% fewer tokens** (`2.74M` vs `4.53M`), **2.2× higher prompt-cache hit** (`88.2%` vs `40.4%`), **3.2× fewer timeouts** (`9` vs `29`), and **40% lower latency** (`1559s` vs `2588s`); **statistically significantly beating `dsh` (+22.0 pp, 95% CI `[+8.0, +38.0]`)** and outpacing `claude-code` by **+14.0 pp** (`[0.0, +28.0]`, 3.9× fewer timeouts).
+
+![SWE-rebench 07-2026 Pass Rate](charts/swerebench-pass-rate.png)
+![SWE-rebench 07-2026 Pass Rate vs Tokens](charts/swerebench-pass-vs-tokens.png)
+![SWE-rebench 07-2026 Task Heatmap](charts/swerebench-task-heatmap.png)
+
+---
+
+## 6. Terminal-Bench 4.1 (`terminal-bench/terminal-bench`, 63 CPU tasks, 1 trial/task)
 
 3 H100/CUDA≥13.2 GPU tasks (`fp8-rmsnorm-gemm`, `jax-speedrun-gpu`, `math-eval-grader`) were excluded on this CPU-only Docker host. `medical-claims-processing` errored identically across all 5 harnesses.
 
@@ -224,7 +246,7 @@ All 23 CPU-only tasks from FeatureBench-Lite (7/30 tasks require NVIDIA GPUs; 2 
 
 ---
 
-## 6. Historical TB 2.1 `octos` Baseline & L9 Orthogonal Parameter Scan
+## 7. Historical TB 2.1 `octos` Baseline & L9 Orthogonal Parameter Scan
 
 Before moving to TB 4.1, we ran `octos` (`aa43a81e9`) on Terminal-Bench 2.1:
 - **Full 87-task baseline**: **24 / 87 (27.6%)**, 0 infra, mean 65.2 calls, 97.6% prompt-cache hit (`data/tb21-baseline-octos.csv`).
