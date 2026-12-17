@@ -1,0 +1,99 @@
+{
+ "arms": {
+  "octos": {
+   "n": 59,
+   "pass": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.061131479784092065
+   ],
+   "wall_s": {
+    "mean": 3030.7414330951237,
+    "median": 3600.0044898986816,
+    "sum": 178813.7445526123
+   },
+   "requests": {
+    "mean": 452.59322033898303,
+    "median": 407,
+    "sum": 26703
+   },
+   "input_tokens": {
+    "mean": 28234544.355932202,
+    "median": 25833603,
+    "sum": 1665838117
+   },
+   "output_tokens": {
+    "mean": 149494.81355932204,
+    "median": 109327,
+    "sum": 8820194
+   },
+   "cached_tokens": {
+    "mean": null,
+    "median": null,
+    "sum": 0
+   },
+   "llm_errors": 2,
+   "retries": 133,
+   "classes": {
+    "fail_timeout": 45,
+    "fail_agent_exit_nonzero": 8,
+    "fail_wrong_answer": 6
+   },
+   "mean_reward": 0
+  },
+  "pi": {
+   "n": 59,
+   "pass": 1,
+   "rate": 0.01694915254237288,
+   "ci95": [
+    0.002998156692981528,
+    0.08995937462385317
+   ],
+   "wall_s": {
+    "mean": 2746.4748633918116,
+    "median": 3600.0037717819214,
+    "sum": 162042.01694011688
+   },
+   "requests": {
+    "mean": 295.91525423728814,
+    "median": 232,
+    "sum": 17459
+   },
+   "input_tokens": {
+    "mean": 20257878.525423728,
+    "median": 14404660,
+    "sum": 1195214833
+   },
+   "output_tokens": {
+    "mean": 128178.2372881356,
+    "median": 95656,
+    "sum": 7562516
+   },
+   "cached_tokens": {
+    "mean": null,
+    "median": null,
+    "sum": 0
+   },
+   "llm_errors": 0,
+   "retries": 149,
+   "classes": {
+    "fail_wrong_answer": 25,
+    "fail_timeout": 33,
+    "pass": 1
+   },
+   "mean_reward": 0.01694915254237288
+  }
+ },
+ "paired_tasks": 59,
+ "octos_only": 0,
+ "pi_only": 1,
+ "mcnemar_p": 1.0,
+ "excluded_no_start": [
+  "cumulative-layout-shift",
+  "medical-claims-processing",
+  "risk-scorer-replay",
+  "rs-archive-clone"
+ ],
+ "both_pass": 0
+}
