@@ -5,6 +5,7 @@ Same-model benchmark runs of [Octos](https://github.com/octos-org/octos) on Deep
 - **Terminal-Bench 2.1,** scored the way the [Harness Leaderboard](https://huggingface.co/spaces/joelniklaus/harness-leaderboard) scores it, so Octos can be placed among the 12 harnesses on the board.
 - **Frontier-CS and AlgoTune,** with Claude Code run on the same model, the same tasks and the same machine.
 - **A/B tests of Octos changes:** a workflow tool that runs many jobs in parallel, an image-handling fix, and a progress check.
+- **GAAC-PPTX-Editable v1 ([gaac-pptx/](gaac-pptx/), [HTML spec](gaac-pptx/index.html)):** a 16-slide industrial editable-PPTX reconstruction benchmark (KDN Hard-8 + AgentOS Hard-8) with deterministic OOXML L1 + anti-raster-cheat hard gates, decoupled blind VLM L2 visual judging, L3 efficiency metrics, and GAAC certification tiers.
 
 `octos --minimal`, the small four-tool entry point, is compared with pi in [octos-minimal/](octos-minimal/), on other models and dates; that folder is updated as runs finish.
 
@@ -124,6 +125,8 @@ tools/                     shared scripts: per-trial export, headline summary, h
                            offline datasets, web-use audits, lost-trial listing
 atlas/                     a bilingual catalog of 99 benchmarks that can compare agent harnesses
 octos-minimal/             octos --minimal against pi on the same model and tasks
+gaac-pptx/                 GAAC-PPTX-Editable v1 benchmark (KDN Hard-8 + AgentOS Hard-8), HTML spec,
+                           anti-cheat L1/L2 evaluators, harness adapters, and baseline results
 ```
 
 ## Per-trial CSV columns

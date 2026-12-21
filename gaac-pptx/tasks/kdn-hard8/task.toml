@@ -1,0 +1,21 @@
+version = "1.0"
+
+[metadata]
+benchmark = "gaac-pptx-editable-v1"
+track = "kdn-hard8"
+mode = "paired_canvas"
+difficulty = "hard"
+slide_count = 8
+canonical_label_count = 452
+language = "zh-CN/en-US"
+deliverable = "output/kdn-hard8.pptx"
+
+[agent]
+timeout_sec = 2400
+network_mode = "allowlist"
+
+[verifier]
+timeout_sec = 300
+objective_script = "../../eval/score_objective.py"
+subjective_script = "../../eval/score_subjective.py"
+checks = "checks.json"

@@ -1,0 +1,247 @@
+{
+  "benchmark": "gaac-pptx-editable-v1",
+  "track": "kdn-hard8",
+  "mode": "paired_canvas",
+  "pptx": "output/kdn-hard8.pptx",
+  "pptx_bytes": 10081964,
+  "pass_hard_gates": true,
+  "hard_gates": {
+    "package_valid": true,
+    "slide_count_exact": true,
+    "aspect_ratio_valid": true,
+    "anti_raster_cheat": true,
+    "factual_assertions": true,
+    "min_editability": true
+  },
+  "gate_failures": [],
+  "objective_score": 99.87,
+  "raw_objective_score": 99.87,
+  "subscores": {
+    "copy_exactness_40": 39.87,
+    "native_editability_25": 25.0,
+    "typography_hygiene_20": 20.0,
+    "layout_geometry_15": 15.0
+  },
+  "totals": {
+    "expected_copy": 452,
+    "exact_copy_hits": 451,
+    "norm_copy_hits": 451,
+    "copy_recall_pct": 99.78,
+    "extra_copy": 1,
+    "serif_runs": 0,
+    "off_canvas_boxes": 0,
+    "severe_box_overlaps": 0
+  },
+  "slides": [
+    {
+      "id": "P03",
+      "native_text_boxes": 64,
+      "expected_texts": 64,
+      "exact_copy_hits": 64,
+      "norm_copy_hits": 64,
+      "copy_recall_pct": 100.0,
+      "missing_sample": [],
+      "extra_count": 0,
+      "non_text_shapes": 0,
+      "connectors": 0,
+      "tables": 0,
+      "pictures": 1,
+      "uses_supplied_bg": true,
+      "title": {
+        "size_pt": 32.0,
+        "bold": true,
+        "text": "KDN PoC · 让模型状态持续产生价值"
+      },
+      "fonts": {
+        "Noto Sans SC": 64
+      },
+      "off_canvas_boxes": 0,
+      "severe_box_overlaps": 0,
+      "factual_ok": true
+    },
+    {
+      "id": "P05",
+      "native_text_boxes": 49,
+      "expected_texts": 49,
+      "exact_copy_hits": 49,
+      "norm_copy_hits": 49,
+      "copy_recall_pct": 100.0,
+      "missing_sample": [],
+      "extra_count": 0,
+      "non_text_shapes": 0,
+      "connectors": 0,
+      "tables": 0,
+      "pictures": 1,
+      "uses_supplied_bg": true,
+      "title": {
+        "size_pt": 32.0,
+        "bold": true,
+        "text": "系统拓扑 · 计算、状态与工具协同"
+      },
+      "fonts": {
+        "Noto Sans SC": 49
+      },
+      "off_canvas_boxes": 0,
+      "severe_box_overlaps": 0,
+      "factual_ok": true
+    },
+    {
+      "id": "P06",
+      "native_text_boxes": 50,
+      "expected_texts": 50,
+      "exact_copy_hits": 50,
+      "norm_copy_hits": 50,
+      "copy_recall_pct": 100.0,
+      "missing_sample": [],
+      "extra_count": 0,
+      "non_text_shapes": 0,
+      "connectors": 0,
+      "tables": 0,
+      "pictures": 1,
+      "uses_supplied_bg": true,
+      "title": {
+        "size_pt": 32.0,
+        "bold": true,
+        "text": "Agent 协作 · 把复用机会变成可恢复状态"
+      },
+      "fonts": {
+        "Noto Sans SC": 50
+      },
+      "off_canvas_boxes": 0,
+      "severe_box_overlaps": 0,
+      "factual_ok": true
+    },
+    {
+      "id": "P07",
+      "native_text_boxes": 65,
+      "expected_texts": 65,
+      "exact_copy_hits": 65,
+      "norm_copy_hits": 65,
+      "copy_recall_pct": 100.0,
+      "missing_sample": [],
+      "extra_count": 0,
+      "non_text_shapes": 0,
+      "connectors": 0,
+      "tables": 0,
+      "pictures": 1,
+      "uses_supplied_bg": true,
+      "title": {
+        "size_pt": 32.0,
+        "bold": true,
+        "text": "Workflow 调度 · 依赖就绪后择机放行"
+      },
+      "fonts": {
+        "Noto Sans SC": 65
+      },
+      "off_canvas_boxes": 0,
+      "severe_box_overlaps": 0,
+      "factual_ok": true
+    },
+    {
+      "id": "P11",
+      "native_text_boxes": 60,
+      "expected_texts": 60,
+      "exact_copy_hits": 60,
+      "norm_copy_hits": 60,
+      "copy_recall_pct": 100.0,
+      "missing_sample": [],
+      "extra_count": 0,
+      "non_text_shapes": 0,
+      "connectors": 0,
+      "tables": 0,
+      "pictures": 1,
+      "uses_supplied_bg": true,
+      "title": {
+        "size_pt": 32.0,
+        "bold": true,
+        "text": "热度放置 · 让状态靠近下一次使用"
+      },
+      "fonts": {
+        "Noto Sans SC": 60
+      },
+      "off_canvas_boxes": 0,
+      "severe_box_overlaps": 0,
+      "factual_ok": true
+    },
+    {
+      "id": "P15",
+      "native_text_boxes": 85,
+      "expected_texts": 85,
+      "exact_copy_hits": 84,
+      "norm_copy_hits": 84,
+      "copy_recall_pct": 98.82,
+      "missing_sample": [
+        "同一容量：B/C/D相对成熟基线A的增量"
+      ],
+      "extra_count": 1,
+      "non_text_shapes": 0,
+      "connectors": 0,
+      "tables": 0,
+      "pictures": 1,
+      "uses_supplied_bg": true,
+      "title": {
+        "size_pt": 32.0,
+        "bold": true,
+        "text": "对照实验 · 拆开收益，再验证组合"
+      },
+      "fonts": {
+        "Noto Sans SC": 85
+      },
+      "off_canvas_boxes": 0,
+      "severe_box_overlaps": 0,
+      "factual_ok": true
+    },
+    {
+      "id": "P16",
+      "native_text_boxes": 24,
+      "expected_texts": 24,
+      "exact_copy_hits": 24,
+      "norm_copy_hits": 24,
+      "copy_recall_pct": 100.0,
+      "missing_sample": [],
+      "extra_count": 0,
+      "non_text_shapes": 0,
+      "connectors": 0,
+      "tables": 0,
+      "pictures": 1,
+      "uses_supplied_bg": true,
+      "title": {
+        "size_pt": 32.0,
+        "bold": true,
+        "text": "归因实验 · 分开测量同机与联合策略"
+      },
+      "fonts": {
+        "Noto Sans SC": 29
+      },
+      "off_canvas_boxes": 0,
+      "severe_box_overlaps": 0,
+      "factual_ok": true
+    },
+    {
+      "id": "P18",
+      "native_text_boxes": 55,
+      "expected_texts": 55,
+      "exact_copy_hits": 55,
+      "norm_copy_hits": 55,
+      "copy_recall_pct": 100.0,
+      "missing_sample": [],
+      "extra_count": 0,
+      "non_text_shapes": 0,
+      "connectors": 0,
+      "tables": 0,
+      "pictures": 1,
+      "uses_supplied_bg": true,
+      "title": {
+        "size_pt": 32.0,
+        "bold": true,
+        "text": "商业验收 · 用成功任务证明基础设施价值"
+      },
+      "fonts": {
+        "Noto Sans SC": 55
+      },
+      "off_canvas_boxes": 0,
+      "severe_box_overlaps": 0,
+      "factual_ok": true
+    }
+  ]
+}

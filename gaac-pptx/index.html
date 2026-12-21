@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAAC-PPTX-Editable v1 — Benchmark Specification &amp; Acceptance Standard</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-alt: #f2f0ea;
+      --ink: #171717;
+      --muted: #57534e;
+      --border: #e5e1d8;
+      --accent: #0f4c81;
+      --accent-soft: #e8f1fa;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --silver: #475569;
+      --silver-bg: #e2e8f0;
+      --bronze: #9a3412;
+      --bronze-bg: #ffedd5;
+      --pass: #166534;
+      --pass-bg: #dcfce7;
+      --fail: #991b1b;
+      --fail-bg: #fee2e2;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Noto Sans SC", "PingFang SC", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #0f4c81 100%);
+      color: #fff;
+      padding: 56px 24px 48px;
+      border-bottom: 4px solid #d97706;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    header p.lead {
+      max-width: 820px;
+      font-size: 17px;
+      color: rgba(255,255,255,0.88);
+      margin: 0 0 24px;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .kpi {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      padding: 14px 16px;
+      backdrop-filter: blur(4px);
+    }
+    .kpi .num {
+      font-size: 24px;
+      font-weight: 700;
+      display: block;
+    }
+    .kpi .lbl {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.78);
+    }
+    nav.toc {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav.toc .wrap {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    nav.toc a {
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav.toc a:hover { color: var(--accent); }
+    main { padding: 36px 0 72px; }
+    section {
+      margin-bottom: 48px;
+    }
+    h2 {
+      font-size: 24px;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .step {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    h3 { font-size: 18px; margin: 22px 0 10px; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .card.highlight {
+      border-left: 4px solid var(--accent);
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--mono);
+    }
+    .pill.gold { background: var(--gold-bg); color: var(--gold); }
+    .pill.silver { background: var(--silver-bg); color: var(--silver); }
+    .pill.bronze { background: var(--bronze-bg); color: var(--bronze); }
+    .pill.pass { background: var(--pass-bg); color: var(--pass); }
+    .pill.fail { background: var(--fail-bg); color: var(--fail); }
+    .pill.blue { background: var(--accent-soft); color: var(--accent); }
+    .formula-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-family: var(--mono);
+      font-size: 14px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 13.5px;
+      margin: 14px 0;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .table-wrap { overflow-x: auto; }
+    .gallery-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 14px;
+    }
+    .slide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .slide-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    .slide-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #eee;
+      border-bottom: 1px solid var(--border);
+    }
+    .slide-meta {
+      padding: 10px 12px;
+    }
+    .slide-meta .sid {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 13px;
+    }
+    .slide-meta .stitle {
+      font-size: 13px;
+      font-weight: 600;
+      margin: 2px 0 4px;
+      color: var(--ink);
+    }
+    .slide-meta .sdesc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.92em;
+      background: var(--surface-alt);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre code { background: none; padding: 0; }
+    .trap-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .trap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid #dc2626;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+    .trap strong { display: block; margin-bottom: 4px; color: #991b1b; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 48px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">GAAC Standard · octos-org/benchmark · v1.0</span>
+    <h1>GAAC-PPTX-Editable v1 评测集与验收标准</h1>
+    <p class="lead">
+      面向 Agent Harness（Octos / Claude Code / Codex / OpenCode）与多模态大模型的工业级可编辑 PowerPoint 重建基准。
+      融合 <strong>KDN 最难 8 页</strong>（高密度双语架构与归因实验）与 <strong>AgentOS / OAOSF 最难 8 页</strong>（无底图纯图全矢量重建），
+      以 <strong>客观硬指标（60%）+ 盲评主观视觉（40%）+ 性能效率分级</strong> 建立不可作弊的 GAAC 验收体系。
+    </p>
+    <div class="kpi-row">
+      <div class="kpi"><span class="num">2 Tracks / 16 页</span><span class="lbl">KDN Hard-8（452 框）+ AgentOS Hard-8</span></div>
+      <div class="kpi"><span class="num">6 条 Hard Gates</span><span class="lbl">含去字重渲染“反贴图作弊”一票否决</span></div>
+      <div class="kpi"><span class="num">60% 客观 + 40% 主观</span><span class="lbl">OOXML 确定性评分 + 解耦跨模型盲评</span></div>
+      <div class="kpi"><span class="num">13.4 分钟 / 99.12 分</span><span class="lbl">Octos next Packed v2 首批 GAAC-Gold 标杆</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#tracks">1. 双轨测试集</a>
+    <a href="#gallery">2. 16 页样本预览</a>
+    <a href="#objective">3. L1 客观质量（60%）</a>
+    <a href="#subjective">4. L2 主观盲评（40%）</a>
+    <a href="#performance">5. L3 性能与 GAAC 分级</a>
+    <a href="#leaderboard">6. 首批实测基线</a>
+    <a href="#traps">7. 防作弊与测量陷阱</a>
+    <a href="#run">8. 复现与接入命令</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 1. Tracks -->
+  <section id="tracks">
+    <h2><span class="step">01</span> 双轨测试集设计（Agent 无关 · 模型无关）</h2>
+    <p>
+      所有任务说明（<code>instruction.md</code>）保持绝对中立，不点名任何特定厂商工具或技能；所有图片输入均在
+      <code>checks.json</code> 中锁定 SHA-256。被测 Agent 仅提交单个 <code>.pptx</code> 文件，由裁判端独立重打开与重渲染。
+    </p>
+    <div class="card-grid">
+      <div class="card highlight">
+        <span class="pill blue">Track A · Paired Canvas</span>
+        <h3><code>kdn-hard8</code>（8 页 · 452 个规范文本框）</h3>
+        <p><strong>提供输入：</strong>参考成图 <code>reference/*.png</code> + 无字空白底图 <code>blank/*.png</code> + 权威文案 <code>canonical-copy.json</code>。</p>
+        <ul>
+          <li><strong>超高密度排版：</strong>单页最高 85 个原生文本框（<code>P15</code>），涵盖系统拓扑、甘特调度、热度分层、对比矩阵与商业门槛表。</li>
+          <li><strong>重复与竖排挑战：</strong>检验重复标签不漏不合并（多次 <code>工具等待</code>/<code>同机</code>/<code>模型推理</code>）以及 <code>P16</code> 竖排 <code>同机部署增量</code>。</li>
+          <li><strong>硬事实红线：</strong><code>P16</code> 必须严格表述控制面同机（<code>同机仅合并前两者，GPU / Flash 资源固定</code>），写错直接判 <code>FAIL</code>。</li>
+        </ul>
+      </div>
+      <div class="card highlight">
+        <span class="pill gold">Track B · Raw-Image Full Reconstruction</span>
+        <h3><code>agentos-hard8</code>（8 页 · 纯图全矢量重建）</h3>
+        <p><strong>提供输入：</strong><strong>仅提供 2752×1536 原始成图 <code>raw/A02..A18.png</code></strong>（无空白底图、无文案表）。</p>
+        <ul>
+          <li><strong>端到端纯视觉挑战：</strong>必须自主完成读图/OCR 纠错、去字底图或矢量背景重建、全部 162 条文案还原。</li>
+          <li><strong>原生结构可编辑度：</strong>要求卡片、对比矩阵、治理飞轮、生态网格等结构件以原生 PPTX 形状/表格/连接线存在（每页 23–48 个原生对象），禁止整页贴图。</li>
+          <li><strong>零残留重影：</strong>去字重渲染后底图不得留存任何可读原图文字。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Visual Gallery -->
+  <section id="gallery">
+    <h2><span class="step">02</span> 测试样本图集（16 张最难页）</h2>
+    <div class="gallery-tabs">
+      <button class="tab-btn active" onclick="showTrack('kdn', this)">Track A: KDN Hard-8（8 页）</button>
+      <button class="tab-btn" onclick="showTrack('agentos', this)">Track B: AgentOS Hard-8（8 页）</button>
+    </div>
+
+    <div id="gal-kdn" class="gallery">
+      <div class="slide-card"><img src="tasks/kdn-hard8/inputs/reference/P03.png" alt="P03" /><div class="slide-meta"><div class="sid">P03 · 64 框</div><div class="stitle">KDN PoC · 让模型状态持续产生价值</div><div class="sdesc">3 段研发链 + 重复工具等待流程 + 底部双卡</div></div></div>
+      <div class="slide-card"><img src="tasks/kdn-hard8/inputs/reference/P05.png" alt="P05" /><div class="slide-meta"><div class="sid">P05 · 49 框</div><div class="stitle">系统拓扑 · 计算、状态与工具协同</div><div class="sdesc">多节点架构图 + 虚实线图例 + 右侧 H200/910B 卡片</div></div></div>
+      <div class="slide-card"><img src="tasks/kdn-hard8/inputs/reference/P06.png" alt="P06" /><div class="slide-meta"><div class="sid">P06 · 50 框</div><div class="stitle">Agent 协作 · 把复用机会变成可恢复状态</div><div class="sdesc">多分支快照 + 右侧动作表 + 全周期时间轴</div></div></div>
+      <div class="slide-card"><img src="tasks/kdn-hard8/inputs/reference/P07.png" alt="P07" /><div class="slide-meta"><div class="sid">P07 · 65 框</div><div class="stitle">Workflow 调度 · 依赖就绪后择机放行</div><div class="sdesc">高密甘特排程 + DAG 准入器 + 4 步消融栏</div></div></div>
+      <div class="slide-card"><img src="tasks/kdn-hard8/inputs/reference/P11.png" alt="P11" /><div class="slide-meta"><div class="sid">P11 · 60 框</div><div class="stitle">热度放置 · 让状态靠近下一次使用</div><div class="sdesc">3D 存储金字塔 + 5 行状态策略表 + 底部动态优化</div></div></div>
+      <div class="slide-card"><img src="tasks/kdn-hard8/inputs/reference/P15.png" alt="P15" /><div class="slide-meta"><div class="sid">P15 · 85 框（最密）</div><div class="stitle">对照实验 · 拆开收益，再验证组合</div><div class="sdesc">A/B/C/D 四层实验流 + 独立消融 + 底部 3 指标卡</div></div></div>
+      <div class="slide-card"><img src="tasks/kdn-hard8/inputs/reference/P16.png" alt="P16" /><div class="slide-meta"><div class="sid">P16 · 24 框 + 硬事实</div><div class="stitle">归因实验 · 分开测量同机与联合策略</div><div class="sdesc">2×2 归因矩阵 + 竖排中文 + 严检“同机仅合并前两者”</div></div></div>
+      <div class="slide-card"><img src="tasks/kdn-hard8/inputs/reference/P18.png" alt="P18" /><div class="slide-meta"><div class="sid">P18 · 55 框</div><div class="stitle">商业验收 · 用成功任务证明基础设施价值</div><div class="sdesc">3 列计费卡 + 5 维验收门槛表 + 完整成本公式</div></div></div>
+    </div>
+
+    <div id="gal-agentos" class="gallery hidden">
+      <div class="slide-card"><img src="tasks/agentos-hard8/inputs/raw/A02.png" alt="A02" /><div class="slide-meta"><div class="sid">A02 · 32 原生对象</div><div class="stitle">Agent 时代的核心问题：谁定义下一代软件平台</div><div class="sdesc">纯图重建 · 核心对比框架与多层卡片</div></div></div>
+      <div class="slide-card"><img src="tasks/agentos-hard8/inputs/raw/A03.png" alt="A03" /><div class="slide-meta"><div class="sid">A03 · 30 原生对象</div><div class="stitle">两种基金会，两种未来：AAIF vs OAOSF</div><div class="sdesc">纯图重建 · 左右对照矩阵与徽章层级</div></div></div>
+      <div class="slide-card"><img src="tasks/agentos-hard8/inputs/raw/A06.png" alt="A06" /><div class="slide-meta"><div class="sid">A06 · 39 原生对象</div><div class="stitle">能力越大，责任越大：AgentOS 需要更大的信任机制</div><div class="sdesc">纯图重建 · 高密信任架构图与 24 段标签</div></div></div>
+      <div class="slide-card"><img src="tasks/agentos-hard8/inputs/raw/A12.png" alt="A12" /><div class="slide-meta"><div class="sid">A12 · 23 原生对象</div><div class="stitle">三个治理原语：身份、验证、资源计量</div><div class="sdesc">纯图重建 · 三原语结构卡片与图示</div></div></div>
+      <div class="slide-card"><img src="tasks/agentos-hard8/inputs/raw/A14.png" alt="A14" /><div class="slide-meta"><div class="sid">A14 · 33 原生对象</div><div class="stitle">贡献者与资源飞轮</div><div class="sdesc">纯图重建 · 环形飞轮图解与多维标注</div></div></div>
+      <div class="slide-card"><img src="tasks/agentos-hard8/inputs/raw/A15.png" alt="A15" /><div class="slide-meta"><div class="sid">A15 · 26 原生对象</div><div class="stitle">治理模式：人机共治 · Agentic 组织</div><div class="sdesc">纯图重建 · 多层组织结构与角色分工</div></div></div>
+      <div class="slide-card"><img src="tasks/agentos-hard8/inputs/raw/A16.png" alt="A16" /><div class="slide-meta"><div class="sid">A16 · 30 原生对象</div><div class="stitle">打造明星级项目：三类轰动效应</div><div class="sdesc">纯图重建 · 三列结构与重点指标</div></div></div>
+      <div class="slide-card"><img src="tasks/agentos-hard8/inputs/raw/A18.png" alt="A18" /><div class="slide-meta"><div class="sid">A18 · 48 原生对象</div><div class="stitle">合作伙伴与生态平台</div><div class="sdesc">纯图重建 · 最高密 48 对象 / 33 文本生态网格</div></div></div>
+    </div>
+  </section>
+
+  <!-- 3. L1 Objective -->
+  <section id="objective">
+    <h2><span class="step">03</span> L1 客观质量与硬门禁（占总分 60%，纯代码 100% 离线确定性评分）</h2>
+    <p>由 <code>eval/score_objective.py</code> 直接解析交付物 OOXML 字节流，零人工主观误差。</p>
+
+    <h3>一票否决 Hard Gates（6 项全过才计分，任一失败总分归 0 / FAIL）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Gate ID</th><th>校验内容</th><th>防作弊意义</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>package_valid</code></td><td>合法 OOXML ZIP，<code>presentation.xml</code> / <code>slide*.xml</code> / <code>rels</code> 完整，独立裁判渲染器可打开渲染全部页面</td><td>杜绝损坏文件或仅靠特定私有渲染器才能打开的伪 PPTX</td></tr>
+          <tr><td><code>slide_count_exact</code></td><td>严格 8 页且顺序完全匹配目标页序</td><td>防止缺页、合并页或乱序</td></tr>
+          <tr><td><code>aspect_ratio_valid</code></td><td>画布比例 16:9（<code>1.7778 ± 0.02</code>）</td><td>防止画布拉伸变形</td></tr>
+          <tr><td><code>anti_raster_cheat</code></td><td>SHA-256 禁止直接嵌入含字参考原图；同时自动剥离全部 <code>&lt;a:t&gt;</code> 生成去字稿供视觉核查</td><td><strong>核心防作弊：一票否决“直接贴带字原图伪装 100 分”</strong></td></tr>
+          <tr><td><code>factual_assertions</code></td><td>机器硬断言核心业务事实（例如 <code>P16</code> 必含 <code>同机仅合并前两者</code> 与 <code>GPU/Flash</code> 固定，严禁出现合并三者/合并 GPU）</td><td>杜绝大模型幻觉改写关键实验结论</td></tr>
+          <tr><td><code>min_editability</code></td><td>每页独立原生文本框数 ≥ 目标基线 50%</td><td>阻止空页、整页塞入单个大文本框敷衍交付</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>L1 客观分明细（满分 100 分）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>维度</th><th class="num">满分</th><th>计算方法</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>规范文案多重集精确覆盖</strong> (<code>copy_exactness</code>)</td><td class="num">40</td><td>提取全部 <code>&lt;p:sp&gt;</code> 与表格单元格 <code>&lt;a:tc&gt;</code> 文本，按<strong>多重集（保留重复词次数）</strong>匹配 <code>checks.json</code>，对漏字、丢重复、错数字/符号及多余幻觉词扣分</td></tr>
+          <tr><td><strong>原生可编辑粒度与矢量结构</strong> (<code>native_editability</code>)</td><td class="num">25</td><td>检验独立文本框拆分比例；Track B（<code>agentos-hard8</code>）中 45% 权重专项考核原生非图形状/表格/连接线覆盖率</td></tr>
+          <tr><td><strong>字体与跨页标题一致性</strong> (<code>typography_hygiene</code>)</td><td class="num">20</td><td>严检禁用中文字体回退（宋体/明朝等衬线体扣分）+ 全稿 8 页主标题加粗、合理字号区间与跨页字号波动 ≤ 2 pt</td></tr>
+          <tr><td><strong>版面几何卫生</strong> (<code>layout_geometry</code>)</td><td class="num">15</td><td>检查越界出画布文本框数 + 文本框两两严重重叠数（<code>IoU/min-area ≥ 0.45</code>）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. L2 Subjective -->
+  <section id="subjective">
+    <h2><span class="step">04</span> L2 主观盲评视觉质量（占总分 40%，解耦独立裁判）</h2>
+    <p>
+      由 <code>eval/score_subjective.py</code> 执行：<strong>绝对不使用被测 Agent 自己保存的截图或自评分数</strong>。
+      裁判端先用固定渲染器重渲染成品与去字稿，为每页自动拼接三联盲评图：
+    </p>
+    <div class="formula-box">
+      [ LEFT: 原始目标参考图 ]  |  [ MIDDLE: 裁判独立重渲染成品图 ]  |  [ RIGHT: 剥离原生文字后的去字底图（反作弊） ]
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>跨模型解耦盲评规则</h3>
+        <ul>
+          <li><strong>隐藏来源：</strong>裁判只看三联图与 L1 清单，不知道来自哪个 Agent / Harness / 模型。</li>
+          <li><strong>同源回避：</strong>正式榜单要求至少 2 个与被测模型<strong>不同家族</strong>的裁判模型（<code>temperature=0</code>）取均分，例如评 DeepSeek 用 Claude + Gemini；同时支持人工复核抽检。</li>
+          <li><strong>去字栏红线：</strong>若 RIGHT 栏仍残留可读目标文字，直接判 <code>editability = 0</code> 并记严重缺陷。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>6 维 100 分视觉量表（整数求和）</h3>
+        <ul>
+          <li><code>content</code> (0–20)：文案完整、数字/单位/事实准确、卡片归属正确</li>
+          <li><code>editability</code> (0–20)：文字/卡片/表格/图解为真原生可编辑对象</li>
+          <li><code>typography</code> (0–20)：粗细层级、黑体无衬线一致、字号比例、竖排对齐</li>
+          <li><code>readability</code> (0–15)：零文字重叠、零裁切、零压图标/边框/箭头</li>
+          <li><code>fidelity</code> (0–15)：版式平衡、配色对比度、与原图整体视觉还原度</li>
+          <li><code>sources</code> (0–10)：底图无失真/裁坏/伪影/残留重影</li>
+        </ul>
+      </div>
+    </div>
+    <div class="formula-box">
+      GAAC Composite Score = 0.60 × L1_Objective + 0.40 × L2_Subjective_Mean &nbsp;&nbsp;(任一 Hard Gate 失败则 Composite = 0)
+    </div>
+  </section>
+
+  <!-- 5. L3 Performance & Tiers -->
+  <section id="performance">
+    <h2><span class="step">05</span> L3 性能效率指标与 GAAC 认证分级</h2>
+    <p>
+      性能指标独立记账于 <code>results/trials.csv</code>，绝不用“跑得快”掩盖质量缺陷，但高档认证要求<strong>质量与效率双达标</strong>。
+      Token 成本统一按 <code>octos-org/benchmark</code> 排行榜单价折算（未命中输入 <code>$0.20/M</code>、缓存命中输入 <code>$0.006/M</code>、输出 <code>$0.60/M</code>），并强制记录硬件拓扑（<code>single_node_local_oasp</code> vs <code>cloud_cluster</code>）。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>GAAC 等级</th>
+            <th>Hard Gates</th>
+            <th class="num">综合分 Composite</th>
+            <th class="num">L2 视觉均分 / 最低页</th>
+            <th class="num">文案覆盖</th>
+            <th class="num">单页耗时</th>
+            <th class="num">模型调用 / 页</th>
+            <th class="num">输出 Token / 页</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pill gold">GAAC-Gold</span> 旗舰标杆</td>
+            <td><span class="pill pass">ALL PASS</span></td>
+            <td class="num"><strong>≥ 95.0</strong></td>
+            <td class="num">≥ 96 / ≥ 93</td>
+            <td class="num">≥ 99.0%</td>
+            <td class="num"><strong>≤ 120 s</strong>（8页 ≤ 16m）</td>
+            <td class="num"><strong>≤ 6 次</strong></td>
+            <td class="num"><strong>≤ 40K</strong></td>
+          </tr>
+          <tr>
+            <td><span class="pill silver">GAAC-Silver</span> 生产可用</td>
+            <td><span class="pill pass">ALL PASS</span></td>
+            <td class="num">≥ 90.0</td>
+            <td class="num">≥ 93 / ≥ 88</td>
+            <td class="num">≥ 97.0%</td>
+            <td class="num">≤ 240 s（8页 ≤ 32m）</td>
+            <td class="num">≤ 20 次</td>
+            <td class="num">—</td>
+          </tr>
+          <tr>
+            <td><span class="pill bronze">GAAC-Bronze</span> 功能通过</td>
+            <td><span class="pill pass">ALL PASS</span></td>
+            <td class="num">≥ 85.0</td>
+            <td class="num">≥ 88 / —</td>
+            <td class="num">≥ 94.0%</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+          </tr>
+          <tr>
+            <td><span class="pill fail">FAIL</span> 不合格</td>
+            <td>任一 Fail 或低于 Bronze</td>
+            <td class="num">&lt; 85.0</td>
+            <td class="num">&lt; 88</td>
+            <td class="num">&lt; 94.0%</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. Leaderboard -->
+  <section id="leaderboard">
+    <h2><span class="step">06</span> 首批实测基线（<code>results/trials.csv</code>）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Track</th>
+            <th>Harness / 模式</th>
+            <th>模型</th>
+            <th>推理底座</th>
+            <th class="num">通过页</th>
+            <th class="num">L1 客观</th>
+            <th class="num">L2 视觉</th>
+            <th class="num">综合分</th>
+            <th class="num">文案%</th>
+            <th class="num">耗时(分)</th>
+            <th class="num">调用/页</th>
+            <th class="num">输出/页</th>
+            <th class="num">成本($)</th>
+            <th>认证</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>kdn-hard8</code></td>
+            <td><strong>octos-next (packed_v2)</strong></td>
+            <td>DeepSeek-V4.1-Flash-1214</td>
+            <td>单机 OASP (8路)</td>
+            <td class="num">8/8</td>
+            <td class="num"><strong>99.87</strong></td>
+            <td class="num"><strong>98.00</strong></td>
+            <td class="num"><strong>99.12</strong></td>
+            <td class="num">99.78%</td>
+            <td class="num"><strong>13.41</strong></td>
+            <td class="num"><strong>3.25</strong></td>
+            <td class="num"><strong>26.2K</strong></td>
+            <td class="num"><strong>$0.166</strong></td>
+            <td><span class="pill gold">GAAC-Gold</span></td>
+          </tr>
+          <tr>
+            <td><code>kdn-hard3-subset</code></td>
+            <td>octos-next (agentic)</td>
+            <td>DeepSeek-V4.1-Flash-1214</td>
+            <td>单机 OASP (3路)</td>
+            <td class="num">3/3</td>
+            <td class="num">100.00</td>
+            <td class="num">98.67</td>
+            <td class="num">99.47</td>
+            <td class="num">100.00%</td>
+            <td class="num">28.68</td>
+            <td class="num">71.00</td>
+            <td class="num">118.8K</td>
+            <td class="num">$0.586</td>
+            <td><span class="pill bronze">GAAC-Bronze</span></td>
+          </tr>
+          <tr>
+            <td><code>kdn-hard3-subset</code></td>
+            <td>octos-main (agentic_peer_wf)</td>
+            <td>DeepSeek-V4.1-Flash-1214</td>
+            <td>单机 OASP (3路, 262K)</td>
+            <td class="num">0/3</td>
+            <td class="num">0.00</td>
+            <td class="num">0.00</td>
+            <td class="num">0.00</td>
+            <td class="num">0.00%</td>
+            <td class="num">40.01*</td>
+            <td class="num">137.33</td>
+            <td class="num">103.9K</td>
+            <td class="num">$0.556</td>
+            <td><span class="pill fail">FAIL</span></td>
+          </tr>
+          <tr>
+            <td><code>agentos-oaosf-22p-ref</code></td>
+            <td>octos-jit (packed_commands)</td>
+            <td>deepseek-flash</td>
+            <td>云端 API (22路)</td>
+            <td class="num">22/22</td>
+            <td class="num">98.50</td>
+            <td class="num">96.36</td>
+            <td class="num">97.64</td>
+            <td class="num">99.00%</td>
+            <td class="num">18.07</td>
+            <td class="num">4.73</td>
+            <td class="num">70.6K</td>
+            <td class="num">$2.034</td>
+            <td><span class="pill silver">GAAC-Silver</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px; color:var(--muted); margin-top:8px;">
+      * <code>octos-main</code>（<code>0271855f9</code>，同为 262K 上下文跑 <code>P07/P15/P16</code>）：前 32.7 分钟消耗 412 次调用（Coordinator 115 次 + 3 Maker + 3 Reviewer）并触发 4 次 115K 内置压缩，仅 <code>P07</code> 打出 88 分未通过、其余两页未评审，随后 7 条长上下文并行会话同时触发推理端首字超时（58–98s）直至 40 分钟超时未产出 <code>.pptx</code>。相比之下 <code>octos-next Packed v2</code> 靠纯 Rust OCR 草案 + 增量补丁单轮会话（用完即 <code>ctx.drop</code>），8 页全过仅需 13.41 分钟、26 次 Worker 调用、0 压缩、成本 $0.166。
+    </p>
+  </section>
+
+  <!-- 7. Measurement Traps -->
+  <section id="traps">
+    <h2><span class="step">07</span> 测量陷阱与防作弊清单（Measurement Traps）</h2>
+    <div class="trap-list">
+      <div class="trap"><strong>1. 原图直贴冒充可编辑</strong>把含字参考图直接设成背景图在肉眼下接近 100 分但 0 可编辑。通过 L1 参考图 SHA-256 拦截 + L2 去字重渲染右栏视觉核验彻底杜绝。</div>
+      <div class="trap"><strong>2. 跨平台字体漂移</strong>macOS 有苹方而裸 Linux 会退回方块或宋体。裁判端强制统一内置开源 CJK 无衬线字体包（<code>craft-fonts</code> / <code>Noto Sans CJK SC</code>）。</div>
+      <div class="trap"><strong>3. 同源模型自评虚高</strong>用被测模型评自己常虚高 3–5 分。正式榜单强制使用跨家族解耦盲评裁判（<code>temperature=0</code>）+ 人工抽检。</div>
+      <div class="trap"><strong>4. 上下文与静默压缩不对称</strong>固定并记录 <code>context_window</code>、<code>max_output_tokens</code>、<code>effort</code> 与实际压缩次数（实测中旧版 115K 静默压缩曾直接丢失坐标精度）。</div>
+      <div class="trap"><strong>5. 单机带宽 vs 云端集群混比墙时</strong>跨硬件只可横比 <code>calls/slide</code>、<code>output_tokens/slide</code> 与统一单价成本；墙上耗时对比必须在同一推理端点配对进行。</div>
+      <div class="trap"><strong>6. 联网泄露与自供截图</strong>所有受试运行均在 Harbor <code>allowlist</code> 离线沙箱下进行，且评测端只收 <code>.pptx</code>，绝不读取 Agent 自建 PNG 预览。</div>
+    </div>
+  </section>
+
+  <!-- 8. Run Commands -->
+  <section id="run">
+    <h2><span class="step">08</span> 一键运行与评测命令</h2>
+    <pre><code># 1. 使用中立适配器在 Track A 或 Track B 上跑任意 Agent / Harness
+./gaac-pptx/adapters/run_octos_next.sh gaac-pptx/tasks/kdn-hard8 /tmp/run-kdn \
+  DeepSeek-V4.1-Flash-1214-oQ4e-ngram-mtp ws://127.0.0.1:8000/v1/oasp/ws oasp
+
+./gaac-pptx/adapters/run_claude_code.sh gaac-pptx/tasks/kdn-hard8 /tmp/run-cc claude-sonnet-4-6
+./gaac-pptx/adapters/run_codex.sh gaac-pptx/tasks/agentos-hard8 /tmp/run-codex gpt-5.4
+
+# 2. L1 客观硬指标 + 反作弊评分（100% 离线）
+python3 gaac-pptx/eval/score_objective.py \
+  --pptx /tmp/run-kdn/output/kdn-hard8.pptx \
+  --checks gaac-pptx/tasks/kdn-hard8/checks.json \
+  --out /tmp/run-kdn/l1.json
+
+# 3. L2 独立重渲染 + 三联反作弊对照图 + 解耦盲评打分
+GAAC_JUDGE_BASE_URL=https://api.example.com/v1 \
+GAAC_JUDGE_API_KEY="$JUDGE_KEY" \
+GAAC_JUDGE_MODEL=claude-opus-4-6 \
+python3 gaac-pptx/eval/score_subjective.py \
+  --pptx /tmp/run-kdn/output/kdn-hard8.pptx \
+  --checks gaac-pptx/tasks/kdn-hard8/checks.json \
+  --renderer octos-office \
+  --wall-secs 804.72 --llm-calls 26 --output-tokens 209373 \
+  --work-dir /tmp/run-kdn/judge \
+  --out /tmp/run-kdn/gaac-report.json
+
+# 4. 汇总 trials.csv 生成 Markdown 排行榜
+python3 gaac-pptx/eval/summarize.py</code></pre>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    GAAC-PPTX-Editable v1 · Part of <strong>octos-org/benchmark</strong> · Deterministic OOXML L1 + Decoupled Blind Visual L2 + Efficiency L3
+  </div>
+</footer>
+
+<script>
+  function showTrack(track, btn) {
+    document.getElementById('gal-kdn').classList.toggle('hidden', track !== 'kdn');
+    document.getElementById('gal-agentos').classList.toggle('hidden', track !== 'agentos');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
