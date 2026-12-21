@@ -1,0 +1,20 @@
+version = "1.0"
+
+[metadata]
+benchmark = "gaac-pptx-editable-v1"
+track = "agentos-hard8"
+mode = "raw_image_reconstruction"
+difficulty = "very_hard"
+slide_count = 8
+language = "zh-CN/en-US"
+deliverable = "output/agentos-hard8.pptx"
+
+[agent]
+timeout_sec = 3000
+network_mode = "allowlist"
+
+[verifier]
+timeout_sec = 300
+objective_script = "../../eval/score_objective.py"
+subjective_script = "../../eval/score_subjective.py"
+checks = "checks.json"
