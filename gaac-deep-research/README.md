@@ -89,16 +89,18 @@ Every trial logs its `search_backend` class (`open_web_searxng`, `commercial_sea
 
 ## 4. Initial Verified Baselines (`results/trials.csv`)
 
-Recompute anytime via `python3 gaac-deep-research/eval/summarize.py` (all L1 scores below were computed directly by `eval/score_objective.py` including headless Chrome `getBBox()` probing on unmodified run artifacts; decoupled cross-family L2 blind review pending external judge run):
+Recompute anytime via `python3 gaac-deep-research/eval/summarize.py`. Every L1 score was computed directly by `eval/score_objective.py` (including independent headless Chrome `getBBox()` probing on unmodified run artifacts), and every L1-PASS run was graded by an **independent 3-family cross-family blind L2 panel** (OpenAI `gpt-6.3-astra` via `codex` + Anthropic `claude-sonnet-5-5-medium` via `agy` + Google `gemini-4-neon-medium` via `agy` — zero DeepSeek overlap — inspecting anonymized Markdown + judge-rendered top/overview/SVG-gallery PNGs; full reviews archived in [`results/*-gaac.json`](results/)):
 
-| Track | Contestant Agent / Mode | Model | Search Backend | Hard Gates | L1 Obj | Anchor % | Inline `[N]` | PDFs | SVG Ov | L2 Blind | Composite | Wall (m) | Calls | Cost (Board $) | Tier |
+| Track | Contestant Agent / Mode | Model | Search Backend | Hard Gates | L1 Obj | Anchor % | Inline `[N]` | PDFs | SVG Ov | L2 Blind *(3-Family)* | Composite | Wall (m) | Calls | Cost (Board $) | Tier |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
-| `asml-neways-deepdive` | **octos-next (`blind_1sentence_gapcheck_pdf`)** | DeepSeek-V4.1-Flash-1214 | `open_web_searxng` | **PASS** | **95.76** | **97.17%** | **322** | **4** | **0** | pending | — | **16.3** | **46** | **$0.138** | **L1-PASS (L2 pending)** |
+| `asml-neways-deepdive` | **octos-next (`blind_1sentence_gapcheck_pdf`)** | DeepSeek-V4.1-Flash-1214 | `open_web_searxng` | **PASS** | **95.76** | **97.17%** | **322** | **4** | **0** | **84.33** *(78/87/88)* | **90.62** | **16.3** | **46** | **$0.138** | **GAAC-Silver** |
+| `asml-neways-deepdive` | octos-next (`scaffolded_2turn_prefix`) | DeepSeek-V4.1-Flash-1214 | `open_web_searxng` | PASS | 94.00 | 100.00% | 459 | 10 | 3 *(1 sev)* | **86.33** *(80/88/91)* | **90.55** | 32.4 | 97 | $0.244 | **GAAC-Silver** |
 | `asml-neways-deepdive` | octos-next (`blind_1sentence_prefix`) | DeepSeek-V4.1-Flash-1214 | `open_web_searxng` | FAIL | 0.00 *(70.94 ungated)* | 96.70% | 0 | 1 | 5 *(3 sev)* | — | **0.00** | 13.9 | 51 | $0.104 | **FAIL** |
-| `asml-neways-deepdive` | octos-next (`scaffolded_2turn_prefix`) | DeepSeek-V4.1-Flash-1214 | `open_web_searxng` | PASS | 94.00 | 100.00% | 459 | 10 | 3 *(1 sev)* | pending | — | 32.4 | 97 | $0.244 | L1-PASS (L2 pending) |
-| `asml-supply-chain` | octos-next (`single_turn_prefix`) | DeepSeek-V4.1-Flash-1214 | `open_web_searxng` | PASS | 94.00 | 100.00% | 438 | 9 | 4 *(2 sev)* | pending | — | 32.1 | 108 | $0.244 | L1-PASS (L2 pending) |
+| `asml-supply-chain` | octos-next (`single_turn_prefix`) | DeepSeek-V4.1-Flash-1214 | `open_web_searxng` | PASS | 94.00 | 100.00% | 438 | 9 | 4 *(2 sev)* | **83.00** *(79/86/84)* | **89.05** | 32.1 | 108 | $0.244 | **GAAC-Silver** |
 
-*Notice the paired blind A/B signal on Track B (`asml-neways-deepdive`, exact same 1-sentence raw typo prompt):* `blind_1sentence_prefix` failed Hard Gates (`0` inline citations, `5` SVG box overflows including `3` severe, ASML annual report PDFs skipped), whereas `blind_1sentence_gapcheck_pdf` (native 35 MiB PDF extraction + automatic 2nd-round Gap-Check + `getBBox()` SVG self-check) achieved **L1 = 95.76**, **0 SVG overflows**, **4/4 official ASML annual report PDFs parsed natively**, **322 resolved inline `[N]` citations**, and **−10% LLM calls (`46`)** in `16.3` minutes at `$0.138`.
+*Key benchmark takeaways from full L1 + 3-family blind L2 scoring:*
+- **Paired blind A/B on Track B (`asml-neways-deepdive`, identical 1-sentence raw typo prompt):** `blind_1sentence_prefix` failed Hard Gates (`0` inline citations, `5` SVG overflows, `0.00` FAIL), whereas `blind_1sentence_gapcheck_pdf` (native 35 MiB PDF extraction + automatic 2nd-round Gap-Check + `getBBox()` SVG self-check) reached **`L1 = 95.76`**, **`L2 = 84.33`**, and **`Composite = 90.62`** (**GAAC-Silver**) — even edging out the 2-turn scaffolded non-blind reference (`90.55`) in **half the wall time (`16.3m` vs `32.4m`) and nearly half the calls (`46` vs `97`)**.
+- **Unsaturated `GAAC-Gold` frontier:** `blind_1sentence_gapcheck_pdf` met every `GAAC-Gold` requirement on L1 (`95.76 ≥ 88`), Composite (`90.62 ≥ 90`), 0 SVG overflows, wall time (`16.3m ≤ 25m`), LLM calls (`46 ≤ 60`), and cost (`$0.138 ≤ $1.00`), but was held at **GAAC-Silver** because the strict 3-family blind panel scored `L2 = 84.33 < 90.0` (flagging financial-ratio denominator precision, EV vs. Equity comparability, and secondary-source reliance). That confirms the L2 rubric discriminates real analytical rigor beyond mechanical coverage.
 
 ---
 
@@ -136,7 +138,7 @@ python3 gaac-deep-research/eval/score_objective.py \
   --verify-urls 10 \
   --out /tmp/gaac-run-custom/l1.json
 
-# 3. L2 Independent Screenshot Rendering + Cross-Family Blind Judging + GAAC Tiering
+# 3A. L2 Independent Screenshot Rendering + Cross-Family Blind Judging (OpenAI-compatible HTTP API)
 GAAC_JUDGE_BASE_URL=https://api.example.com/v1 \
 GAAC_JUDGE_API_KEY="$JUDGE_KEY" \
 GAAC_JUDGE_MODELS="claude-opus-4-6,gemini-2.5-pro" \
@@ -147,6 +149,16 @@ python3 gaac-deep-research/eval/score_subjective.py \
   --verify-urls 10 \
   --wall-secs 980 --llm-calls 46 --cost-board-usd 0.138 \
   --work-dir /tmp/gaac-run-custom/judge \
+  --out /tmp/gaac-run-custom/gaac-report.json
+
+# 3B. Or use authenticated local cross-family CLI judges (`cli:codex:`, `cli:agy:`, `cli:claude:`)
+python3 gaac-deep-research/eval/score_subjective.py \
+  --md /tmp/gaac-run-custom/output/report.md \
+  --html /tmp/gaac-run-custom/output/report.html \
+  --checks gaac-deep-research/tasks/asml-neways-deepdive/checks.json \
+  --judge-models "cli:codex:gpt-6.3-astra,cli:agy:claude-sonnet-5-5-medium,cli:agy:gemini-4-neon-medium" \
+  --wall-secs 980 --llm-calls 46 --cost-board-usd 0.138 \
+  --work-dir /tmp/gaac-blind-judge \
   --out /tmp/gaac-run-custom/gaac-report.json
 
 # 4. Recompute Markdown Leaderboard
