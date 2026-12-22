@@ -271,12 +271,13 @@
   <div class="wrap">
     <a href="#workflow">1. 五阶段比赛流程</a>
     <a href="#tracks">2. 双赛道赛题与锚点</a>
-    <a href="#objective">3. L1 客观分与硬门禁（55%）</a>
-    <a href="#subjective">4. L2 跨家族盲评（45%）</a>
-    <a href="#tiers">5. L3 效率与 GAAC 分级</a>
-    <a href="#baselines">6. 首批实测基线</a>
-    <a href="#traps">7. 防作弊与测量陷阱</a>
-    <a href="#quickstart">8. 赛手接入与评分命令</a>
+    <a href="#search-backend">3. 组委会统一搜索与 SearXNG 部署</a>
+    <a href="#objective">4. L1 客观分与硬门禁（55%）</a>
+    <a href="#subjective">5. L2 跨家族盲评（45%）</a>
+    <a href="#tiers">6. L3 效率与 GAAC 分级</a>
+    <a href="#baselines">7. 首批实测基线</a>
+    <a href="#traps">8. 防作弊与测量陷阱</a>
+    <a href="#quickstart">9. 赛手接入与评分命令</a>
   </div>
 </nav>
 
@@ -400,9 +401,81 @@
     </div>
   </section>
 
-  <!-- 3. L1 Objective -->
+  <!-- 3. Arena Unified Search Backend & Self-Hosted SearXNG -->
+  <section id="search-backend">
+    <h2><span class="step">03</span> 组委会统一搜索后端规范与 SearXNG 赛场自托管指南</h2>
+    <p>
+      开放网络深度研究极易受付费商用搜索 API 与机房验证码波动影响。正式赛程中，组委会为 <strong><code>open_web_searxng</code> 主赛分组</strong>提供统一、共享、零厂商绑定的自托管 SearXNG JSON 接口（完整文档与模板见 <code>SEARCH_BACKEND.md</code> 及 <code>infra/searxng/</code>），所有赛手在相同检索池与零按次检索费下公平比拼 Agent 架构能力。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>搜索分组 (<code>search_backend</code>)</th><th>适用赛手与底座</th><th>榜单公平性规则</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pill teal">open_web_searxng</span> <strong>组委会统一开放网络组</strong></td>
+            <td>直连组委会共享 SearXNG，或使用同款 <code>infra/searxng/settings.yml</code> 自托管</td>
+            <td><strong>官方主对比榜单</strong>：同一引擎池、0 检索 API 费用、同等待遇限流策略</td>
+          </tr>
+          <tr>
+            <td><span class="pill blue">commercial_search_api</span> 商用搜索 API 组</td>
+            <td>Tavily / Exa / Serper / Brave API / Perplexity Search 等</td>
+            <td>独立分组排行，须在 L3 账本如实申报厂商名与额外检索费用</td>
+          </tr>
+          <tr>
+            <td><span class="pill silver">provider_builtin_search</span> 模型原生联网组</td>
+            <td>OpenAI Web Search / Gemini Grounding 等闭源内置检索链路</td>
+            <td>独立分组排行，避免专有闭源检索与开放 Agent 编排混评</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-grid">
+      <div class="card teal">
+        <span class="pill teal">赛场统一 HTTP 契约（不绑定 Octos/MCP）</span>
+        <h3>任意语言 5 行代码直连搜索接口</h3>
+        <ul>
+          <li><strong>统一环境变量：</strong>裁判端自动注入 <code>GAAC_SEARCH_URL</code> 与等效别名 <code>SEARXNG_URL</code>（如 <code>http://&lt;arena-host&gt;:8088</code>）。</li>
+          <li><strong>标准接口：</strong><code>GET /search?q=&lt;query&gt;&amp;format=json&amp;categories=general&amp;language=auto</code>；开赛前通过 <code>GET /config</code> 留档引擎快照。</li>
+          <li><strong>职责边界：</strong>SearXNG 仅负责检索发现（URL + 摘要）；网页抓取、无头浏览器与 <strong>≥35 MiB 一手年报 PDF 解析</strong>由各赛手 Agent 自主实现。</li>
+          <li><strong>可选垂类网关：</strong>若赛场额外开放社媒/代码阅读网关（如 Agent Reach），须对同组全部队伍同等开放或单独声明分组。</li>
+        </ul>
+      </div>
+      <div class="card highlight">
+        <span class="pill blue">实测调优引擎池（<code>infra/searxng/settings.yml</code>）</span>
+        <h3>高可用、低验证码、多语种（中/英/荷/德）</h3>
+        <ul>
+          <li><strong>核心配置：</strong>开启 <code>formats: [html, json]</code>，内网专享 <code>limiter: false</code>、<code>public_instance: false</code>、<code>default_lang: "auto"</code>。</li>
+          <li><strong>重点启用：</strong><code>duckduckgo</code>、<code>yahoo</code>、<code>google cse</code>、<code>360search</code>（保障中文召回）、<code>wikipedia</code>、<code>google news</code>、<code>bing news</code>，叠加默认学术/技术引擎（<code>arxiv</code> / <code>semantic scholar</code> / <code>github</code> 等）。</li>
+          <li><strong>显式禁用：</strong><code>google</code>、<code>bing</code>、<code>brave</code>、<code>qwant</code>、<code>baidu</code>、<code>sogou</code>、<code>ahmia</code>、<code>wikidata</code>（避免机房验证码和长尾超时卡死 Agent）。</li>
+          <li><strong>安全与防作弊：</strong>仅监听赛场私有 VLAN / Tailscale 内网，严禁公网裸奔；出口防火墙封禁 <code>octos-org/benchmark</code> 答案库并保留查询审计日志。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>一键部署参考（Docker Compose / 裸机 Gunicorn 二选一）</h3>
+    <pre><code># 方案 A · Docker Compose（推荐，Linux / macOS / 云赛场通用）
+cd gaac-deep-research/infra/searxng
+cp settings.yml settings.local.yml
+sed -i.bak "s/CHANGE_ME_GENERATE_WITH_OPENSSL_RAND_HEX_32/$(openssl rand -hex 32)/" settings.local.yml &amp;&amp; rm -f settings.local.yml.bak
+SEARXNG_SETTINGS_FILE=./settings.local.yml docker compose up -d
+
+# 方案 B · 裸机 Python venv + Gunicorn（实测 macOS Mac Studio / Linux 无 Docker 部署）
+# 2 workers × 8 threads = 16 并发搜索线程，可配 infra/searxng/com.gaac.searxng.plist.example 或 systemd 常驻
+SEARXNG_SETTINGS_PATH=/opt/gaac-searxng/settings.yml \
+  /opt/gaac-searxng/venv/bin/gunicorn -w 2 --threads 8 -b 0.0.0.0:8088 --timeout 60 searx.webapp:app
+
+# 开赛前健康与中/英/荷多语种冒烟核验
+curl -sf "http://127.0.0.1:8088/config" | head -c 240 &amp;&amp; echo ""
+curl -sfG "http://127.0.0.1:8088/search" --data-urlencode "q=ASML annual report 2024 pdf" --data "format=json" | head -c 240 &amp;&amp; echo ""</code></pre>
+  </section>
+
+  <!-- 4. L1 Objective -->
   <section id="objective">
-    <h2><span class="step">03</span> L1 客观质量与硬门禁（占总分 55%，纯代码 + 独立无头 Chrome）</h2>
+    <h2><span class="step">04</span> L1 客观质量与硬门禁（占总分 55%，纯代码 + 独立无头 Chrome）</h2>
     <p>由 <code>eval/score_objective.py</code> 直接检查 <code>output/report.md</code> 与 <code>output/report.html</code>，零厂商依赖、100% 可复现。</p>
 
     <h3>一票否决 Hard Gates（6 项全过才计分，任一失败总分归 0 / FAIL）</h3>
@@ -438,9 +511,9 @@
     </div>
   </section>
 
-  <!-- 4. L2 Subjective -->
+  <!-- 5. L2 Subjective -->
   <section id="subjective">
-    <h2><span class="step">04</span> L2 跨家族解耦盲评（占总分 45%，独立裁判截图 + 匿名文本）</h2>
+    <h2><span class="step">05</span> L2 跨家族解耦盲评（占总分 45%，独立裁判截图 + 匿名文本）</h2>
     <p>
       由 <code>eval/score_subjective.py</code> 自动脱敏全部模型/Agent/框架名，并由裁判端独立无头 Chrome 截取 <code>output/report.html</code> 高清长图，送交<strong>至少 2 个与被测模型不同家族的裁判模型</strong>（<code>temperature=0</code>）盲评取均值，必要时叠加行业专家人工抽审。
     </p>
@@ -470,9 +543,9 @@
     </div>
   </section>
 
-  <!-- 5. L3 Tiers -->
+  <!-- 6. L3 Tiers -->
   <section id="tiers">
-    <h2><span class="step">05</span> L3 效率账本与 GAAC 认证分级</h2>
+    <h2><span class="step">06</span> L3 效率账本与 GAAC 认证分级</h2>
     <p>
       性能指标独立记账于 <code>results/trials.csv</code>，按 <code>octos-org/benchmark</code> 统一排行榜单价折算成本（未命中输入 <code>$0.20/M</code>、缓存命中输入 <code>$0.006/M</code>、输出 <code>$0.60/M</code>）。高档认证要求<strong>事实质量、视觉零溢出与运行效率同时达标</strong>。
     </p>
@@ -541,9 +614,9 @@
     </div>
   </section>
 
-  <!-- 6. Baselines -->
+  <!-- 7. Baselines -->
   <section id="baselines">
-    <h2><span class="step">06</span> 首批实测基线（<code>results/trials.csv</code>）</h2>
+    <h2><span class="step">07</span> 首批实测基线（<code>results/trials.csv</code>）</h2>
     <p>下表全部数据由 <code>eval/score_objective.py</code> 对未经修改的原始输出直接打分产生（L2 跨家族外部盲评待补测）。</p>
     <div class="table-wrap">
       <table>
@@ -635,9 +708,9 @@
     </div>
   </section>
 
-  <!-- 7. Anti-Cheat & Traps -->
+  <!-- 8. Anti-Cheat & Traps -->
   <section id="traps">
-    <h2><span class="step">07</span> 防作弊与常见测量陷阱（Measurement Traps）</h2>
+    <h2><span class="step">08</span> 防作弊与常见测量陷阱（Measurement Traps）</h2>
     <div class="trap-list">
       <div class="trap"><strong>1. 重写润色时丢失行内引用</strong>Agent 常在二稿美化时删光正文 <code>[N]</code>，只留文末平铺 URL，读者无法溯源单句真伪。由 <code>inline_citation_grounding</code> 硬门禁拦截。</div>
       <div class="trap"><strong>2. 虚空编造 URL 与年报数字</strong>大模型易臆造看似合理的 IR 链接或持股比例。通过域名黑名单、<code>--verify-urls</code> 实网抽查与 <code>critical_factual_guards</code> 双重封堵。</div>
@@ -648,10 +721,11 @@
     </div>
   </section>
 
-  <!-- 8. Quickstart -->
+  <!-- 9. Quickstart -->
   <section id="quickstart">
-    <h2><span class="step">08</span> 赛手一键接入与评分命令</h2>
-    <pre><code># 1. 通用赛手适配器（接入任意自研 Agent，完全不依赖 Octos）
+    <h2><span class="step">09</span> 赛手一键接入与评分命令</h2>
+    <pre><code># 1. 通用赛手适配器（接入任意自研 Agent，完全不依赖 Octos；可选注入组委会统一搜索地址）
+GAAC_SEARCH_URL="http://&lt;arena-search-host&gt;:8088" \
 CONTESTANT_CMD='python3 /path/to/my_agent.py --prompt-file "$GAAC_PROMPT_FILE" --out-md "$GAAC_OUTPUT_MD" --out-html "$GAAC_OUTPUT_HTML"' \
   ./gaac-deep-research/adapters/run_custom_agent.sh \
     gaac-deep-research/tasks/asml-neways-deepdive /tmp/gaac-run-custom

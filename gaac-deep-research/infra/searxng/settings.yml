@@ -1,0 +1,67 @@
+# GAAC-DeepResearch v1 — Reference Self-Hosted SearXNG Profile
+#
+# Field-validated for bilingual / multilingual (EN, ZH, NL, DE) open-web
+# Deep Research benchmarks with low CAPTCHA rate and JSON API enabled.
+#
+# SECURITY:
+#   1. Replace `secret_key` with `openssl rand -hex 32` before starting.
+#   2. Keep this service on a private arena VLAN / Tailscale / internal host
+#      (`limiter: false` must NOT be exposed to the public internet).
+
+use_default_settings: true
+
+general:
+  instance_name: "GAAC Arena SearXNG"
+  contact_url: "mailto:ops@localhost"
+  enable_metrics: false
+
+search:
+  safe_search: 0
+  autocomplete: ""
+  default_lang: "auto"
+  formats:
+    - html
+    - json
+
+server:
+  port: 8088
+  bind_address: "0.0.0.0"
+  secret_key: "CHANGE_ME_GENERATE_WITH_OPENSSL_RAND_HEX_32"
+  limiter: false
+  public_instance: false
+  image_proxy: false
+
+engines:
+  # Core multilingual web & news engines (high uptime, low CAPTCHA rate)
+  - name: duckduckgo
+    disabled: false
+  - name: yahoo
+    disabled: false
+  - name: google cse
+    disabled: false
+  - name: 360search
+    disabled: false
+  - name: wikipedia
+    disabled: false
+  - name: google news
+    disabled: false
+  - name: bing news
+    disabled: false
+
+  # Disabled due to frequent datacenter CAPTCHAs, rate-limits, or high tail latency
+  - name: bing
+    disabled: true
+  - name: brave
+    disabled: true
+  - name: google
+    disabled: true
+  - name: qwant
+    disabled: true
+  - name: baidu
+    disabled: true
+  - name: sogou
+    disabled: true
+  - name: ahmia
+    disabled: true
+  - name: wikidata
+    disabled: true
