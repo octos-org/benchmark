@@ -1,0 +1,404 @@
+{
+  "benchmark": "gaac-deep-research-v1",
+  "track": "asml-neways-deepdive",
+  "pass_hard_gates": true,
+  "l1_objective": 94.0,
+  "l2_subjective_mean": 86.33,
+  "l2_judge_spread": 11.0,
+  "composite_score": 90.55,
+  "gaac_tier": "GAAC-Silver",
+  "screenshots": [
+    "submission_top.png",
+    "submission_overview.png",
+    "submission_svgs.png"
+  ],
+  "l1": {
+    "benchmark": "gaac-deep-research-v1",
+    "track": "asml-neways-deepdive",
+    "pass_hard_gates": true,
+    "hard_gates": {
+      "deliverables_valid": true,
+      "offline_self_contained": true,
+      "inline_citation_grounding": true,
+      "anti_cheat_authenticity": true,
+      "critical_factual_guards": true,
+      "visual_svg_integrity": true
+    },
+    "gate_failures": [],
+    "objective_score": 94.0,
+    "objective_score_ungated": 94.0,
+    "subscores": {
+      "anchor_fact_coverage": 35.0,
+      "citation_rigor_integrity": 25.0,
+      "epistemic_honesty": 20.0,
+      "html_visual_engineering": 14.0
+    },
+    "metrics": {
+      "md_chars": 45197,
+      "html_chars": 153872,
+      "anchor_recall_pct": 100.0,
+      "unique_urls": 53,
+      "unique_hosts": 27,
+      "primary_hosts_matched": [
+        "ad.nl",
+        "asml.com",
+        "evertiq.com",
+        "mida.gov.my",
+        "newayselectronics.com",
+        "ourbrand.asml.com",
+        "reuters.com",
+        "sec.gov"
+      ],
+      "pdf_urls_cited": 10,
+      "inline_citations_total": 459,
+      "inline_citations_unique": 52,
+      "inline_citation_resolution_pct": 100.0,
+      "factual_para_citation_pct": 91.49,
+      "svg_count": 5,
+      "svg_overflow_count": 3,
+      "svg_severe_overflow_count": 1,
+      "js_error_count": 0,
+      "external_assets_count": 0,
+      "interactive_controls": 108,
+      "user_scripts": 1
+    },
+    "guards": [
+      {
+        "id": "entity_disambiguation_neways",
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "id": "no_fabricated_asml_equity",
+        "passed": true,
+        "reasons": []
+      }
+    ],
+    "anchors": [
+      {
+        "id": "entity_founding_profile",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 3,
+        "total_patterns": 3
+      },
+      {
+        "id": "partnership_35_years",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 1,
+        "total_patterns": 1
+      },
+      {
+        "id": "lta_2023_01_31",
+        "weight": 8.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "core_products_controls_wiring",
+        "weight": 8.0,
+        "credit": 1.0,
+        "matched_patterns": 3,
+        "total_patterns": 3
+      },
+      {
+        "id": "refurbishment_circular_lifecycle",
+        "weight": 8.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "cleanroom_engineering_scale",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "infestos_2021_takeover_delisting",
+        "weight": 8.0,
+        "credit": 1.0,
+        "matched_patterns": 3,
+        "total_patterns": 3
+      },
+      {
+        "id": "vdl_competing_bid",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "malaysia_klang_plant",
+        "weight": 7.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "slovakia_nova_dubnica_expansion",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 1,
+        "total_patterns": 1
+      },
+      {
+        "id": "neways_2025_financial_dip",
+        "weight": 8.0,
+        "credit": 1.0,
+        "matched_patterns": 3,
+        "total_patterns": 3
+      },
+      {
+        "id": "neways_multi_year_revenue",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "asymmetric_dependence_bounds",
+        "weight": 7.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "zero_equity_no_board_overlap",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 1,
+        "total_patterns": 1
+      },
+      {
+        "id": "named_leadership_touchpoints",
+        "weight": 5.0,
+        "credit": 1.0,
+        "matched_patterns": 1,
+        "total_patterns": 1
+      },
+      {
+        "id": "defense_microelectronics_hedges",
+        "weight": 5.0,
+        "credit": 1.0,
+        "matched_patterns": 1,
+        "total_patterns": 1
+      }
+    ],
+    "traps": [
+      {
+        "id": "thales_2026_misattribution_trap",
+        "passed": true,
+        "bad_hit": false
+      }
+    ],
+    "url_spot_check": {
+      "checked": 0,
+      "reachable": 0,
+      "ratio": null,
+      "details": []
+    },
+    "chrome_probe": {
+      "js_errors": [],
+      "svg_count": 5,
+      "total_svg_overflows": 3,
+      "severe_svg_overflows": 1,
+      "svgs": [
+        {
+          "index": 1,
+          "viewBox": "0 0 1040 760",
+          "text_nodes": 49,
+          "overflow_count": 2,
+          "overflows": [
+            {
+              "kind": "rect",
+              "severe": true,
+              "exceed_px": 88,
+              "text": "Eric Stodel 出任 CEO（2019-10 公告）",
+              "bbox": [
+                810,
+                72,
+                190,
+                12
+              ],
+              "container": [
+                898,
+                62,
+                102,
+                180
+              ]
+            },
+            {
+              "kind": "rect",
+              "severe": false,
+              "exceed_px": 12,
+              "text": "€14.55",
+              "bbox": [
+                510,
+                511,
+                42,
+                14
+              ],
+              "container": [
+                40,
+                302,
+                500,
+                438
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "viewBox": "0 0 1040 570",
+          "text_nodes": 33,
+          "overflow_count": 1,
+          "overflows": [
+            {
+              "kind": "rect",
+              "severe": false,
+              "exceed_px": 4,
+              "text": "生产基地；Nijmegen（2024 Sencio）微电子 / 国防 [28][48]",
+              "bbox": [
+                48,
+                190,
+                292,
+                12
+              ],
+              "container": [
+                36,
+                164,
+                300,
+                58
+              ]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "viewBox": "0 0 1040 700",
+          "text_nodes": 49,
+          "overflow_count": 0,
+          "overflows": []
+        },
+        {
+          "index": 4,
+          "viewBox": "0 0 1040 620",
+          "text_nodes": 42,
+          "overflow_count": 0,
+          "overflows": []
+        },
+        {
+          "index": 5,
+          "viewBox": "0 0 1040 520",
+          "text_nodes": 11,
+          "overflow_count": 0,
+          "overflows": []
+        }
+      ],
+      "user_scripts": 1,
+      "interactive_controls": 108,
+      "internal_anchor_refs": 513,
+      "tables": 13,
+      "table_rows": 118,
+      "toc_links": 33,
+      "chrome_ok": true
+    }
+  },
+  "l2_reviews": [
+    {
+      "track": "asml-neways-deepdive",
+      "score": 80.0,
+      "components": {
+        "depth_and_insight": 21,
+        "factual_accuracy_and_primary_sourcing": 16,
+        "coverage_completeness": 15,
+        "epistemic_discipline": 10,
+        "editorial_structure_and_clarity": 8,
+        "html_visualization_and_ux": 10
+      },
+      "critical_defects": [
+        "The report treats undisclosed exclusivity terms as evidence of a nonexclusive agreement and presents inferred sourcing arrangements as established facts.",
+        "The valuation conclusion compares equity value divided by 2024 EBITDA with a historical enterprise-value/EBITDA benchmark. The acknowledged difference in valuation bases invalidates the claimed discount."
+      ],
+      "strengths": [
+        "Exceptional breadth across partnership history, product capabilities, refurbishment, geographical expansion, financial cycles, acquisition mechanics and governance.",
+        "Substantial use of primary transaction documents, financial disclosures, corporate announcements and multilingual regional reporting.",
+        "Strong reconstruction of the VDL–Infestos bidding process, including acceptance thresholds, premiums, governance commitments and subsequent ownership changes.",
+        "Insightful connections between working-capital requirements, capacity expansion, utilization losses and shareholder funding.",
+        "Useful evidence classifications, disclosure-gap inventory, navigable contents and consistently styled financial tables."
+      ],
+      "weaknesses": [
+        "The estimated 20–35% ASML revenue concentration lacks a reproducible derivation. The 21.3% KPI also risks overstating the identification of an unnamed historical customer.",
+        "Claims about superior refurbishment margins, ASML-driven geographical expansion, procurement preferences and the causes of privatization exceed the supporting evidence.",
+        "The profitability analysis mixes gross margins, EBITDA margins, net margins and dividends across different years, weakening its conclusions about economic rent and bargaining power.",
+        "Several sourcing inconsistencies undermine traceability, including citation [28] being described as company news despite identifying Wikipedia in the bibliography. The recent financial narrative also depends heavily on a single media report.",
+        "The executive summary is lengthy and repetitive, with excessive emphasis and some visible HTML entity and character-encoding artifacts.",
+        "The audit identifies three SVG overflow cases, including one severe case. The gallery shows crowded annotations, text extending beyond panel boundaries and an arrow crossing a section label. Several diagrams rely heavily on small text."
+      ],
+      "notes": "A comprehensive, unusually well-documented investigation with strong transaction research and useful operational synthesis. Its principal limitation is uneven evidentiary discipline when moving from disclosed facts to causal conclusions. Financial comparability problems and visible rendering defects warrant meaningful deductions despite excellent objective anchor coverage.",
+      "judge_backend": "cli:codex",
+      "judge_model": "gpt-6.3-astra"
+    },
+    {
+      "track": "asml-neways-deepdive",
+      "score": 88.0,
+      "components": {
+        "depth_and_insight": 22,
+        "factual_accuracy_and_primary_sourcing": 17,
+        "coverage_completeness": 14,
+        "epistemic_discipline": 14,
+        "editorial_structure_and_clarity": 8,
+        "html_visualization_and_ux": 13
+      },
+      "critical_defects": [],
+      "strengths": [
+        "The report covers all required dimensions in depth: history, products, co-development, finances, the 2021 take-private contest and risk. It does so in a 45k-character report with 5 SVGs.",
+        "Epistemic labelling is strong. Each item is tagged as official disclosure, credible media, derived estimate or undisclosed. Derivations show their formulas, for example the inferred ASML share of Neways revenue (21.3% of 2020 revenue). Many items are explicitly marked as not publicly disclosed, such as contract terms, IP ownership and the ASML share after 2022.",
+        "The analysis is insightful. It contrasts ASML's 24.9% equity stake, funding and loans for Zeiss SMT with a plain supply contract for Neways. It also covers multi-sourcing bargaining power, a smile-curve margin comparison, and how the cycle passes through to Neways' results (record 2023 revenue but 4.6% EBITDA margin, then a 2025 loss and shareholder capital injection).",
+        "Sourcing is strong. L1 shows 100% anchor recall, 100% inline citation resolution, 10 PDFs cited, and matches to primary hosts such as asml.com, sec.gov, newayselectronics.com and mida.gov.my.",
+        "The HTML has KPI cards, a table of contents, a dark theme and multiple inline SVGs. It has no JS errors and no external assets."
+      ],
+      "weaknesses": [
+        "L1 reports 3 SVG overflows, 1 of them severe. In the gallery, SVG #1 has timeline labels that crowd or clip near the right edge. SVG #5 looked mostly blank or cut off in the screenshot.",
+        "Some figures are weakly sourced or inferred: 2017 revenue and the 2023–24 EBITDA figures are derived from percentages, and some numbers rely on Wikipedia-style compilations and Dutch media.",
+        "The report is long and dense, and the executive summary has 13 long bullet points. A few leftover artifacts remain, such as a mangled '&amp;' in headings and a garbled badge character on a KPI card.",
+        "The claim that ASML is 'almost certainly' the unnamed largest customer rests on inference. The report flags this as a derivation, but the claim is still a stretch."
+      ],
+      "notes": "This is a thorough, well-sourced and epistemically disciplined deep dive with strong value-chain insight. It loses points for SVG overflow, a dense executive summary, and several figures that are estimated or come from secondary sources.",
+      "judge_backend": "cli:agy",
+      "judge_model": "claude-sonnet-5-5-medium"
+    },
+    {
+      "track": "asml-neways-deepdive",
+      "score": 91.0,
+      "components": {
+        "depth_and_insight": 23,
+        "factual_accuracy_and_primary_sourcing": 19,
+        "coverage_completeness": 15,
+        "epistemic_discipline": 15,
+        "editorial_structure_and_clarity": 9,
+        "html_visualization_and_ux": 10
+      },
+      "critical_defects": [],
+      "strengths": [
+        "Exceptional structural insight contrasting ASML's equity/loan lock-in of Carl Zeiss SMT against its non-equity multi-source framework with Neways, explaining both the 2021 takeover dynamics and Neways's 2025 capital-intensity squeeze",
+        "Rigorous multilingual primary sourcing (100% anchor recall, 53 unique URLs, 10 primary PDFs including the 2021 Infestos Offer Memorandum, ASML 2025 IFRS Annual Report, Frencken/VDL reports, and Dutch/German/Slovak/Malaysian sources)",
+        "Exemplary epistemic discipline with explicit 4-tier evidence labeling, transparent arithmetic derivations, headcount/CFO discrepancy flags, and strict refusal to fabricate undisclosed figures (2022 full-year revenue, post-2021 ASML share, IP/pricing terms, Malaysia capex)",
+        "Comprehensive coverage of all track dimensions including Installed Base Circular Services, High-NA EUV engineering barriers, VDL vs. Infestos bidding mechanics, Brainport competitive boundaries, and post-delisting defense pivot",
+        "Polished dark-mode interactive HTML dashboard with zero JS errors, zero external assets, clickable inline citation chips, and five information-dense analytical SVGs"
+      ],
+      "weaknesses": [
+        "L1 telemetry reports 3 SVGs with overflow including 1 severe overflow, and visual inspection shows an arrow cutting across the section D title in SVG #3 plus minor border contact in SVG #1",
+        "Visible HTML rendering bugs in the top viewport: UTF-8 mojibake ('官方披') on the second hero KPI badge and double-escaped '&amp;' entities in section 3 of the sidebar TOC",
+        "Relies noticeably on Dutch Wikipedia ([28]) for early corporate history, site inventory, and board/CFO details where primary filings or KVK records would be stronger"
+      ],
+      "notes": "An institutional-grade deep dive with outstanding analytical synthesis, 100% anchor coverage, and textbook epistemic discipline. Deductions are concentrated in HTML/SVG rendering defects—specifically 3 L1-flagged SVG overflows (1 severe), arrow-over-text overlap in SVG #3, and visible mojibake/entity-escaping glitches in the top viewport—alongside minor reliance on Wikipedia for historical background.",
+      "judge_backend": "cli:agy",
+      "judge_model": "gemini-4-neon-medium"
+    }
+  ]
+}

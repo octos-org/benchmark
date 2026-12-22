@@ -42,7 +42,13 @@ def main() -> int:
             if r.get("cost_board_usd")
             else board_cost_usd(in_u, in_c, out_t)
         )
-        l2 = r["l2_subjective_mean"] if r.get("l2_subjective_mean") else "pending"
+        if r.get("l2_subjective_mean"):
+            spread = r.get("l2_judge_spread", "")
+            l2 = f"{r['l2_subjective_mean']} *(Δ{spread})*" if spread else r["l2_subjective_mean"]
+        elif r.get("hard_gates_pass", "").lower() == "false":
+            l2 = "—"
+        else:
+            l2 = "pending"
         comp = f"**{r['composite_score']}**" if r.get("composite_score") else "—"
         print(
             f"| `{r['track']}` | {r['harness']} ({r['mode']}) | {r['model']} | {r['search_backend']} "

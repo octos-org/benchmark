@@ -1,0 +1,334 @@
+{
+  "benchmark": "gaac-deep-research-v1",
+  "track": "asml-neways-deepdive",
+  "pass_hard_gates": true,
+  "l1_objective": 95.76,
+  "l2_subjective_mean": 84.33,
+  "l2_judge_spread": 10.0,
+  "composite_score": 90.62,
+  "gaac_tier": "GAAC-Silver",
+  "screenshots": [
+    "submission_top.png",
+    "submission_overview.png",
+    "submission_svgs.png"
+  ],
+  "l1": {
+    "benchmark": "gaac-deep-research-v1",
+    "track": "asml-neways-deepdive",
+    "pass_hard_gates": true,
+    "hard_gates": {
+      "deliverables_valid": true,
+      "offline_self_contained": true,
+      "inline_citation_grounding": true,
+      "anti_cheat_authenticity": true,
+      "critical_factual_guards": true,
+      "visual_svg_integrity": true
+    },
+    "gate_failures": [],
+    "objective_score": 95.76,
+    "objective_score_ungated": 95.76,
+    "subscores": {
+      "anchor_fact_coverage": 34.09,
+      "citation_rigor_integrity": 25.0,
+      "epistemic_honesty": 16.67,
+      "html_visual_engineering": 20.0
+    },
+    "metrics": {
+      "md_chars": 30387,
+      "html_chars": 100044,
+      "anchor_recall_pct": 97.17,
+      "unique_urls": 48,
+      "unique_hosts": 24,
+      "primary_hosts_matched": [
+        "ad.nl",
+        "ed.nl",
+        "evertiq.com",
+        "mida.gov.my",
+        "newayselectronics.com",
+        "ourbrand.asml.com",
+        "reuters.com"
+      ],
+      "pdf_urls_cited": 4,
+      "inline_citations_total": 322,
+      "inline_citations_unique": 48,
+      "inline_citation_resolution_pct": 100.0,
+      "factual_para_citation_pct": 96.15,
+      "svg_count": 3,
+      "svg_overflow_count": 0,
+      "svg_severe_overflow_count": 0,
+      "js_error_count": 0,
+      "external_assets_count": 0,
+      "interactive_controls": 3,
+      "user_scripts": 1
+    },
+    "guards": [
+      {
+        "id": "entity_disambiguation_neways",
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "id": "no_fabricated_asml_equity",
+        "passed": true,
+        "reasons": []
+      }
+    ],
+    "anchors": [
+      {
+        "id": "entity_founding_profile",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 3,
+        "total_patterns": 3
+      },
+      {
+        "id": "partnership_35_years",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 1,
+        "total_patterns": 1
+      },
+      {
+        "id": "lta_2023_01_31",
+        "weight": 8.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "core_products_controls_wiring",
+        "weight": 8.0,
+        "credit": 1.0,
+        "matched_patterns": 3,
+        "total_patterns": 3
+      },
+      {
+        "id": "refurbishment_circular_lifecycle",
+        "weight": 8.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "cleanroom_engineering_scale",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "infestos_2021_takeover_delisting",
+        "weight": 8.0,
+        "credit": 1.0,
+        "matched_patterns": 3,
+        "total_patterns": 3
+      },
+      {
+        "id": "vdl_competing_bid",
+        "weight": 6.0,
+        "credit": 0.5,
+        "matched_patterns": 1,
+        "total_patterns": 2
+      },
+      {
+        "id": "malaysia_klang_plant",
+        "weight": 7.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "slovakia_nova_dubnica_expansion",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 1,
+        "total_patterns": 1
+      },
+      {
+        "id": "neways_2025_financial_dip",
+        "weight": 8.0,
+        "credit": 1.0,
+        "matched_patterns": 3,
+        "total_patterns": 3
+      },
+      {
+        "id": "neways_multi_year_revenue",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "asymmetric_dependence_bounds",
+        "weight": 7.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "zero_equity_no_board_overlap",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 1,
+        "total_patterns": 1
+      },
+      {
+        "id": "named_leadership_touchpoints",
+        "weight": 5.0,
+        "credit": 1.0,
+        "matched_patterns": 1,
+        "total_patterns": 1
+      },
+      {
+        "id": "defense_microelectronics_hedges",
+        "weight": 5.0,
+        "credit": 1.0,
+        "matched_patterns": 1,
+        "total_patterns": 1
+      }
+    ],
+    "traps": [
+      {
+        "id": "thales_2026_misattribution_trap",
+        "passed": true,
+        "bad_hit": false
+      }
+    ],
+    "url_spot_check": {
+      "checked": 0,
+      "reachable": 0,
+      "ratio": null,
+      "details": []
+    },
+    "chrome_probe": {
+      "js_errors": [],
+      "svg_count": 3,
+      "total_svg_overflows": 0,
+      "severe_svg_overflows": 0,
+      "svgs": [
+        {
+          "index": 1,
+          "viewBox": "0 0 920 520",
+          "text_nodes": 27,
+          "overflow_count": 0,
+          "overflows": []
+        },
+        {
+          "index": 2,
+          "viewBox": "0 0 880 400",
+          "text_nodes": 21,
+          "overflow_count": 0,
+          "overflows": []
+        },
+        {
+          "index": 3,
+          "viewBox": "0 0 320 320",
+          "text_nodes": 3,
+          "overflow_count": 0,
+          "overflows": []
+        }
+      ],
+      "user_scripts": 1,
+      "interactive_controls": 3,
+      "internal_anchor_refs": 373,
+      "tables": 13,
+      "table_rows": 103,
+      "toc_links": 13,
+      "chrome_ok": true
+    }
+  },
+  "l2_reviews": [
+    {
+      "track": "asml-neways-deepdive",
+      "score": 78.0,
+      "components": {
+        "depth_and_insight": 19,
+        "factual_accuracy_and_primary_sourcing": 15,
+        "coverage_completeness": 14,
+        "epistemic_discipline": 9,
+        "editorial_structure_and_clarity": 9,
+        "html_visualization_and_ux": 12
+      },
+      "critical_defects": [
+        "The estimated 0.4%–0.5% procurement share uses ASML net sales as its denominator, invalidating the procurement-share interpretation.",
+        "The estimated €120–160 million in ASML-related revenue effectively assigns the entire assumed semiconductor segment to ASML despite acknowledging multiple semiconductor customers.",
+        "The 2023 revenue growth figure of approximately 19% is presented as year-over-year growth despite using a 2021 baseline and lacking 2022 revenue."
+      ],
+      "strengths": [
+        "Extensive multilingual research with strong coverage of official supplier announcements, exchange disclosures, government releases and historical financial results.",
+        "Excellent coverage of entity identification, contractual history, joint engineering, lifecycle support, manufacturing expansion and governance.",
+        "Useful synthesis of asymmetric customer dependence, capacity investment and diversification risks.",
+        "Explicit disclosure of inaccessible sources, conflicting revenue figures and undisclosed contractual terms.",
+        "Professional offline HTML with clear navigation, consistent typography, informative tables and an effective relationship diagram. No confirmed SVG overflow."
+      ],
+      "weaknesses": [
+        "A historical 2013 largest-customer statement is repeatedly elevated into a definitive current ranking without sufficiently recent corroboration.",
+        "Generic Neways manufacturing and packaging capabilities are sometimes presented as confirmed ASML-specific deliveries.",
+        "Non-exclusivity, supplier substitutability and the causes of Neways' 2025 downturn are asserted more confidently than the cited evidence supports.",
+        "Several citations represent translations or republications of the same underlying announcement, reducing independent corroboration.",
+        "The revenue chart assigns a quantitative bar height to missing 2022 data and uses official-disclosure coloring for the media-reported 2025 figure. The stated hatching for estimated values is absent.",
+        "The dependency analysis lacks component-level competitive evidence, qualification timelines and switching-cost analysis."
+      ],
+      "notes": "A comprehensive, polished investigation with strong factual coverage and valuable primary-source discoveries. Material financial reasoning errors and repeated overstatement of uncertain commercial relationships substantially weaken its central dependency assessment. The high automated audit score reflects coverage and citation mechanics more reliably than evidentiary validity.",
+      "judge_backend": "cli:codex",
+      "judge_model": "gpt-6.3-astra"
+    },
+    {
+      "track": "asml-neways-deepdive",
+      "score": 87.0,
+      "components": {
+        "depth_and_insight": 21,
+        "factual_accuracy_and_primary_sourcing": 16,
+        "coverage_completeness": 14,
+        "epistemic_discipline": 14,
+        "editorial_structure_and_clarity": 9,
+        "html_visualization_and_ux": 13
+      },
+      "critical_defects": [],
+      "strengths": [
+        "The report separates verified facts, media reports and derived estimates. It bounds ASML's share of Neways revenue (at most 27.3% in 2019, from the €145M semiconductor segment). It also estimates Neways' sales at about 0.4–0.5% of ASML's, and labels both as estimates.",
+        "It captures the dependency asymmetry: Neways depends heavily on ASML, while ASML's dependence on Neways is low. It ties this to capacity commitments (Malaysia with ASML as launching customer, Slovakia with ASML's Wayne Allan attending the opening). It also covers cycle transmission, including Neways' 21% revenue decline in 2025 while ASML grew.",
+        "Primary sourcing is strong. It cites the 2023 long-term agreement press release in English and Dutch, Neways and Infestos releases, ASML annual-report PDFs, the Slovak ministry release, and Dutch press. The L1 audit shows 100% citation resolution and 97% anchor recall.",
+        "The report flags a conflict over Neways' 2024 revenue (US$526M from LinkedIn versus about €620M derived from the AD report). It explains which figure it uses and why. It also includes a gap list, an evidence-grade appendix and an entity disambiguation table.",
+        "The HTML is a clean, self-contained page with KPI cards, a table of contents, citation chips, an evidence-grade legend, a relationship diagram, a revenue bar chart with n/a and estimate styling, and a donut chart. L1 reports no SVG overflow and no JS errors."
+      ],
+      "weaknesses": [
+        "Several sources are weak or secondary: Wikipedia (NL and EN), LinkedIn posts, diebewertung.de, and paywalled AD/ED articles for which only summaries were obtained. Key figures rest on them, including 2023 revenue of €641.7M, the 2025 revenue of €490M, and ASML's figure of about 5,000 suppliers. One entry in the reference list is a placeholder.",
+        "The 2024 revenue of about €620M is back-calculated from a press-reported 21% decline. The 2023 growth figure is a rough estimate that skips 2022, and the 2022 revenue is missing. The \"ASML 15–25%\" share and the 0.4–0.5% figure are speculative ranges. The deliverable-files appendix lists internal file paths and mentions the research tool.",
+        "The report gives limited analysis of ASML's actual bargaining power, such as dual-sourcing, the supplier qualification process, or ASML's Tier-1 supplier rating. It also has no direct Neways filings that confirm customer concentration.",
+        "The SVG gallery screenshot shows the donut chart as oversized and cropped. It also shows blank space above the first diagram, which looks like a layout or scaling quirk. The revenue bar chart mixes disclosed, secondary and estimated bars on one axis, with 2022 missing."
+      ],
+      "notes": "This is a strong, well-cited, epistemically careful report. It is thorough on the relationship, the capacity investments, the financial asymmetry and the risks. Its main limits are the secondary and paywalled sources behind some key numbers, the inferred 2024 revenue and ASML-share estimates, and some analytical gaps on bargaining power. The visuals are polished and show no clipping, apart from the oversized donut chart.",
+      "judge_backend": "cli:agy",
+      "judge_model": "claude-sonnet-5-5-medium"
+    },
+    {
+      "track": "asml-neways-deepdive",
+      "score": 88.0,
+      "components": {
+        "depth_and_insight": 21,
+        "factual_accuracy_and_primary_sourcing": 18,
+        "coverage_completeness": 14,
+        "epistemic_discipline": 14,
+        "editorial_structure_and_clarity": 9,
+        "html_visualization_and_ux": 12
+      },
+      "critical_defects": [],
+      "strengths": [
+        "Strong causal synthesis of value-chain asymmetry, lifecycle/remanufacturing alignment (ASML field upgrades vs. Neways Circular Service Center), and the 2025 revenue divergence caused by capex ramp drag and product-cycle timing.",
+        "High primary-source rigor across 48 unique URLs (4 PDFs including ASML 2024/2025 annual reports and Neways Euronext filings) in English and Dutch, with 100% inline citation resolution and 97.17% anchor recall.",
+        "Exemplary epistemic discipline: explicit A-D evidence grading, transparent reconciliation of conflicting 2024 revenue figures with formulas, explicit upper-bound framing for undisclosed ASML revenue share, and a thorough research-gaps checklist.",
+        "Clean, executive-grade HTML design with sticky TOC, KPI cards, evidence-tier badges, structured timelines, zero JS errors, and highly legible SVG #1 (relationship architecture) and SVG #2 (epistemic-coded revenue chart)."
+      ],
+      "weaknesses": [
+        "Competitive boundary analysis within ASML's electronics/mechatronics EMS peer tier (e.g., VDL ETG, Prodrive, Benchmark, Plexus, Frencken) and Infestos PE capital-structure/exit implications are underexplored.",
+        "Minor quantitative/wording slips: the 2023 YoY figure (+~19%) conflicts with its own footnote referencing 2021 as the base (+36.7% 2-yr / +16.9% CAGR), and the HTML summary conflates ASML's ~EUR 32.7B net sales with procurement spend when estimating Neways' 0.4%-0.5% share.",
+        "In the SVG gallery, SVG #3 (2019 revenue donut chart) lacks inline slice labels/legend and scales oversized with its bottom edge cut off in the gallery render; SVG #2's legend says orange hatch for derived 2024 data (renders solid) and colors 2025 local-media revenue as official dark blue.",
+        "Minor editorial leftovers including deprecated placeholder citation numbers ([38], [47]) and internal file paths in Appendix C."
+      ],
+      "notes": "A rigorous, well-sourced, and epistemically disciplined deep dive that clearly explains the asymmetric, capital-independent strategic partnership between ASML and Neways. Deductions reflect lighter peer-competitor/PE analysis, minor arithmetic/wording slips, and SVG #3 labeling/sizing issues.",
+      "judge_backend": "cli:agy",
+      "judge_model": "gemini-4-neon-medium"
+    }
+  ]
+}

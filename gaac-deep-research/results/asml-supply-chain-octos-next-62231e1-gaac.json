@@ -1,0 +1,434 @@
+{
+  "benchmark": "gaac-deep-research-v1",
+  "track": "asml-supply-chain",
+  "pass_hard_gates": true,
+  "l1_objective": 94.0,
+  "l2_subjective_mean": 83.0,
+  "l2_judge_spread": 7.0,
+  "composite_score": 89.05,
+  "gaac_tier": "GAAC-Silver",
+  "screenshots": [
+    "submission_top.png",
+    "submission_overview.png",
+    "submission_svgs.png"
+  ],
+  "l1": {
+    "benchmark": "gaac-deep-research-v1",
+    "track": "asml-supply-chain",
+    "pass_hard_gates": true,
+    "hard_gates": {
+      "deliverables_valid": true,
+      "offline_self_contained": true,
+      "inline_citation_grounding": true,
+      "anti_cheat_authenticity": true,
+      "critical_factual_guards": true,
+      "visual_svg_integrity": true
+    },
+    "gate_failures": [],
+    "objective_score": 94.0,
+    "objective_score_ungated": 94.0,
+    "subscores": {
+      "anchor_fact_coverage": 35.0,
+      "citation_rigor_integrity": 25.0,
+      "epistemic_honesty": 20.0,
+      "html_visual_engineering": 14.0
+    },
+    "metrics": {
+      "md_chars": 42242,
+      "html_chars": 135569,
+      "anchor_recall_pct": 100.0,
+      "unique_urls": 93,
+      "unique_hosts": 65,
+      "primary_hosts_matched": [
+        "asml.com",
+        "atlascopcogroup.com",
+        "bits-chips.com",
+        "investor.asml.com",
+        "newayselectronics.com",
+        "ourbrand.asml.com",
+        "reuters.com",
+        "schott.com",
+        "sec.gov",
+        "trumpf.com",
+        "vdlgroep.com",
+        "zeiss.com"
+      ],
+      "pdf_urls_cited": 9,
+      "inline_citations_total": 438,
+      "inline_citations_unique": 93,
+      "inline_citation_resolution_pct": 100.0,
+      "factual_para_citation_pct": 82.22,
+      "svg_count": 5,
+      "svg_overflow_count": 4,
+      "svg_severe_overflow_count": 2,
+      "js_error_count": 0,
+      "external_assets_count": 0,
+      "interactive_controls": 102,
+      "user_scripts": 1
+    },
+    "guards": [
+      {
+        "id": "zeiss_stake_24_9",
+        "passed": true,
+        "reasons": []
+      },
+      {
+        "id": "subsystems_core_present",
+        "passed": true,
+        "reasons": []
+      }
+    ],
+    "anchors": [
+      {
+        "id": "zeiss_smt_optics",
+        "weight": 8.0,
+        "credit": 1.0,
+        "matched_patterns": 3,
+        "total_patterns": 3
+      },
+      {
+        "id": "berliner_glas_berlin",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "cymer_acquisition",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 3,
+        "total_patterns": 3
+      },
+      {
+        "id": "trumpf_co2_laser",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "hmi_brion_svg_ma",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 3,
+        "total_patterns": 3
+      },
+      {
+        "id": "dual_stage_twinscan",
+        "weight": 7.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "vdl_etg_mechatronics",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "neways_pcb_controls",
+        "weight": 7.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "prodrive_frencken_ems",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "vacuum_vat_edwards_pfeiffer",
+        "weight": 7.0,
+        "credit": 1.0,
+        "matched_patterns": 3,
+        "total_patterns": 3
+      },
+      {
+        "id": "schott_mks_adjacent",
+        "weight": 5.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "high_na_exe_asp",
+        "weight": 7.0,
+        "credit": 1.0,
+        "matched_patterns": 3,
+        "total_patterns": 3
+      },
+      {
+        "id": "low_na_duv_asp",
+        "weight": 6.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "asml_financials_margin",
+        "weight": 7.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "bom_breakdown",
+        "weight": 5.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      },
+      {
+        "id": "supplier_margin_comparison",
+        "weight": 5.0,
+        "credit": 1.0,
+        "matched_patterns": 2,
+        "total_patterns": 2
+      }
+    ],
+    "traps": [
+      {
+        "id": "unverified_pcb_honesty",
+        "passed": true,
+        "bad_hit": false
+      }
+    ],
+    "url_spot_check": {
+      "checked": 0,
+      "reachable": 0,
+      "ratio": null,
+      "details": []
+    },
+    "chrome_probe": {
+      "js_errors": [],
+      "svg_count": 5,
+      "total_svg_overflows": 4,
+      "severe_svg_overflows": 2,
+      "svgs": [
+        {
+          "index": 1,
+          "viewBox": "0 0 1040 660",
+          "text_nodes": 64,
+          "overflow_count": 3,
+          "overflows": [
+            {
+              "kind": "rect",
+              "severe": false,
+              "exceed_px": 11,
+              "text": "DUV 侧：Cymer / Gigaphoton 准分子激光器",
+              "bbox": [
+                58,
+                224,
+                213,
+                12
+              ],
+              "container": [
+                44,
+                112,
+                216,
+                132
+              ]
+            },
+            {
+              "kind": "rect",
+              "severe": true,
+              "exceed_px": 36,
+              "text": "镜坯：SCHOTT ZERODUR · Corning ULE",
+              "bbox": [
+                302,
+                216,
+                210,
+                12
+              ],
+              "container": [
+                288,
+                112,
+                188,
+                132
+              ]
+            },
+            {
+              "kind": "rect",
+              "severe": false,
+              "exceed_px": 6,
+              "text": "EUV 全反射镜组 / DUV 透射物镜",
+              "bbox": [
+                518,
+                238,
+                168,
+                14
+              ],
+              "container": [
+                504,
+                206,
+                176,
+                112
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "viewBox": "0 0 1040 650",
+          "text_nodes": 52,
+          "overflow_count": 1,
+          "overflows": [
+            {
+              "kind": "rect",
+              "severe": true,
+              "exceed_px": 27,
+              "text": "2025 年 EUV 出货 48 台；2026 产能 ≈65、2027 ≈85、2028 ≈110（ASML 称 202",
+              "bbox": [
+                424,
+                583,
+                603,
+                14
+              ],
+              "container": [
+                410,
+                530,
+                590,
+                76
+              ]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "viewBox": "0 0 1040 470",
+          "text_nodes": 32,
+          "overflow_count": 0,
+          "overflows": []
+        },
+        {
+          "index": 4,
+          "viewBox": "0 0 1040 430",
+          "text_nodes": 34,
+          "overflow_count": 0,
+          "overflows": []
+        },
+        {
+          "index": 5,
+          "viewBox": "0 0 1040 530",
+          "text_nodes": 37,
+          "overflow_count": 0,
+          "overflows": []
+        }
+      ],
+      "user_scripts": 1,
+      "interactive_controls": 102,
+      "internal_anchor_refs": 474,
+      "tables": 17,
+      "table_rows": 196,
+      "toc_links": 16,
+      "chrome_ok": true
+    }
+  },
+  "l2_reviews": [
+    {
+      "track": "asml-supply-chain",
+      "score": 79.0,
+      "components": {
+        "depth_and_insight": 20,
+        "factual_accuracy_and_primary_sourcing": 15,
+        "coverage_completeness": 14,
+        "epistemic_discipline": 11,
+        "editorial_structure_and_clarity": 9,
+        "html_visualization_and_ux": 10
+      },
+      "critical_defects": [
+        "The BOM analysis conflates procurement expenditure, system selling prices and manufacturing costs. Its synthesized component percentages lack a consistent denominator and defensible derivation.",
+        "The technology table conflates semiconductor process-node designations with printable feature sizes, contradicting the report's own Rayleigh criterion.",
+        "Several claims attributed to ASML's annual report actually cite SemiconductorX [4], weakening primary-source traceability for central procurement, financing and capacity conclusions.",
+        "The SVG audit identifies four overflow instances, including two severe cases. The architecture diagram visibly spills optical-material labels across neighboring component boundaries."
+      ],
+      "strengths": [
+        "Excellent breadth across optical systems, light sources, motion control, electronics, vacuum systems, acquisitions and supplier economics.",
+        "Particularly valuable distinction between TWINSCAN architecture, wafer tables and clamps, reticle stages and wafer-handling robots.",
+        "Substantive analysis of minority ownership, supplier financing, vertical integration and reversible outsourcing.",
+        "Explicit evidence classifications and a useful research-gap register, especially for unconfirmed PCB and precision-component suppliers.",
+        "Strong executive dashboard, navigable structure, extensive references and fully offline presentation."
+      ],
+      "weaknesses": [
+        "The profitability comparison combines gross, operating, EBITDA and net margins across diversified companies and reporting periods, making the proposed bargaining-power conclusions insufficiently demonstrated.",
+        "Market concentration is repeatedly treated as proof of ASML-specific single sourcing. The vacuum-valve discussion is a prominent example.",
+        "The executive summary asserts a single genuine point of failure, while subsequent sections identify multiple single-source bottlenecks.",
+        "The reported High-NA price multiple of 1.8–1.9 times is inconsistent with the full stated comparison range of €188–242 million against €350 million.",
+        "Some supplier relationships rely heavily on generic product pages or secondary ecosystem maps. Several synthesized BOM ranges have no independently established numerical basis.",
+        "Visible encoding corruption, dense diagram annotations and overlapping SVG labels reduce publication quality."
+      ],
+      "notes": "An unusually comprehensive and well-organized investigation with meaningful subsystem distinctions and governance analysis. Its strongest contributions are supplier mapping and acquisition history. Significant deductions reflect unsupported quantitative synthesis, inconsistent financial comparisons, secondary-source dependence for pivotal claims and verified visualization defects. The automated audit establishes broad coverage and citation connectivity but does not establish claim-level evidentiary fidelity.",
+      "judge_backend": "cli:codex",
+      "judge_model": "gpt-6.3-astra"
+    },
+    {
+      "track": "asml-supply-chain",
+      "score": 86.0,
+      "components": {
+        "depth_and_insight": 22,
+        "factual_accuracy_and_primary_sourcing": 15,
+        "coverage_completeness": 14,
+        "epistemic_discipline": 14,
+        "editorial_structure_and_clarity": 9,
+        "html_visualization_and_ux": 12
+      },
+      "critical_defects": [
+        "The L1 audit reports 4 SVGs with text overflow, 2 of them severe. The gallery shows clipped text in the Fig 1 architecture diagram and in the Fig 2 labels."
+      ],
+      "strengths": [
+        "The report synthesizes causal mechanisms well. It ties EUV physics to the single-source Zeiss and TRUMPF chokepoints. It links the 24.9% stake, the loan and the sole-customer status into one lock-in argument. It also covers the VDL wafer-handler outsourcing reversal.",
+        "The pricing and margin analysis is insightful. It argues that technical irreplaceability does not mean high profit: Zeiss EBIT is 13% and TRUMPF 11%, against VAT gross margin of 64%. It also covers EUV and High-NA ASP derivations, the Installed Base margin shift, and the thin mid-chain EMS margins.",
+        "Epistemic discipline is strong. Evidence is graded (confirmed, indirect, unconfirmed), and derivations show their formulas. Unverified suppliers (TTM, Benchmark, Sioux, Variass) are explicitly excluded. The report ends with a research-gaps table.",
+        "Coverage is complete across the subsystems, tiers, equity stakes, M&A timeline, ASP, BOM and margins. L1 shows 100% anchor recall, 93 unique URLs and 100% citation resolution.",
+        "The HTML is polished. It has a KPI card grid, sticky navigation, interactive tables and a data-driven bar chart. It has no JS errors and loads no external assets."
+      ],
+      "weaknesses": [
+        "The sourcing is heavy on secondary material. Key figures come from SemiconductorX, StockAnalysis, Substack and Wikipedia. Examples are the Zeiss purchase amounts, the loan balance and the regional mix. This weakens primary-filing grounding.",
+        "The BOM breakdown rests on weak third-party estimates (Chinese self-media and B2B articles) and on a large unverified residual. The report labels these as ranges, but Fig 3b still presents point-like percentages.",
+        "The text contains some garbled characters and stray citation artifacts, such as '[37 同源生态]' and '[—]'. There is also a possible date inconsistency in the TRUMPF Supplier Award (10-24 versus 'October').",
+        "Several SVGs have clipped or overlapping text. Fig 1 has truncated box labels. Fig 2 has labels overlapping the arrows and the SCHOTT/Corning box. The Fig 4 axis labels crowd the legend area.",
+        "Some mid-chain claims are only indirectly supported, such as the Kyocera and Zygo roles, which do not name ASML."
+      ],
+      "notes": "This is a deep, well-structured, epistemically careful report with strong value-chain insight and a polished HTML presentation. The score is held back by reliance on secondary aggregators for several headline figures, by the soft BOM estimates, and by the SVG text overflow flagged in L1 and visible in the gallery.",
+      "judge_backend": "cli:agy",
+      "judge_model": "claude-sonnet-5-5-medium"
+    },
+    {
+      "track": "asml-supply-chain",
+      "score": 84.0,
+      "components": {
+        "depth_and_insight": 21,
+        "factual_accuracy_and_primary_sourcing": 17,
+        "coverage_completeness": 14,
+        "epistemic_discipline": 14,
+        "editorial_structure_and_clarity": 8,
+        "html_visualization_and_ux": 10
+      },
+      "critical_defects": [
+        "Visible SVG text overflow and border/label collisions in Inline SVG #1 (optics/POM/light-source boxes and edge labels) and tight/overlapping connector labels in Inline SVG #2, matching L1 telemetry (4 overflows, 2 severe).",
+        "Corrupted UTF-8 replacement characters appear in both blinded_report.md (4 occurrences) and the rendered HTML (visible in Table 4 Kyocera row)."
+      ],
+      "strengths": [
+        "Strong value-chain synthesis explaining the profit smile curve (ASML 34.6% OM and VAT 64% GM vs. midstream EMS/frame margins at 3.0%–4.5% or negative) and why technical single-source suppliers (Zeiss 13% EBIT, TRUMPF 11% EBIT) earn lower margins due to bilateral hostage dynamics, equity/loan lock-in, and heavy R&D/capex.",
+        "Rigorous epistemic discipline with explicit 3-tier evidence badges, transparent derivation formulas, cross-validation of third-party BOM ranges against ASML's disclosed Zeiss procurement (18.0% of system sales), explicit rejection of unverified PCB/motion supplier claims, and an honest research-gaps table.",
+        "High factual and multilingual sourcing breadth (93 unique URLs across 65 hosts, 9 PDFs, 100% anchor recall and citation resolution) covering all 7 subsystems, dual-stage/VDL insourcing reversal, equity/M&A history, ASP evolution, and High-NA vs. Installed Base margin dynamics.",
+        "Polished dark-mode HTML dashboard layout with sticky navigation, scannable KPI cards, 102 interactive controls, 0 JS errors, and clean data charts in SVGs #3, #4, and #5."
+      ],
+      "weaknesses": [
+        "Several headline ASML 20-F/annual-report figures (Zeiss procurement €3.33B–€4.41B, €1.91B Zeiss loan, regional revenue mix, 2027–2028 EUV capacity limits) are cited via secondary aggregators (semiconductorx.com, stockanalysis.com, fourweekmba.com) rather than directly to primary ASML filings.",
+        "SVG #1 and SVG #2 suffer from visible text clipping/overflow across box borders and overlapping edge labels, and SVG #4 has low-contrast secondary text ('余量') on a dark background.",
+        "Minor editorial blemishes including 4 garbled UTF-8 characters, two empty '[—]' citation placeholders in tables, and internal workflow path leakage in Section 1.",
+        "Could go deeper on High-NA customer ROI vs. Low-NA multi-patterning economics, working-capital/prepayment cycle transmission to Tier-1/Tier-2 suppliers, and DUV competitive boundaries (Nikon/Canon/SMEE)."
+      ],
+      "notes": "A rigorous, well-structured, and epistemically disciplined supply-chain study with genuine analytical depth on bargaining-power asymmetry and outsourcing boundaries. The score is held back from the 90s primarily by visible SVG text overflow/collisions in the first two architecture/control diagrams (L1: 4 overflows, 2 severe), minor UTF-8 encoding corruption in both MD and HTML, and reliance on secondary aggregators for several core ASML filing figures.",
+      "judge_backend": "cli:agy",
+      "judge_model": "gemini-4-neon-medium"
+    }
+  ]
+}

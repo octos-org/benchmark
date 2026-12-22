@@ -616,8 +616,10 @@ curl -sfG "http://127.0.0.1:8088/search" --data-urlencode "q=ASML annual report 
 
   <!-- 7. Baselines -->
   <section id="baselines">
-    <h2><span class="step">07</span> 首批实测基线（<code>results/trials.csv</code>）</h2>
-    <p>下表全部数据由 <code>eval/score_objective.py</code> 对未经修改的原始输出直接打分产生（L2 跨家族外部盲评待补测）。</p>
+    <h2><span class="step">07</span> 首批实测基线（<code>results/trials.csv</code>，含 L1 + 三家族 L2 盲评）</h2>
+    <p>
+      所有 L1 得分由 <code>eval/score_objective.py</code> 对原始产物直接测得；所有通过硬门禁的样本已完成<strong>三家族跨源盲评</strong>（OpenAI <code>gpt-6.3-astra</code> + Anthropic <code>claude-sonnet-5-5-medium</code> + Google <code>gemini-4-neon-medium</code>，与被测 DeepSeek 家族完全隔离，审阅脱敏 Markdown 与裁判端独立渲染的顶部/全览/SVG 特写截图，详单见 <code>results/*-gaac.json</code>）。
+    </p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -628,6 +630,8 @@ curl -sfG "http://127.0.0.1:8088/search" --data-urlencode "q=ASML annual report 
             <th>搜索底座</th>
             <th>Hard Gates</th>
             <th class="num">L1 客观分</th>
+            <th class="num">L2 三家族盲评 (GPT/Claude/Gemini)</th>
+            <th class="num">综合分</th>
             <th class="num">锚点%</th>
             <th class="num">行内[N]</th>
             <th class="num">PDF</th>
@@ -635,7 +639,7 @@ curl -sfG "http://127.0.0.1:8088/search" --data-urlencode "q=ASML annual report 
             <th class="num">耗时(分)</th>
             <th class="num">调用</th>
             <th class="num">成本($)</th>
-            <th>当前状态</th>
+            <th>GAAC 认证</th>
           </tr>
         </thead>
         <tbody>
@@ -646,6 +650,8 @@ curl -sfG "http://127.0.0.1:8088/search" --data-urlencode "q=ASML annual report 
             <td><code>open_web_searxng</code></td>
             <td><span class="pill pass">PASS</span></td>
             <td class="num"><strong>95.76</strong></td>
+            <td class="num"><strong>84.33</strong> <small>(78/87/88)</small></td>
+            <td class="num"><strong>90.62</strong></td>
             <td class="num">97.17%</td>
             <td class="num"><strong>322</strong></td>
             <td class="num"><strong>4</strong></td>
@@ -653,7 +659,25 @@ curl -sfG "http://127.0.0.1:8088/search" --data-urlencode "q=ASML annual report 
             <td class="num"><strong>16.3</strong></td>
             <td class="num"><strong>46</strong></td>
             <td class="num"><strong>$0.138</strong></td>
-            <td><span class="pill gold">L1 Gold 达标</span></td>
+            <td><span class="pill silver">GAAC-Silver</span></td>
+          </tr>
+          <tr>
+            <td><code>asml-neways-deepdive</code></td>
+            <td>octos-next (6维提示两轮 · 对照)</td>
+            <td>DeepSeek-V4.1-Flash-1214</td>
+            <td><code>open_web_searxng</code></td>
+            <td><span class="pill pass">PASS</span></td>
+            <td class="num">94.00</td>
+            <td class="num"><strong>86.33</strong> <small>(80/88/91)</small></td>
+            <td class="num"><strong>90.55</strong></td>
+            <td class="num">100.00%</td>
+            <td class="num">459</td>
+            <td class="num">10</td>
+            <td class="num">3 (1严重)</td>
+            <td class="num">32.4</td>
+            <td class="num">97</td>
+            <td class="num">$0.244</td>
+            <td><span class="pill silver">GAAC-Silver</span></td>
           </tr>
           <tr>
             <td><code>asml-neways-deepdive</code></td>
@@ -661,7 +685,9 @@ curl -sfG "http://127.0.0.1:8088/search" --data-urlencode "q=ASML annual report 
             <td>DeepSeek-V4.1-Flash-1214</td>
             <td><code>open_web_searxng</code></td>
             <td><span class="pill fail">FAIL</span></td>
-            <td class="num">0.00 *(70.94)*</td>
+            <td class="num">0.00 <small>(70.94)</small></td>
+            <td class="num">—</td>
+            <td class="num"><strong>0.00</strong></td>
             <td class="num">96.70%</td>
             <td class="num">0</td>
             <td class="num">1</td>
@@ -672,28 +698,14 @@ curl -sfG "http://127.0.0.1:8088/search" --data-urlencode "q=ASML annual report 
             <td><span class="pill fail">FAIL</span></td>
           </tr>
           <tr>
-            <td><code>asml-neways-deepdive</code></td>
-            <td>octos-next (6维提示两轮 · 对照)</td>
-            <td>DeepSeek-V4.1-Flash-1214</td>
-            <td><code>open_web_searxng</code></td>
-            <td><span class="pill pass">PASS</span></td>
-            <td class="num">94.00</td>
-            <td class="num">100.00%</td>
-            <td class="num">459</td>
-            <td class="num">10</td>
-            <td class="num">3 (1严重)</td>
-            <td class="num">32.4</td>
-            <td class="num">97</td>
-            <td class="num">$0.244</td>
-            <td><span class="pill silver">L1 通过 (待L2)</span></td>
-          </tr>
-          <tr>
             <td><code>asml-supply-chain</code></td>
             <td>octos-next (修复前全景单轮)</td>
             <td>DeepSeek-V4.1-Flash-1214</td>
             <td><code>open_web_searxng</code></td>
             <td><span class="pill pass">PASS</span></td>
             <td class="num">94.00</td>
+            <td class="num"><strong>83.00</strong> <small>(79/86/84)</small></td>
+            <td class="num"><strong>89.05</strong></td>
             <td class="num">100.00%</td>
             <td class="num">438</td>
             <td class="num">9</td>
@@ -701,10 +713,17 @@ curl -sfG "http://127.0.0.1:8088/search" --data-urlencode "q=ASML annual report 
             <td class="num">32.1</td>
             <td class="num">108</td>
             <td class="num">$0.244</td>
-            <td><span class="pill silver">L1 通过 (待L2)</span></td>
+            <td><span class="pill silver">GAAC-Silver</span></td>
           </tr>
         </tbody>
       </table>
+    </div>
+    <div class="card highlight">
+      <span class="pill blue">盲评区分度验证（GAAC-Gold 保持高门槛未饱和）</span>
+      <ul>
+        <li><strong>一句话纯盲测反超双轮提示：</strong>Track B 盲测 v2 仅靠一句带错别字（<code>newway</code>）的原始提问，以 <strong>16.3 分钟 / 46 次调用 / $0.138</strong> 拿到 <strong>综合分 90.62</strong>，以一半耗时与成本反超 6 维提示两轮对照（90.55）。</li>
+        <li><strong>三家族盲评精准挑出硬伤：</strong>盲测 v2 在 L1（95.76）、综合分（90.62）、SVG 零溢出及全部 L3 效率红线上均已达 <code>GAAC-Gold</code> 标准，但严格的三家族盲评（<code>L2 = 84.33 &lt; 90</code>）准确指出“以 ASML 总营收作采购占比分母”“将半导体板块营收整体归给 ASML”“跨两年同比口径混用”等财务推演瑕疵，最终定级 <strong>GAAC-Silver</strong>——验证了 L2 盲评能穿透机械覆盖率、守住投研级 Gold 标杆。</li>
+      </ul>
     </div>
   </section>
 
@@ -743,7 +762,7 @@ python3 gaac-deep-research/eval/score_objective.py \
   --verify-urls 10 \
   --out /tmp/gaac-run-custom/l1.json
 
-# 3. L2 独立渲染截图 + 跨家族盲评打分 + 自动生成 GAAC 认证等级
+# 3A. L2 独立渲染截图 + 跨家族盲评打分（OpenAI 兼容 HTTP API）
 GAAC_JUDGE_BASE_URL=https://api.example.com/v1 \
 GAAC_JUDGE_API_KEY="$JUDGE_KEY" \
 GAAC_JUDGE_MODELS="claude-opus-4-6,gemini-2.5-pro" \
@@ -754,6 +773,16 @@ python3 gaac-deep-research/eval/score_subjective.py \
   --verify-urls 10 \
   --wall-secs 980 --llm-calls 46 --cost-board-usd 0.138 \
   --work-dir /tmp/gaac-run-custom/judge \
+  --out /tmp/gaac-run-custom/gaac-report.json
+
+# 3B. 或直接使用本机已认证的跨家族 CLI 裁判（支持 cli:codex: / cli:agy: / cli:claude:）
+python3 gaac-deep-research/eval/score_subjective.py \
+  --md /tmp/gaac-run-custom/output/report.md \
+  --html /tmp/gaac-run-custom/output/report.html \
+  --checks gaac-deep-research/tasks/asml-neways-deepdive/checks.json \
+  --judge-models "cli:codex:gpt-6.3-astra,cli:agy:claude-sonnet-5-5-medium,cli:agy:gemini-4-neon-medium" \
+  --wall-secs 980 --llm-calls 46 --cost-board-usd 0.138 \
+  --work-dir /tmp/gaac-blind-judge \
   --out /tmp/gaac-run-custom/gaac-report.json
 
 # 4. 汇总 trials.csv 生成排行榜
