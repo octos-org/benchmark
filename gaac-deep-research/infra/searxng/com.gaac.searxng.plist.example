@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  GAAC-DeepResearch v1 — macOS LaunchAgent Template for Bare-Metal Arena SearXNG
+
+  Copy to ~/Library/LaunchAgents/com.gaac.searxng.plist, adjust paths if needed,
+  ensure /opt/gaac-searxng/settings.yml has a fresh `openssl rand -hex 32` secret_key,
+  then load with:
+    launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.gaac.searxng.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.gaac.searxng</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/opt/gaac-searxng/venv/bin/gunicorn</string>
+        <string>-w</string>
+        <string>2</string>
+        <string>--threads</string>
+        <string>8</string>
+        <string>-b</string>
+        <string>0.0.0.0:8088</string>
+        <string>--timeout</string>
+        <string>60</string>
+        <string>searx.webapp:app</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/opt/gaac-searxng/repo</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>SEARXNG_SETTINGS_PATH</key>
+        <string>/opt/gaac-searxng/settings.yml</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/tmp/gaac-searxng.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/gaac-searxng.log</string>
+</dict>
+</plist>

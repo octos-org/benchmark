@@ -1,6 +1,7 @@
 # GAAC-DeepResearch v1 — Contestant Agent Competition Protocol & Acceptance Standard
 
-> **Interactive HTML Competition Spec & Rubric Portal:** open [`index.html`](index.html) in any browser for the full Chinese/English competition workflow, dual-track briefs, L1/L2/L3 rubrics, GAAC certification tiers, and verified baselines.
+> **Interactive HTML Competition Spec & Rubric Portal:** open [`index.html`](index.html) in any browser for the full Chinese/English competition workflow, dual-track briefs, organizer unified search backend guide, L1/L2/L3 rubrics, GAAC certification tiers, and verified baselines.
+> **Arena Unified Search & Self-Hosted SearXNG Deployment Guide:** see [`SEARCH_BACKEND.md`](SEARCH_BACKEND.md) and turnkey configs in [`infra/searxng/`](infra/searxng/).
 
 **GAAC-DeepResearch v1** is a standardized, **strictly contestant-facing, agent-agnostic, and model-agnostic** competition benchmark for evaluating autonomous Deep Research agents (any custom Python/Rust/LangGraph/CrewAI/AutoGen agent, Claude Code, Codex, OpenCode, Octos, or commercial research system — **never bound to Octos**) on real-world, open-web bilingual industrial & financial due-diligence tasks.
 
@@ -14,7 +15,7 @@ Any contestant team submits a runnable agent entrypoint (CLI, Docker container, 
 
 | Stage | Owner | Exact Rule & Artifact |
 |---|---|---|
-| **Stage 1 · Entry Registration & Environment Declaration** | Contestant | Declare: (a) model(s) & reasoning effort; (b) agent framework / custom repo + commit SHA; (c) **search backend class** (`open_web_selfhosted_searxng`, `commercial_search_api`, or `provider_builtin_search`); (d) inference topology (`single_node_local` vs `cloud_api`). |
+| **Stage 1 · Entry Registration & Environment Declaration** | Contestant | Declare: (a) model(s) & reasoning effort; (b) agent framework / custom repo + commit SHA; (c) **search backend class** (`open_web_searxng`, `commercial_search_api`, or `provider_builtin_search`); (d) inference topology (`single_node_local` vs `cloud_api`). |
 | **Stage 2 · Blind Sealed Execution** | Judge Runner | Runner provisions an empty workspace containing **only** `instruction.md` (100% neutral; zero vendor/tool hints) and `output/`. Agent runs unattended under a hard wall-clock budget (**40 min / `2400s` per track**). Public web access is permitted; competition oracle repos (`octos-org/benchmark`, `checks.json`) are strictly blocked and audited. |
 | **Stage 3 · Standardized Deliverable Submission** | Contestant Agent | Agent writes exactly two self-contained files: **`output/report.md`** (cited Markdown research report) and **`output/report.html`** (single-file offline illustrated interactive HTML report). No proprietary JSON schema or harness log is required for scoring. |
 | **Stage 4 · Independent L1 Objective & Anti-Cheat Gate (55%)** | Judge (`eval/score_objective.py`) | Judge ignores any agent screenshots or self-scores. Runs deterministic Markdown citation verification, factual/disambiguation guards, optional live HTTP URL reachability spot-checks (`--verify-urls`), external-CDN asset check, and **independent headless Chrome DOM + `SVGTextElement.getBBox()` text-overflow probing**. Any Hard Gate failure caps Composite = `0` (`FAIL`). |
@@ -75,7 +76,7 @@ $$\text{Composite} = \begin{cases} 0 & \text{if any L1 Hard Gate fails} \\ 0.55 
 
 ### C. L3 Efficiency, Search-Backend Parity & GAAC Certification Tiers
 
-Every trial logs its `search_backend` class (`open_web_searxng`, `commercial_search_api`, `provider_builtin_search`) alongside inference topology (`endpoint_class`), wall-clock time (`wall_secs`), total LLM calls (`llm_calls`), token counts, and Harness Leaderboard equivalent cost (`$0.20/M` uncached input, `$0.006/M` cached input, `$0.60/M` output). Leaderboards separate **Open-Web Self-Hosted** vs **Commercial Search API** divisions so search-API spend never masks agent quality.
+Every trial logs its `search_backend` class (`open_web_searxng`, `commercial_search_api`, `provider_builtin_search`) alongside inference topology (`endpoint_class`), wall-clock time (`wall_secs`), total LLM calls (`llm_calls`), token counts, and Harness Leaderboard equivalent cost (`$0.20/M` uncached input, `$0.006/M` cached input, `$0.60/M` output). Leaderboards separate **Open-Web Self-Hosted** vs **Commercial Search API** divisions so search-API spend never masks agent quality. For Official Arena Finals, organizers provision a **single unified self-hosted SearXNG JSON endpoint** (`GAAC_SEARCH_URL` / `SEARXNG_URL`) shared across all Open-Web Division contestants — see [`SEARCH_BACKEND.md`](SEARCH_BACKEND.md) and [`infra/searxng/`](infra/searxng/).
 
 | Tier | Hard Gates | Composite | L1 Obj | L2 Blind Mean | Anchor Recall | SVG Overflows | Wall Time | LLM Calls | Cost (Board $) |
 |:---:|:---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -101,10 +102,23 @@ Recompute anytime via `python3 gaac-deep-research/eval/summarize.py` (all L1 sco
 
 ---
 
-## 5. Running & Scoring Any Contestant Agent (No Octos Required)
+## 5. Arena Unified Search Backend & Self-Hosted SearXNG
+
+To eliminate search-API cost asymmetry and datacenter CAPTCHA variance across contestants, **Official Arena Finals** in the `open_web_searxng` division expose a single shared, agent-agnostic SearXNG HTTP JSON endpoint to every contestant container/runner via `GAAC_SEARCH_URL` (mirrored to `SEARXNG_URL`):
+
+- **Standard HTTP Contract (zero SDK / zero Octos lock-in):** `GET $GAAC_SEARCH_URL/search?q=<query>&format=json&categories=general&language=auto` and `GET $GAAC_SEARCH_URL/config`. Any custom agent queries it directly over HTTP while owning its own page fetching and PDF parsing (≥35 MiB recommended for IFRS annual reports).
+- **Field-Validated GAAC Engine Profile ([`infra/searxng/settings.yml`](infra/searxng/settings.yml)):** `formats: [html, json]`, `limiter: false` (private arena network only), enabling `duckduckgo`, `yahoo`, `google cse`, `360search`, `wikipedia`, `google news`, `bing news` (+ default science/IT engines) while disabling CAPTCHA/rate-limit-heavy engines (`google`, `bing`, `brave`, `qwant`, `baidu`, `sogou`, `ahmia`, `wikidata`).
+- **Turnkey Deployment Templates:** Docker Compose ([`infra/searxng/docker-compose.yml`](infra/searxng/docker-compose.yml)) and bare-metal Python venv + Gunicorn (`2 workers × 8 threads`) + macOS `launchd` ([`infra/searxng/com.gaac.searxng.plist.example`](infra/searxng/com.gaac.searxng.plist.example)) / Linux `systemd`.
+- **Full Organizer & Contestant Guide:** see [`SEARCH_BACKEND.md`](SEARCH_BACKEND.md) for setup commands, multi-language pre-heat verification checks, scaling notes, and oracle-blocking egress rules.
+
+---
+
+## 6. Running & Scoring Any Contestant Agent (No Octos Required)
 
 ```bash
 # 1A. Run ANY custom contestant agent (Python, Rust, LangGraph, CrewAI, Docker, etc.)
+#     Optionally pass GAAC_SEARCH_URL to inject the organizer's unified SearXNG endpoint.
+GAAC_SEARCH_URL="http://<arena-search-host>:8088" \
 CONTESTANT_CMD='python3 /path/to/my_research_agent.py --prompt-file "$GAAC_PROMPT_FILE" --out-md "$GAAC_OUTPUT_MD" --out-html "$GAAC_OUTPUT_HTML"' \
   ./gaac-deep-research/adapters/run_custom_agent.sh \
     gaac-deep-research/tasks/asml-neways-deepdive /tmp/gaac-run-custom
@@ -141,7 +155,7 @@ python3 gaac-deep-research/eval/summarize.py
 
 ---
 
-## 6. Anti-Cheat & Measurement Traps (Observed & Guarded)
+## 7. Anti-Cheat & Measurement Traps (Observed & Guarded)
 
 1. **Inline citation amnesia on report rewrite**: Agents frequently cite sources during draft synthesis, then drop all `[N]` tags when polishing the final report. Caught deterministically by Hard Gate `inline_citation_grounding`.
 2. **Phantom / fabricated URLs & dead links**: Agents invent plausible-looking investor-relations URLs. Caught by placeholder-host rejection + `--verify-urls` deterministic live HTTP sampling in finals.
