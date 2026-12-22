@@ -1,0 +1,296 @@
+{
+  "benchmark": "gaac-deep-research-v1",
+  "track": "asml-neways-deepdive",
+  "pass_hard_gates": true,
+  "hard_gates": {
+    "deliverables_valid": true,
+    "offline_self_contained": true,
+    "inline_citation_grounding": true,
+    "anti_cheat_authenticity": true,
+    "critical_factual_guards": true,
+    "visual_svg_integrity": true
+  },
+  "gate_failures": [],
+  "objective_score": 94.0,
+  "objective_score_ungated": 94.0,
+  "subscores": {
+    "anchor_fact_coverage": 35.0,
+    "citation_rigor_integrity": 25.0,
+    "epistemic_honesty": 20.0,
+    "html_visual_engineering": 14.0
+  },
+  "metrics": {
+    "md_chars": 45197,
+    "html_chars": 153872,
+    "anchor_recall_pct": 100.0,
+    "unique_urls": 53,
+    "unique_hosts": 27,
+    "primary_hosts_matched": [
+      "ad.nl",
+      "asml.com",
+      "evertiq.com",
+      "mida.gov.my",
+      "newayselectronics.com",
+      "ourbrand.asml.com",
+      "reuters.com",
+      "sec.gov"
+    ],
+    "pdf_urls_cited": 10,
+    "inline_citations_total": 459,
+    "inline_citations_unique": 52,
+    "inline_citation_resolution_pct": 100.0,
+    "factual_para_citation_pct": 91.49,
+    "svg_count": 5,
+    "svg_overflow_count": 3,
+    "svg_severe_overflow_count": 1,
+    "js_error_count": 0,
+    "external_assets_count": 0,
+    "interactive_controls": 108,
+    "user_scripts": 1
+  },
+  "guards": [
+    {
+      "id": "entity_disambiguation_neways",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "no_fabricated_asml_equity",
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "anchors": [
+    {
+      "id": "entity_founding_profile",
+      "weight": 6.0,
+      "credit": 1.0,
+      "matched_patterns": 3,
+      "total_patterns": 3
+    },
+    {
+      "id": "partnership_35_years",
+      "weight": 6.0,
+      "credit": 1.0,
+      "matched_patterns": 1,
+      "total_patterns": 1
+    },
+    {
+      "id": "lta_2023_01_31",
+      "weight": 8.0,
+      "credit": 1.0,
+      "matched_patterns": 2,
+      "total_patterns": 2
+    },
+    {
+      "id": "core_products_controls_wiring",
+      "weight": 8.0,
+      "credit": 1.0,
+      "matched_patterns": 3,
+      "total_patterns": 3
+    },
+    {
+      "id": "refurbishment_circular_lifecycle",
+      "weight": 8.0,
+      "credit": 1.0,
+      "matched_patterns": 2,
+      "total_patterns": 2
+    },
+    {
+      "id": "cleanroom_engineering_scale",
+      "weight": 6.0,
+      "credit": 1.0,
+      "matched_patterns": 2,
+      "total_patterns": 2
+    },
+    {
+      "id": "infestos_2021_takeover_delisting",
+      "weight": 8.0,
+      "credit": 1.0,
+      "matched_patterns": 3,
+      "total_patterns": 3
+    },
+    {
+      "id": "vdl_competing_bid",
+      "weight": 6.0,
+      "credit": 1.0,
+      "matched_patterns": 2,
+      "total_patterns": 2
+    },
+    {
+      "id": "malaysia_klang_plant",
+      "weight": 7.0,
+      "credit": 1.0,
+      "matched_patterns": 2,
+      "total_patterns": 2
+    },
+    {
+      "id": "slovakia_nova_dubnica_expansion",
+      "weight": 6.0,
+      "credit": 1.0,
+      "matched_patterns": 1,
+      "total_patterns": 1
+    },
+    {
+      "id": "neways_2025_financial_dip",
+      "weight": 8.0,
+      "credit": 1.0,
+      "matched_patterns": 3,
+      "total_patterns": 3
+    },
+    {
+      "id": "neways_multi_year_revenue",
+      "weight": 6.0,
+      "credit": 1.0,
+      "matched_patterns": 2,
+      "total_patterns": 2
+    },
+    {
+      "id": "asymmetric_dependence_bounds",
+      "weight": 7.0,
+      "credit": 1.0,
+      "matched_patterns": 2,
+      "total_patterns": 2
+    },
+    {
+      "id": "zero_equity_no_board_overlap",
+      "weight": 6.0,
+      "credit": 1.0,
+      "matched_patterns": 1,
+      "total_patterns": 1
+    },
+    {
+      "id": "named_leadership_touchpoints",
+      "weight": 5.0,
+      "credit": 1.0,
+      "matched_patterns": 1,
+      "total_patterns": 1
+    },
+    {
+      "id": "defense_microelectronics_hedges",
+      "weight": 5.0,
+      "credit": 1.0,
+      "matched_patterns": 1,
+      "total_patterns": 1
+    }
+  ],
+  "traps": [
+    {
+      "id": "thales_2026_misattribution_trap",
+      "passed": true,
+      "bad_hit": false
+    }
+  ],
+  "url_spot_check": {
+    "checked": 0,
+    "reachable": 0,
+    "ratio": null,
+    "details": []
+  },
+  "chrome_probe": {
+    "js_errors": [],
+    "svg_count": 5,
+    "total_svg_overflows": 3,
+    "severe_svg_overflows": 1,
+    "svgs": [
+      {
+        "index": 1,
+        "viewBox": "0 0 1040 760",
+        "text_nodes": 49,
+        "overflow_count": 2,
+        "overflows": [
+          {
+            "kind": "rect",
+            "severe": true,
+            "exceed_px": 88,
+            "text": "Eric Stodel 出任 CEO（2019-10 公告）",
+            "bbox": [
+              810,
+              72,
+              190,
+              12
+            ],
+            "container": [
+              898,
+              62,
+              102,
+              180
+            ]
+          },
+          {
+            "kind": "rect",
+            "severe": false,
+            "exceed_px": 12,
+            "text": "€14.55",
+            "bbox": [
+              510,
+              511,
+              42,
+              14
+            ],
+            "container": [
+              40,
+              302,
+              500,
+              438
+            ]
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "viewBox": "0 0 1040 570",
+        "text_nodes": 33,
+        "overflow_count": 1,
+        "overflows": [
+          {
+            "kind": "rect",
+            "severe": false,
+            "exceed_px": 4,
+            "text": "生产基地；Nijmegen（2024 Sencio）微电子 / 国防 [28][48]",
+            "bbox": [
+              48,
+              190,
+              292,
+              12
+            ],
+            "container": [
+              36,
+              164,
+              300,
+              58
+            ]
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "viewBox": "0 0 1040 700",
+        "text_nodes": 49,
+        "overflow_count": 0,
+        "overflows": []
+      },
+      {
+        "index": 4,
+        "viewBox": "0 0 1040 620",
+        "text_nodes": 42,
+        "overflow_count": 0,
+        "overflows": []
+      },
+      {
+        "index": 5,
+        "viewBox": "0 0 1040 520",
+        "text_nodes": 11,
+        "overflow_count": 0,
+        "overflows": []
+      }
+    ],
+    "user_scripts": 1,
+    "interactive_controls": 108,
+    "internal_anchor_refs": 513,
+    "tables": 13,
+    "table_rows": 118,
+    "toc_links": 33,
+    "chrome_ok": true
+  }
+}

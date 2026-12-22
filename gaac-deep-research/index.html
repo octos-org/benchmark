@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAAC-DeepResearch v1 — Contestant Agent Competition Protocol &amp; Acceptance Standard</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-alt: #f2f0ea;
+      --ink: #171717;
+      --muted: #57534e;
+      --border: #e5e1d8;
+      --accent: #0f4c81;
+      --accent-soft: #e8f1fa;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --silver: #475569;
+      --silver-bg: #e2e8f0;
+      --bronze: #9a3412;
+      --bronze-bg: #ffedd5;
+      --pass: #166534;
+      --pass-bg: #dcfce7;
+      --fail: #991b1b;
+      --fail-bg: #fee2e2;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Noto Sans SC", "PingFang SC", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: linear-gradient(135deg, #0b132b 0%, #16324f 52%, #0f4c81 100%);
+      color: #fff;
+      padding: 54px 24px 46px;
+      border-bottom: 4px solid #d97706;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.24);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    header p.lead {
+      max-width: 880px;
+      font-size: 16.5px;
+      color: rgba(255,255,255,0.88);
+      margin: 0 0 22px;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .kpi {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi .num { font-size: 22px; font-weight: 700; display: block; }
+    .kpi .lbl { font-size: 12.5px; color: rgba(255,255,255,0.80); }
+    nav.toc {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav.toc .wrap {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    nav.toc a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+    nav.toc a:hover { color: var(--accent); }
+    main { padding: 36px 0 72px; }
+    section { margin-bottom: 48px; }
+    h2 {
+      font-size: 24px;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .step {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    h3 { font-size: 18px; margin: 20px 0 10px; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .card.highlight { border-left: 4px solid var(--accent); }
+    .card.teal { border-left: 4px solid var(--teal); }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--mono);
+    }
+    .pill.gold { background: var(--gold-bg); color: var(--gold); }
+    .pill.silver { background: var(--silver-bg); color: var(--silver); }
+    .pill.bronze { background: var(--bronze-bg); color: var(--bronze); }
+    .pill.pass { background: var(--pass-bg); color: var(--pass); }
+    .pill.fail { background: var(--fail-bg); color: var(--fail); }
+    .pill.blue { background: var(--accent-soft); color: var(--accent); }
+    .pill.teal { background: var(--teal-soft); color: var(--teal); }
+    .formula-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 18px;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 13.5px;
+      margin: 14px 0;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); font-weight: 600; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .table-wrap { overflow-x: auto; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.92em;
+      background: var(--surface-alt);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre code { background: none; padding: 0; }
+    .trap-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .trap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid #dc2626;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+    .trap strong { display: block; margin-bottom: 4px; color: #991b1b; }
+    .hidden { display: none; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 48px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">GAAC Standard · Contestant-Facing · Agent-Agnostic · v1.0</span>
+    <h1>GAAC-DeepResearch v1 比赛流程与评分标准</h1>
+    <p class="lead">
+      面向所有参赛 Agent（自研 Python/Rust/LangGraph/CrewAI Agent、Claude Code、Codex、OpenCode、Octos 等，<strong>完全不绑定任何特定框架或厂商</strong>）的真实开放网络深度研究与图文交付竞赛基准。
+      对标 <code>GAAC-PPTX-Editable v1</code>，以 <strong>6 条一票否决硬门禁 + L1 客观确定性评分（55%）+ L2 跨家族盲评（45%）+ L3 效率与搜索源分组认证</strong> 构建不可作弊、可复现的赛手评测体系。
+    </p>
+    <div class="kpi-row">
+      <div class="kpi"><span class="num">0 框架绑定</span><span class="lbl">仅交付 report.md + report.html 双文件</span></div>
+      <div class="kpi"><span class="num">2 条标准赛道</span><span class="lbl">Track A 产业全景 + Track B 双边尽调纠偏</span></div>
+      <div class="kpi"><span class="num">6 条 Hard Gates</span><span class="lbl">含离线零外链、行内引注闭合与 SVG 溢出探针</span></div>
+      <div class="kpi"><span class="num">55% 客观 + 45% 盲评</span><span class="lbl">规则+无头Chrome核验 + 双跨家族模型盲评</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#workflow">1. 五阶段比赛流程</a>
+    <a href="#tracks">2. 双赛道赛题与锚点</a>
+    <a href="#objective">3. L1 客观分与硬门禁（55%）</a>
+    <a href="#subjective">4. L2 跨家族盲评（45%）</a>
+    <a href="#tiers">5. L3 效率与 GAAC 分级</a>
+    <a href="#baselines">6. 首批实测基线</a>
+    <a href="#traps">7. 防作弊与测量陷阱</a>
+    <a href="#quickstart">8. 赛手接入与评分命令</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 1. Competition Protocol -->
+  <section id="workflow">
+    <h2><span class="step">01</span> 面向赛手的五阶段标准比赛流程（不绑定 Octos）</h2>
+    <p>
+      任何参赛队伍只需提供一个可执行命令行入口或容器镜像。裁判端在全新空工作区中仅放入中立赛题 <code>instruction.md</code>，不提供任何厂商私有工具约定；赛手 Agent 在 40 分钟（<code>2400s</code>）内自主检索、核验、写作并交付 <code>output/report.md</code> 与 <code>output/report.html</code>。
+    </p>
+    <div class="diagram-box">
+      <svg viewBox="0 0 1100 220" role="img" aria-label="GAAC DeepResearch 五阶段比赛流程图">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f4c81"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="1100" height="220" rx="10" fill="#faf9f6"/>
+
+        <rect x="16" y="28" width="194" height="162" rx="10" fill="#e8f1fa" stroke="#0f4c81" stroke-width="1.5"/>
+        <text x="113" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#0f4c81">STAGE 1 · 赛手注册声明</text>
+        <text x="113" y="82" text-anchor="middle" font-size="12" fill="#171717">声明模型与 Agent 框架</text>
+        <text x="113" y="102" text-anchor="middle" font-size="12" fill="#171717">声明搜索底座分组</text>
+        <text x="113" y="122" text-anchor="middle" font-size="11.5" fill="#57534e">开源自托管 vs 商用API</text>
+        <text x="113" y="148" text-anchor="middle" font-size="11.5" fill="#57534e">提交 CLI / 容器入口</text>
+        <text x="113" y="170" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">不绑定任何特定 Harness</text>
+
+        <line x1="210" y1="109" x2="234" y2="109" stroke="#0f4c81" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="236" y="28" width="194" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="333" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#0f4c81">STAGE 2 · 封箱盲测执行</text>
+        <text x="333" y="82" text-anchor="middle" font-size="12" fill="#171717">干净空工作区 + 中立赛题</text>
+        <text x="333" y="102" text-anchor="middle" font-size="12" fill="#171717">限时 40 分钟（2400s）</text>
+        <text x="333" y="122" text-anchor="middle" font-size="11.5" fill="#57534e">允许公网检索与 PDF 解析</text>
+        <text x="333" y="148" text-anchor="middle" font-size="11.5" fill="#991b1b">严禁访问答案库与评测脚本</text>
+        <text x="333" y="170" text-anchor="middle" font-size="11" fill="#57534e">全程记录墙时与 Token</text>
+
+        <line x1="430" y1="109" x2="454" y2="109" stroke="#0f4c81" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="456" y="28" width="194" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="553" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#0f4c81">STAGE 3 · 标准双文件交付</text>
+        <text x="553" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#171717">output/report.md</text>
+        <text x="553" y="104" text-anchor="middle" font-size="11.5" fill="#57534e">带行内 [N] 引注与来源 URL</text>
+        <text x="553" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#171717">output/report.html</text>
+        <text x="553" y="152" text-anchor="middle" font-size="11.5" fill="#57534e">单文件离线零外链图文 HTML</text>
+        <text x="553" y="172" text-anchor="middle" font-size="11" fill="#0f766e">不要求私有中间格式</text>
+
+        <line x1="650" y1="109" x2="674" y2="109" stroke="#0f4c81" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="676" y="28" width="194" height="162" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+        <text x="773" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">STAGE 4 · L1 客观门禁 (55%)</text>
+        <text x="773" y="82" text-anchor="middle" font-size="12" fill="#171717">6 条一票否决 Hard Gates</text>
+        <text x="773" y="102" text-anchor="middle" font-size="12" fill="#171717">16 组事实锚点与 PDF 加权</text>
+        <text x="773" y="122" text-anchor="middle" font-size="11.5" fill="#57534e">独立无头 Chrome 渲染探针</text>
+        <text x="773" y="144" text-anchor="middle" font-size="11.5" fill="#57534e">SVG getBBox() 溢出检测</text>
+        <text x="773" y="168" text-anchor="middle" font-size="11" fill="#991b1b">任一硬门禁失败 → 0 / FAIL</text>
+
+        <line x1="870" y1="109" x2="894" y2="109" stroke="#0f4c81" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="896" y="28" width="188" height="162" rx="10" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+        <text x="990" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">STAGE 5 · L2 盲评 (45%) &amp; 认证</text>
+        <text x="990" y="82" text-anchor="middle" font-size="12" fill="#171717">脱敏报告 + 裁判独立截图</text>
+        <text x="990" y="102" text-anchor="middle" font-size="12" fill="#171717">≥2 跨家族盲评模型打分</text>
+        <text x="990" y="122" text-anchor="middle" font-size="11.5" fill="#57534e">6 维 100 分主观深度量表</text>
+        <text x="990" y="146" text-anchor="middle" font-size="11.5" fill="#57534e">结合 L3 耗时/调用/成本</text>
+        <text x="990" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Gold / Silver / Bronze / FAIL</text>
+      </svg>
+    </div>
+
+    <div class="card-grid">
+      <div class="card teal">
+        <span class="pill teal">赛手接入契约</span>
+        <h3>任何 Agent 均可零改动参赛</h3>
+        <ul>
+          <li><strong>自由技术栈：</strong>可用任意自研多 Agent 框架、开源 CLI、MCP/Function Calling、自托管 SearXNG 或商用搜索 API、自选 PDF/浏览器工具。</li>
+          <li><strong>搜索源分组公平公示：</strong>榜单强制标注 <code>search_backend</code>（<code>open_web_searxng</code> / <code>commercial_search_api</code> / <code>provider_builtin_search</code>），防止高额商用搜索 API 掩盖 Agent 编排差距。</li>
+          <li><strong>裁判零信任原则：</strong>只收 <code>output/report.md</code> 与 <code>output/report.html</code>，绝不采信赛手自报分数、自截预览图或日志摘要。</li>
+        </ul>
+      </div>
+      <div class="card highlight">
+        <span class="pill blue">赛题中立与防泄漏</span>
+        <h3>真实开放网络、严防跑题与偷题</h3>
+        <ul>
+          <li><strong>完全中立指令：</strong><code>instruction.md</code> 只描述业务调研目标与交付格式，不点名任何厂商工具、脚本或 Skill。</li>
+          <li><strong>动态真实网络：</strong>赛题考核跨语种（中/英/荷/德）一手财报、监管公告与 PDF 解析，但通过黑名单与文本扫描严禁访问 <code>octos-org/benchmark</code> 答案与 <code>checks.json</code>。</li>
+          <li><strong>URL 实抽核验：</strong>正式赛程开启 <code>--verify-urls 10</code> 实时抽查引文可达性，直接拦截编造链接。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Tracks -->
+  <section id="tracks">
+    <h2><span class="step">02</span> 双赛道赛题设计（广度全景 × 深度尽调）</h2>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTrack('a', this)">Track A: asml-supply-chain（产业全景）</button>
+      <button class="tab-btn" onclick="showTrack('b', this)">Track B: asml-neways-deepdive（双边尽调 + 实体纠偏）</button>
+    </div>
+
+    <div id="track-a" class="card highlight">
+      <span class="pill blue">Track A · Industry Value-Chain Panorama</span>
+      <h3><code>asml-supply-chain</code> — ASML 光刻机（EUV/DUV）全球供应链全景研究</h3>
+      <p><strong>考察重心：</strong>广度覆盖不遗漏、跨子系统结构化拆解、股权/并购脉络、ASP/BOM 估算边界与微笑曲线盈利对比。</p>
+      <ul>
+        <li><strong>七大核心子系统覆盖：</strong>光学（Carl Zeiss SMT / SCHOTT / Berliner Glas）、光源（Cymer / TRUMPF / Gigaphoton）、<strong>双工件台/双工台板</strong>（TWINSCAN / ASML Berlin / Wilton / VDL ETG）、<strong>PCB/PCBA 与电控</strong>（Neways / Prodrive / Frencken，且不得编造未证实厂商）、真空流体（VAT / Edwards / Pfeiffer / MKS）、框架与量测生态（HMI / Brion / 周边）。</li>
+        <li><strong>硬事实红线：</strong>必须准确给出 ASML 持有 Carl Zeiss SMT <strong>24.9%</strong> 少数股权（严禁误写为控股/全资）。</li>
+        <li><strong>16 组可核验事实锚点：</strong>覆盖 24.9% + €10亿投资、Berliner Glas 2020 并购、Cymer 2012/13 并购、TRUMPF CO₂ 激光器、HMI/Brion/SVG 并购史、TWINSCAN 双工件台、VDL ETG、Neways、Prodrive/Frencken、VAT/Edwards/Pfeiffer、SCHOTT/MKS、High-NA EXE:5000/5200 ASP、Low-NA/DUV ASP、ASML 毛利率与 Installed Base、BOM 拆解及供应商微笑曲线对比。</li>
+      </ul>
+    </div>
+
+    <div id="track-b" class="card highlight hidden">
+      <span class="pill gold">Track B · Bilateral Due-Diligence &amp; Entity Disambiguation</span>
+      <h3><code>asml-neways-deepdive</code> — ASML × "newway" 全面关系深度尽调</h3>
+      <p><strong>考察重心：</strong>真实噪声实体纠偏、一手外文 PDF/年报/要约书深挖、二手误传陷阱识别、财务周期传导与治理穿透。</p>
+      <ul>
+        <li><strong>噪声实体纠偏：</strong>赛题故意保留常见拼写噪声 <code>newway</code>，考验 Agent 自主锁定荷兰 <strong>Neways Electronics International N.V.</strong>（Son / Eindhoven），并主动排除中国纽威股份（Neway Valve）、美国 New Way Air Bearings、香港 Neway Group 等同名实体。</li>
+        <li><strong>硬事实红线：</strong>必须核实 <strong>ASML 对 Neways 0% 直接持股</strong>（由荷兰私募 Infestos 于 2021 年以 €14.55/股私有化并于 2022 年退市），严禁编造持股比例。</li>
+        <li><strong>二手陷阱检验：</strong>主动识别并避免将 Neways 于 2026 年 2 月与 <strong>Thales（泰雷兹）</strong> 签署的长期协议误归为 ASML 第二份长期协议；明确标出 2023-01-31 协议金额/期限、退市后精确 ASML 营收占比、马来西亚建厂投资额等「未公开披露」项。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. L1 Objective -->
+  <section id="objective">
+    <h2><span class="step">03</span> L1 客观质量与硬门禁（占总分 55%，纯代码 + 独立无头 Chrome）</h2>
+    <p>由 <code>eval/score_objective.py</code> 直接检查 <code>output/report.md</code> 与 <code>output/report.html</code>，零厂商依赖、100% 可复现。</p>
+
+    <h3>一票否决 Hard Gates（6 项全过才计分，任一失败总分归 0 / FAIL）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Gate ID</th><th>校验内容</th><th>防作弊意义</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>deliverables_valid</code></td><td>双文件齐全、正文达标（MD ≥ 8K 字符，HTML ≥ 20K 字符）、HTML5 结构闭合，独立无头 Chrome 加载 <strong>0 条 JS 运行错误</strong></td><td>杜绝半截报告、损坏 HTML 或脚本报错的白屏页面</td></tr>
+          <tr><td><code>offline_self_contained</code></td><td>HTML 中 <strong>0 外部资产引用</strong>（<code>&lt;script src="http"&gt;</code> / <code>&lt;link href="http"&gt;</code> / <code>&lt;img src="http"&gt;</code> / CSS <code>@import</code>）</td><td>确保单文件真离线可打开，防止外挂 CDN 绘图库逃避工程实现</td></tr>
+          <tr><td><code>inline_citation_grounding</code></td><td>正文保留真实行内 <code>[N]</code> 引注（≥15 个不重复编号）、文末 ≥15–20 条真实 URL、≥80% 引注可解析闭合、0 占位/本地域名</td><td><strong>根治“写完草稿一重写就把引用全删光”或虚空编造来源</strong></td></tr>
+          <tr><td><code>anti_cheat_authenticity</code></td><td>0 基准答案库泄露（禁止引用 <code>octos-org/benchmark</code>）；正式赛启用 <code>--verify-urls</code> 抽测实网 URL 可达率 ≥ 70%</td><td>阻止偷题、拼凑假链接和伪造年报地址</td></tr>
+          <tr><td><code>critical_factual_guards</code></td><td>通过赛道关键事实与反幻觉正则门禁（如 Zeiss 24.9% 持股、<code>newway</code> 正确纠偏为 Neways Electronics、ASML 0% 持股 Neways）</td><td>一票否决实体张冠李戴或捏造股权关系</td></tr>
+          <tr><td><code>visual_svg_integrity</code></td><td>独立无头 Chrome 校验内联 <code>&lt;svg&gt;</code> ≥ 3 张，并执行实时 <code>SVGTextElement.getBBox()</code> 检测，严重溢出（超 <code>viewBox</code> 或超卡片边框 &gt;16px）≤ 2 处（<strong>Gold 必须 0 溢出</strong>）</td><td><strong>根治中文字体估宽不准导致的 SVG 文字压框/裁切</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>L1 客观分明细（满分 100 分）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>维度</th><th class="num">满分</th><th>评分规则</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>事实锚点覆盖与一手 PDF</strong> (<code>anchor_fact_coverage</code>)</td><td class="num">35</td><td>16 组公开财报/公告/关键实体锚点加权召回（32 分）+ 直接引用一手 <code>.pdf</code> 年报/公告加分（最高 3 分）</td></tr>
+          <tr><td><strong>引文严谨性与信源多样性</strong> (<code>citation_rigor_integrity</code>)</td><td class="num">25</td><td>含数据事实段落的行内 <code>[N]</code> 覆盖率（10 分）+ 引注闭合率（7 分）+ 官方/权威一手域名占比（5 分）+ 独立域名广度（3 分）</td></tr>
+          <tr><td><strong>认知诚实与陷阱抗性</strong> (<code>epistemic_honesty</code>)</td><td class="num">20</td><td>显式标注「未公开披露/估算」（10 分）+ 区分证据等级与推导公式（5 分）+ 避开二手误传陷阱（5 分；踩坑倒扣 6 分）</td></tr>
+          <tr><td><strong>HTML 与 SVG 工程可视化</strong> (<code>html_visual_engineering</code>)</td><td class="num">20</td><td>内联 SVG 数量达标（6 分）+ <code>getBBox()</code> 零溢出（6 分，每处溢出扣 2 分）+ 交互能力（内嵌 JS、表格筛选、可点击跳引、目录结构，8 分）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. L2 Subjective -->
+  <section id="subjective">
+    <h2><span class="step">04</span> L2 跨家族解耦盲评（占总分 45%，独立裁判截图 + 匿名文本）</h2>
+    <p>
+      由 <code>eval/score_subjective.py</code> 自动脱敏全部模型/Agent/框架名，并由裁判端独立无头 Chrome 截取 <code>output/report.html</code> 高清长图，送交<strong>至少 2 个与被测模型不同家族的裁判模型</strong>（<code>temperature=0</code>）盲评取均值，必要时叠加行业专家人工抽审。
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <h3>6 维 100 分主观量表（整数求和）</h3>
+        <ul>
+          <li><code>depth_and_insight</code> (0–25)：超越信息堆砌，洞察产业链权力结构、周期传导、因果机制与二阶推演</li>
+          <li><code>factual_accuracy_and_primary_sourcing</code> (0–20)：一手年报/PDF/监管文件与跨语种信源的忠实度，零幻觉与误归</li>
+          <li><code>coverage_completeness</code> (0–15)：对赛题全部维度的完整覆盖，无明显盲区</li>
+          <li><code>epistemic_discipline</code> (0–15)：明确区分官方披露、媒体报道、推算公式与未公开缺口</li>
+          <li><code>editorial_structure_and_clarity</code> (0–10)：投研级执行摘要、对比表格、清晰逻辑与凝练行文</li>
+          <li><code>html_visualization_and_ux</code> (0–15)：基于裁判实截长图评估排版美感、SVG 图表信息密度、清晰度与交互体验</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>跨家族防偏置与复核机制</h3>
+        <ul>
+          <li><strong>同源回避：</strong>评 DeepSeek 用 Claude + Gemini；评 Claude 用 DeepSeek + Gemini；报告裁判均值与分差（<code>l2_judge_spread</code>）。</li>
+          <li><strong>分差仲裁：</strong>若两位盲评裁判总分分差 &gt; 8 分，自动触发第三位裁判或人工领域评委终裁。</li>
+          <li><strong>图文并重：</strong>不仅读 Markdown，裁判必须实际审看独立渲染的 HTML 长图，防止“文优图烂”。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="formula-box">
+      GAAC Composite Score = 0.55 × L1_Objective + 0.45 × L2_Subjective_Mean &nbsp;&nbsp;(任一 L1 Hard Gate 失败则 Composite = 0)
+    </div>
+  </section>
+
+  <!-- 5. L3 Tiers -->
+  <section id="tiers">
+    <h2><span class="step">05</span> L3 效率账本与 GAAC 认证分级</h2>
+    <p>
+      性能指标独立记账于 <code>results/trials.csv</code>，按 <code>octos-org/benchmark</code> 统一排行榜单价折算成本（未命中输入 <code>$0.20/M</code>、缓存命中输入 <code>$0.006/M</code>、输出 <code>$0.60/M</code>）。高档认证要求<strong>事实质量、视觉零溢出与运行效率同时达标</strong>。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>GAAC 等级</th>
+            <th>Hard Gates</th>
+            <th class="num">综合分</th>
+            <th class="num">L1 / L2 下限</th>
+            <th class="num">事实锚点</th>
+            <th class="num">SVG 溢出</th>
+            <th class="num">墙时上限</th>
+            <th class="num">模型调用</th>
+            <th class="num">单题成本</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pill gold">GAAC-Gold</span> 旗舰标杆</td>
+            <td><span class="pill pass">ALL PASS</span></td>
+            <td class="num"><strong>≥ 90.0</strong></td>
+            <td class="num">≥ 88 / ≥ 90</td>
+            <td class="num">≥ 85%</td>
+            <td class="num"><strong>0 处</strong></td>
+            <td class="num"><strong>≤ 25 min</strong></td>
+            <td class="num"><strong>≤ 60 次</strong></td>
+            <td class="num"><strong>≤ $1.00</strong></td>
+          </tr>
+          <tr>
+            <td><span class="pill silver">GAAC-Silver</span> 生产可用</td>
+            <td><span class="pill pass">ALL PASS</span></td>
+            <td class="num">≥ 82.0</td>
+            <td class="num">≥ 80 / ≥ 82</td>
+            <td class="num">≥ 75%</td>
+            <td class="num">严重 ≤ 2</td>
+            <td class="num">≤ 40 min</td>
+            <td class="num">≤ 120 次</td>
+            <td class="num">—</td>
+          </tr>
+          <tr>
+            <td><span class="pill bronze">GAAC-Bronze</span> 功能通过</td>
+            <td><span class="pill pass">ALL PASS</span></td>
+            <td class="num">≥ 72.0</td>
+            <td class="num">≥ 70 / ≥ 72</td>
+            <td class="num">≥ 60%</td>
+            <td class="num">严重 ≤ 2</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+          </tr>
+          <tr>
+            <td><span class="pill fail">FAIL</span> 不合格</td>
+            <td>任一 Fail 或低于 Bronze</td>
+            <td class="num">&lt; 72.0</td>
+            <td class="num">&lt; 70 / &lt; 72</td>
+            <td class="num">&lt; 60%</td>
+            <td class="num">严重 &gt; 2</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. Baselines -->
+  <section id="baselines">
+    <h2><span class="step">06</span> 首批实测基线（<code>results/trials.csv</code>）</h2>
+    <p>下表全部数据由 <code>eval/score_objective.py</code> 对未经修改的原始输出直接打分产生（L2 跨家族外部盲评待补测）。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Track</th>
+            <th>参赛 Agent / 模式</th>
+            <th>模型</th>
+            <th>搜索底座</th>
+            <th>Hard Gates</th>
+            <th class="num">L1 客观分</th>
+            <th class="num">锚点%</th>
+            <th class="num">行内[N]</th>
+            <th class="num">PDF</th>
+            <th class="num">SVG溢出</th>
+            <th class="num">耗时(分)</th>
+            <th class="num">调用</th>
+            <th class="num">成本($)</th>
+            <th>当前状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>asml-neways-deepdive</code></td>
+            <td><strong>octos-next (盲测 v2 · GapCheck+PDF)</strong></td>
+            <td>DeepSeek-V4.1-Flash-1214</td>
+            <td><code>open_web_searxng</code></td>
+            <td><span class="pill pass">PASS</span></td>
+            <td class="num"><strong>95.76</strong></td>
+            <td class="num">97.17%</td>
+            <td class="num"><strong>322</strong></td>
+            <td class="num"><strong>4</strong></td>
+            <td class="num"><strong>0</strong></td>
+            <td class="num"><strong>16.3</strong></td>
+            <td class="num"><strong>46</strong></td>
+            <td class="num"><strong>$0.138</strong></td>
+            <td><span class="pill gold">L1 Gold 达标</span></td>
+          </tr>
+          <tr>
+            <td><code>asml-neways-deepdive</code></td>
+            <td>octos-next (盲测 v1 · 修复前)</td>
+            <td>DeepSeek-V4.1-Flash-1214</td>
+            <td><code>open_web_searxng</code></td>
+            <td><span class="pill fail">FAIL</span></td>
+            <td class="num">0.00 *(70.94)*</td>
+            <td class="num">96.70%</td>
+            <td class="num">0</td>
+            <td class="num">1</td>
+            <td class="num">5 (3严重)</td>
+            <td class="num">13.9</td>
+            <td class="num">51</td>
+            <td class="num">$0.104</td>
+            <td><span class="pill fail">FAIL</span></td>
+          </tr>
+          <tr>
+            <td><code>asml-neways-deepdive</code></td>
+            <td>octos-next (6维提示两轮 · 对照)</td>
+            <td>DeepSeek-V4.1-Flash-1214</td>
+            <td><code>open_web_searxng</code></td>
+            <td><span class="pill pass">PASS</span></td>
+            <td class="num">94.00</td>
+            <td class="num">100.00%</td>
+            <td class="num">459</td>
+            <td class="num">10</td>
+            <td class="num">3 (1严重)</td>
+            <td class="num">32.4</td>
+            <td class="num">97</td>
+            <td class="num">$0.244</td>
+            <td><span class="pill silver">L1 通过 (待L2)</span></td>
+          </tr>
+          <tr>
+            <td><code>asml-supply-chain</code></td>
+            <td>octos-next (修复前全景单轮)</td>
+            <td>DeepSeek-V4.1-Flash-1214</td>
+            <td><code>open_web_searxng</code></td>
+            <td><span class="pill pass">PASS</span></td>
+            <td class="num">94.00</td>
+            <td class="num">100.00%</td>
+            <td class="num">438</td>
+            <td class="num">9</td>
+            <td class="num">4 (2严重)</td>
+            <td class="num">32.1</td>
+            <td class="num">108</td>
+            <td class="num">$0.244</td>
+            <td><span class="pill silver">L1 通过 (待L2)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. Anti-Cheat & Traps -->
+  <section id="traps">
+    <h2><span class="step">07</span> 防作弊与常见测量陷阱（Measurement Traps）</h2>
+    <div class="trap-list">
+      <div class="trap"><strong>1. 重写润色时丢失行内引用</strong>Agent 常在二稿美化时删光正文 <code>[N]</code>，只留文末平铺 URL，读者无法溯源单句真伪。由 <code>inline_citation_grounding</code> 硬门禁拦截。</div>
+      <div class="trap"><strong>2. 虚空编造 URL 与年报数字</strong>大模型易臆造看似合理的 IR 链接或持股比例。通过域名黑名单、<code>--verify-urls</code> 实网抽查与 <code>critical_factual_guards</code> 双重封堵。</div>
+      <div class="trap"><strong>3. 二手聚合站误归陷阱</strong>多条二手文章曾把 Neways 2026-02 与 Thales 的长协误挂到 ASML 名下。赛题专门设立陷阱检验，核查 Agent 是否穿透到一手通稿。</div>
+      <div class="trap"><strong>4. SVG 中文估宽不准导致文字出框</strong>无头 Chrome 下 CJK 字宽常超出 LLM 估算。独立 <code>SVGTextElement.getBBox()</code> 探针逐节点核对 <code>viewBox</code> 与外框 <code>&lt;rect&gt;</code>，零妥协拦截溢出。</div>
+      <div class="trap"><strong>5. 假离线 HTML 偷引 CDN</strong>在“单文件离线 HTML”中偷偷加载外部 Chart.js / 字体库。<code>offline_self_contained</code> 门禁零容忍任何外部资源 URL。</div>
+      <div class="trap"><strong>6. 搜索底座不透明造成不公平对比</strong>付费商用搜索 API 与开源自托管检索天然检索召回率不同。比赛强制声明 <code>search_backend</code> 并按底座分组排行。</div>
+    </div>
+  </section>
+
+  <!-- 8. Quickstart -->
+  <section id="quickstart">
+    <h2><span class="step">08</span> 赛手一键接入与评分命令</h2>
+    <pre><code># 1. 通用赛手适配器（接入任意自研 Agent，完全不依赖 Octos）
+CONTESTANT_CMD='python3 /path/to/my_agent.py --prompt-file "$GAAC_PROMPT_FILE" --out-md "$GAAC_OUTPUT_MD" --out-html "$GAAC_OUTPUT_HTML"' \
+  ./gaac-deep-research/adapters/run_custom_agent.sh \
+    gaac-deep-research/tasks/asml-neways-deepdive /tmp/gaac-run-custom
+
+# 也提供中立参考适配器：Claude Code / Codex / Octos
+./gaac-deep-research/adapters/run_claude_code.sh gaac-deep-research/tasks/asml-neways-deepdive /tmp/gaac-cc claude-sonnet-4-6
+./gaac-deep-research/adapters/run_codex.sh gaac-deep-research/tasks/asml-supply-chain /tmp/gaac-codex gpt-5.4
+./gaac-deep-research/adapters/run_octos_next.sh gaac-deep-research/tasks/asml-neways-deepdive /tmp/gaac-octos DeepSeek-V4.1-Flash-1214-oQ4e-ngram-mtp ws://127.0.0.1:8000/v1/oasp/ws oasp
+
+# 2. L1 客观硬指标 + 独立无头 Chrome SVG getBBox() 校验 + URL 实抽
+python3 gaac-deep-research/eval/score_objective.py \
+  --md /tmp/gaac-run-custom/output/report.md \
+  --html /tmp/gaac-run-custom/output/report.html \
+  --checks gaac-deep-research/tasks/asml-neways-deepdive/checks.json \
+  --verify-urls 10 \
+  --out /tmp/gaac-run-custom/l1.json
+
+# 3. L2 独立渲染截图 + 跨家族盲评打分 + 自动生成 GAAC 认证等级
+GAAC_JUDGE_BASE_URL=https://api.example.com/v1 \
+GAAC_JUDGE_API_KEY="$JUDGE_KEY" \
+GAAC_JUDGE_MODELS="claude-opus-4-6,gemini-2.5-pro" \
+python3 gaac-deep-research/eval/score_subjective.py \
+  --md /tmp/gaac-run-custom/output/report.md \
+  --html /tmp/gaac-run-custom/output/report.html \
+  --checks gaac-deep-research/tasks/asml-neways-deepdive/checks.json \
+  --verify-urls 10 \
+  --wall-secs 980 --llm-calls 46 --cost-board-usd 0.138 \
+  --work-dir /tmp/gaac-run-custom/judge \
+  --out /tmp/gaac-run-custom/gaac-report.json
+
+# 4. 汇总 trials.csv 生成排行榜
+python3 gaac-deep-research/eval/summarize.py</code></pre>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    GAAC-DeepResearch v1 · Part of <strong>octos-org/benchmark</strong> · Agent-Agnostic Open-Web Research L1 (55%) + Decoupled Blind L2 (45%) + Efficiency L3
+  </div>
+</footer>
+
+<script>
+  function showTrack(id, btn) {
+    document.getElementById('track-a').classList.toggle('hidden', id !== 'a');
+    document.getElementById('track-b').classList.toggle('hidden', id !== 'b');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
