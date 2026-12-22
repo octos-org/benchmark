@@ -1,0 +1,20 @@
+version = "1.0"
+
+[metadata]
+benchmark = "gaac-deep-research-v1"
+track = "asml-neways-deepdive"
+mode = "open_web_due_diligence"
+difficulty = "hard"
+language = "zh-CN/en-US"
+deliverable_md = "output/report.md"
+deliverable_html = "output/report.html"
+
+[agent]
+timeout_sec = 2400
+network_mode = "public_web_no_oracle"
+
+[verifier]
+timeout_sec = 300
+objective_script = "../../eval/score_objective.py"
+subjective_script = "../../eval/score_subjective.py"
+checks = "checks.json"

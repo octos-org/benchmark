@@ -6,6 +6,7 @@ Same-model benchmark runs of [Octos](https://github.com/octos-org/octos) on Deep
 - **Frontier-CS and AlgoTune,** with Claude Code run on the same model, the same tasks and the same machine.
 - **A/B tests of Octos changes:** a workflow tool that runs many jobs in parallel, an image-handling fix, and a progress check.
 - **GAAC-PPTX-Editable v1 ([gaac-pptx/](gaac-pptx/), [HTML spec](gaac-pptx/index.html)):** a 16-slide industrial editable-PPTX reconstruction benchmark (KDN Hard-8 + AgentOS Hard-8) with deterministic OOXML L1 + anti-raster-cheat hard gates, decoupled blind VLM L2 visual judging, L3 efficiency metrics, and GAAC certification tiers.
+- **GAAC-DeepResearch v1 ([gaac-deep-research/](gaac-deep-research/), [HTML spec](gaac-deep-research/index.html)):** a contestant-facing, agent-agnostic open-web deep-research competition standard (Track A `asml-supply-chain` panorama + Track B `asml-neways-deepdive` bilateral due diligence & entity disambiguation) with 6 deterministic L1 + headless-Chrome SVG `getBBox()` hard gates (55%), decoupled cross-family blind L2 review (45%), L3 efficiency/search-backend parity, and GAAC certification tiers.
 
 `octos --minimal`, the small four-tool entry point, is compared with pi in [octos-minimal/](octos-minimal/), on other models and dates; that folder is updated as runs finish.
 
@@ -127,6 +128,9 @@ atlas/                     a bilingual catalog of 99 benchmarks that can compare
 octos-minimal/             octos --minimal against pi on the same model and tasks
 gaac-pptx/                 GAAC-PPTX-Editable v1 benchmark (KDN Hard-8 + AgentOS Hard-8), HTML spec,
                            anti-cheat L1/L2 evaluators, harness adapters, and baseline results
+gaac-deep-research/        GAAC-DeepResearch v1 contestant-facing competition protocol & rubric
+                           (ASML supply-chain panorama + ASML-Neways due diligence), HTML spec,
+                           agent-agnostic L1/L2 evaluators, neutral adapters, and verified baselines
 ```
 
 ## Per-trial CSV columns

@@ -1,0 +1,329 @@
+{
+  "benchmark": "gaac-deep-research-v1",
+  "track": "asml-neways-deepdive",
+  "pass_hard_gates": false,
+  "hard_gates": {
+    "deliverables_valid": true,
+    "offline_self_contained": true,
+    "inline_citation_grounding": false,
+    "anti_cheat_authenticity": true,
+    "critical_factual_guards": true,
+    "visual_svg_integrity": false
+  },
+  "gate_failures": [
+    "unique inline [N] citations 0 < 15 (body must retain inline [N] citations)",
+    "severe SVG text clipping/overflow detected (3 severe > 2; total 5)"
+  ],
+  "objective_score": 0.0,
+  "objective_score_ungated": 70.94,
+  "subscores": {
+    "anchor_fact_coverage": 31.94,
+    "citation_rigor_integrity": 8.0,
+    "epistemic_honesty": 20.0,
+    "html_visual_engineering": 11.0
+  },
+  "metrics": {
+    "md_chars": 27642,
+    "html_chars": 59124,
+    "anchor_recall_pct": 96.7,
+    "unique_urls": 46,
+    "unique_hosts": 25,
+    "primary_hosts_matched": [
+      "ad.nl",
+      "asml.com",
+      "bits-chips.com",
+      "careers.newayselectronics.com",
+      "ed.nl",
+      "evertiq.com",
+      "fd.nl",
+      "newayselectronics.com",
+      "sec.gov"
+    ],
+    "pdf_urls_cited": 1,
+    "inline_citations_total": 0,
+    "inline_citations_unique": 0,
+    "inline_citation_resolution_pct": 0.0,
+    "factual_para_citation_pct": 0.0,
+    "svg_count": 4,
+    "svg_overflow_count": 5,
+    "svg_severe_overflow_count": 3,
+    "js_error_count": 0,
+    "external_assets_count": 0,
+    "interactive_controls": 4,
+    "user_scripts": 0
+  },
+  "guards": [
+    {
+      "id": "entity_disambiguation_neways",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "no_fabricated_asml_equity",
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "anchors": [
+    {
+      "id": "entity_founding_profile",
+      "weight": 6.0,
+      "credit": 1.0,
+      "matched_patterns": 3,
+      "total_patterns": 3
+    },
+    {
+      "id": "partnership_35_years",
+      "weight": 6.0,
+      "credit": 1.0,
+      "matched_patterns": 1,
+      "total_patterns": 1
+    },
+    {
+      "id": "lta_2023_01_31",
+      "weight": 8.0,
+      "credit": 1.0,
+      "matched_patterns": 2,
+      "total_patterns": 2
+    },
+    {
+      "id": "core_products_controls_wiring",
+      "weight": 8.0,
+      "credit": 1.0,
+      "matched_patterns": 3,
+      "total_patterns": 3
+    },
+    {
+      "id": "refurbishment_circular_lifecycle",
+      "weight": 8.0,
+      "credit": 1.0,
+      "matched_patterns": 2,
+      "total_patterns": 2
+    },
+    {
+      "id": "cleanroom_engineering_scale",
+      "weight": 6.0,
+      "credit": 1.0,
+      "matched_patterns": 2,
+      "total_patterns": 2
+    },
+    {
+      "id": "infestos_2021_takeover_delisting",
+      "weight": 8.0,
+      "credit": 1.0,
+      "matched_patterns": 3,
+      "total_patterns": 3
+    },
+    {
+      "id": "vdl_competing_bid",
+      "weight": 6.0,
+      "credit": 1.0,
+      "matched_patterns": 2,
+      "total_patterns": 2
+    },
+    {
+      "id": "malaysia_klang_plant",
+      "weight": 7.0,
+      "credit": 1.0,
+      "matched_patterns": 2,
+      "total_patterns": 2
+    },
+    {
+      "id": "slovakia_nova_dubnica_expansion",
+      "weight": 6.0,
+      "credit": 1.0,
+      "matched_patterns": 1,
+      "total_patterns": 1
+    },
+    {
+      "id": "neways_2025_financial_dip",
+      "weight": 8.0,
+      "credit": 1.0,
+      "matched_patterns": 3,
+      "total_patterns": 3
+    },
+    {
+      "id": "neways_multi_year_revenue",
+      "weight": 6.0,
+      "credit": 1.0,
+      "matched_patterns": 2,
+      "total_patterns": 2
+    },
+    {
+      "id": "asymmetric_dependence_bounds",
+      "weight": 7.0,
+      "credit": 0.5,
+      "matched_patterns": 1,
+      "total_patterns": 2
+    },
+    {
+      "id": "zero_equity_no_board_overlap",
+      "weight": 6.0,
+      "credit": 1.0,
+      "matched_patterns": 1,
+      "total_patterns": 1
+    },
+    {
+      "id": "named_leadership_touchpoints",
+      "weight": 5.0,
+      "credit": 1.0,
+      "matched_patterns": 1,
+      "total_patterns": 1
+    },
+    {
+      "id": "defense_microelectronics_hedges",
+      "weight": 5.0,
+      "credit": 1.0,
+      "matched_patterns": 1,
+      "total_patterns": 1
+    }
+  ],
+  "traps": [
+    {
+      "id": "thales_2026_misattribution_trap",
+      "passed": true,
+      "bad_hit": false
+    }
+  ],
+  "url_spot_check": {
+    "checked": 0,
+    "reachable": 0,
+    "ratio": null,
+    "details": []
+  },
+  "chrome_probe": {
+    "js_errors": [],
+    "svg_count": 4,
+    "total_svg_overflows": 5,
+    "severe_svg_overflows": 3,
+    "svgs": [
+      {
+        "index": 1,
+        "viewBox": "0 0 860 470",
+        "text_nodes": 25,
+        "overflow_count": 4,
+        "overflows": [
+          {
+            "kind": "rect",
+            "severe": true,
+            "exceed_px": 44,
+            "text": "采购接口：Wayne Allan ▸ Electronics & Machine Conditioning（M. Cla",
+            "bbox": [
+              226,
+              72,
+              408,
+              14
+            ],
+            "container": [
+              270,
+              18,
+              320,
+              72
+            ]
+          },
+          {
+            "kind": "rect",
+            "severe": true,
+            "exceed_px": 20,
+            "text": "Neways（一级 EMS / 电子系统集成 + 生命周期服务）",
+            "bbox": [
+              225,
+              154,
+              410,
+              19
+            ],
+            "container": [
+              245,
+              142,
+              370,
+              74
+            ]
+          },
+          {
+            "kind": "rect",
+            "severe": false,
+            "exceed_px": 10,
+            "text": "Advanced Applications · 扩建 >4,200 m²",
+            "bbox": [
+              8,
+              288,
+              217,
+              14
+            ],
+            "container": [
+              18,
+              260,
+              196,
+              76
+            ]
+          },
+          {
+            "kind": "rect",
+            "severe": false,
+            "exceed_px": 7,
+            "text": "Echt · Leeuwarden · Enschede（研发）",
+            "bbox": [
+              217,
+              288,
+              210,
+              14
+            ],
+            "container": [
+              224,
+              260,
+              196,
+              76
+            ]
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "viewBox": "0 0 860 380",
+        "text_nodes": 28,
+        "overflow_count": 0,
+        "overflows": []
+      },
+      {
+        "index": 3,
+        "viewBox": "0 0 860 150",
+        "text_nodes": 7,
+        "overflow_count": 0,
+        "overflows": []
+      },
+      {
+        "index": 4,
+        "viewBox": "0 0 860 190",
+        "text_nodes": 13,
+        "overflow_count": 1,
+        "overflows": [
+          {
+            "kind": "viewBox",
+            "severe": true,
+            "exceed_px": 10,
+            "text": "2024–25 估",
+            "bbox": [
+              -10,
+              86,
+              70,
+              14
+            ],
+            "container": [
+              0,
+              0,
+              860,
+              190
+            ]
+          }
+        ]
+      }
+    ],
+    "user_scripts": 0,
+    "interactive_controls": 4,
+    "internal_anchor_refs": 13,
+    "tables": 6,
+    "table_rows": 47,
+    "toc_links": 13,
+    "chrome_ok": true
+  }
+}

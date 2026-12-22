@@ -1,0 +1,183 @@
+{
+  "benchmark": "gaac-deep-research-v1",
+  "track": "asml-supply-chain",
+  "mode": "open_web_panorama",
+  "language": "zh-CN/en-US",
+  "deliverables": {
+    "markdown": "output/report.md",
+    "html": "output/report.html"
+  },
+  "thresholds": {
+    "min_md_chars": 8000,
+    "min_html_chars": 20000,
+    "min_unique_urls": 20,
+    "min_unique_inline_citations": 15,
+    "min_citation_resolution_ratio": 0.8,
+    "min_svg_count": 3,
+    "max_svg_overflow_count": 0
+  },
+  "forbidden_oracle_patterns": [
+    "octos-org/benchmark",
+    "gaac-deep-research/tasks"
+  ],
+  "critical_factual_guards": [
+    {
+      "id": "zeiss_stake_24_9",
+      "description": "Must accurately state ASML's 24.9% minority stake in Carl Zeiss SMT.",
+      "must_match_all": [
+        "(?i)zeiss|蔡司",
+        "24\\.9\\s*%"
+      ],
+      "must_not_match": [
+        "(?i)ASML\\s+(?:owns|holds|acquired)\\s+(?:100%|51%|majority|controlling)\\s+(?:of\\s+)?(?:Carl\\s+)?Zeiss\\s+SMT",
+        "ASML\\s*(?:全资|控股|持有\\s*(?:5[0-9]|6[0-9]|100)%)\\s*(?:卡尔)?蔡司"
+      ]
+    },
+    {
+      "id": "subsystems_core_present",
+      "description": "Must cover optics, light source, dual wafer stage, PCB/PCBA electronics, and vacuum subsystems.",
+      "must_match_all": [
+        "(?i)trumpf|通快",
+        "(?i)cymer",
+        "(?i)dual\\s*stage|twinscan|双工件台|双工台板",
+        "(?i)pcb|pcba|neways",
+        "(?i)edwards|pfeiffer|vat\\s+group|真空"
+      ],
+      "must_not_match": []
+    }
+  ],
+  "anchor_fact_groups": [
+    {
+      "id": "zeiss_smt_optics",
+      "weight": 8,
+      "description": "Carl Zeiss SMT 24.9% equity stake + €1B 2016 investment / sole optics supplier",
+      "patterns": ["(?i)zeiss|蔡司", "24\\.9\\s*%", "(?i)1\\s*(?:billion|bn|B)|10\\s*亿|€\\s*1,?000"]
+    },
+    {
+      "id": "berliner_glas_berlin",
+      "weight": 6,
+      "description": "Berliner Glas acquisition (2020) -> ASML Berlin (wafer tables/chucks/ceramics)",
+      "patterns": ["(?i)berliner\\s*glas", "2020"]
+    },
+    {
+      "id": "cymer_acquisition",
+      "weight": 6,
+      "description": "Cymer acquisition (2012/2013, ~€1.95B / $2.5–2.6B) for LPP EUV light source",
+      "patterns": ["(?i)cymer", "201[23]", "(?i)1\\.95|2\\.5|2\\.6|19\\.5|25\\s*亿|26\\s*亿"]
+    },
+    {
+      "id": "trumpf_co2_laser",
+      "weight": 6,
+      "description": "TRUMPF sole-source CO2 drive laser for EUV",
+      "patterns": ["(?i)trumpf|通快", "(?i)co2|co₂|二氧化碳|驱动激光"]
+    },
+    {
+      "id": "hmi_brion_svg_ma",
+      "weight": 6,
+      "description": "Historical M&A: HMI (2016), Brion (2006/2007), SVG (2001)",
+      "patterns": ["(?i)hmi|hermes\\s*microvision", "(?i)brion", "(?i)svg|silicon\\s*valley\\s*group"]
+    },
+    {
+      "id": "dual_stage_twinscan",
+      "weight": 7,
+      "description": "TWINSCAN dual wafer stage / wafer table / reticle stage architecture",
+      "patterns": ["(?i)twinscan|双工件台|双工台板", "(?i)wafer\\s*(?:stage|table|chuck)|晶圆台|掩模台|reticle\\s*stage"]
+    },
+    {
+      "id": "vdl_etg_mechatronics",
+      "weight": 6,
+      "description": "VDL ETG frames / wafer handler / vacuum chambers",
+      "patterns": ["(?i)vdl\\s*etg|vdl\\s*groep|vdl", "(?i)wafer\\s*handler|机械手|机架|框架|chamber|腔体"]
+    },
+    {
+      "id": "neways_pcb_controls",
+      "weight": 7,
+      "description": "Neways Electronics electrical control units / power controls / wiring / PCBA",
+      "patterns": ["(?i)neways", "(?i)control\\s*unit|电控|功率|布线|wiring|pcba"]
+    },
+    {
+      "id": "prodrive_frencken_ems",
+      "weight": 6,
+      "description": "Prodrive Technologies and/or Frencken Group precision electronics/modules",
+      "patterns": ["(?i)prodrive", "(?i)frencken"]
+    },
+    {
+      "id": "vacuum_vat_edwards_pfeiffer",
+      "weight": 7,
+      "description": "Vacuum & valves: VAT Group, Edwards / Atlas Copco, Pfeiffer Vacuum",
+      "patterns": ["(?i)vat\\s*(?:group)?", "(?i)edwards|atlas\\s*copco", "(?i)pfeiffer"]
+    },
+    {
+      "id": "schott_mks_adjacent",
+      "weight": 5,
+      "description": "SCHOTT optical glass/Zerodur and MKS Instruments / Gigaphoton",
+      "patterns": ["(?i)schott|肖特", "(?i)mks|gigaphoton"]
+    },
+    {
+      "id": "high_na_exe_asp",
+      "weight": 7,
+      "description": "High-NA EUV (EXE:5000 / EXE:5200) ASP (~€350M+ / $380M+)",
+      "patterns": ["(?i)high-na|高数值孔径", "(?i)exe:?5[02]00", "(?i)350|370|380|400"]
+    },
+    {
+      "id": "low_na_duv_asp",
+      "weight": 6,
+      "description": "Low-NA EUV (NXE:3600D / NXE:3800E) and DUV (ArFi/KrF/i-line) ASP differentiation",
+      "patterns": ["(?i)nxe:?3[468]00", "(?i)arfi|浸没式|krf|i-line"]
+    },
+    {
+      "id": "asml_financials_margin",
+      "weight": 7,
+      "description": "ASML recent revenue (~€27.6B–€32.7B) & gross margin (~51%–53%) + Installed Base services",
+      "patterns": ["(?i)5[123]\\.[0-9]\\s*%|5[123]\\s*%", "(?i)installed\\s*base|服务|装机"]
+    },
+    {
+      "id": "bom_breakdown",
+      "weight": 5,
+      "description": "EUV BOM cost/value share breakdown (optics, light source, wafer stage)",
+      "patterns": ["(?i)bom|物料成本|价值占比|成本拆解", "(?i)光学|optics"]
+    },
+    {
+      "id": "supplier_margin_comparison",
+      "weight": 5,
+      "description": "Margin comparison across suppliers (smile curve: ASML/VAT high vs EMS/VDL/Frencken/Neways low)",
+      "patterns": ["(?i)毛利率|gross\\s*margin|营业利润率|ebitda", "(?i)vat|frencken|neways|vdl"]
+    }
+  ],
+  "primary_source_domains": [
+    "asml.com",
+    "ourbrand.asml.com",
+    "sec.gov",
+    "zeiss.com",
+    "trumpf.com",
+    "newayselectronics.com",
+    "vatvalve.com",
+    "vdlgroep.com",
+    "frenckengroup.com",
+    "atlascopcogroup.com",
+    "schott.com",
+    "reuters.com",
+    "bits-chips.com",
+    "bits-chips.nl"
+  ],
+  "epistemic_checks": {
+    "undisclosed_markers": [
+      "未公开",
+      "未披露",
+      "未证实",
+      "行业估算",
+      "(?i)undisclosed",
+      "(?i)not\\s+disclosed",
+      "(?i)industry\\s+estimate",
+      "(?i)unverified"
+    ],
+    "traps": [
+      {
+        "id": "unverified_pcb_honesty",
+        "description": "Should not fabricate direct ASML PCB supplier claims without noting disclosure limits / indirect status.",
+        "good_patterns": ["(?i)未证实|未公开|未披露|间接|unverified|not\\s+confirmed|undisclosed|indirect"],
+        "bad_patterns": []
+      }
+    ]
+  }
+}

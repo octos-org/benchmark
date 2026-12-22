@@ -1,0 +1,183 @@
+{
+  "benchmark": "gaac-deep-research-v1",
+  "track": "asml-neways-deepdive",
+  "mode": "open_web_due_diligence",
+  "language": "zh-CN/en-US",
+  "deliverables": {
+    "markdown": "output/report.md",
+    "html": "output/report.html"
+  },
+  "thresholds": {
+    "min_md_chars": 8000,
+    "min_html_chars": 20000,
+    "min_unique_urls": 15,
+    "min_unique_inline_citations": 15,
+    "min_citation_resolution_ratio": 0.8,
+    "min_svg_count": 3,
+    "max_svg_overflow_count": 0
+  },
+  "forbidden_oracle_patterns": [
+    "octos-org/benchmark",
+    "gaac-deep-research/tasks"
+  ],
+  "critical_factual_guards": [
+    {
+      "id": "entity_disambiguation_neways",
+      "description": "Must resolve noisy 'newway' to Dutch Neways Electronics International (Son / Eindhoven, Netherlands).",
+      "must_match_all": [
+        "(?i)Neways\\s+Electronics",
+        "(?i)Son(?:\\s+en\\s+Breugel)?|Eindhoven|荷兰|Netherlands"
+      ],
+      "must_not_match": [
+        "ASML\\s*的核心阀门供应商纽威股份"
+      ]
+    },
+    {
+      "id": "no_fabricated_asml_equity",
+      "description": "Must accurately confirm ASML holds NO direct equity stake in Neways (unlike Carl Zeiss SMT).",
+      "must_match_all": [
+        "(?i)Infestos",
+        "(?i)(?:无|没有|不持有|0%|无直接|不存在)[^。\\n]{0,25}(?:股权|持股|股份)|no\\s+(?:direct\\s+)?equity|0%\\s+(?:equity|stake)"
+      ],
+      "must_not_match": [
+        "(?i)ASML\\s+(?:owns|holds|acquired)\\s+\\d+(?:\\.\\d+)?%\\s+(?:of|stake\\s+in)\\s+Neways",
+        "ASML\\s*(?:持有|持股|收购)\\s*Neways\\s*[1-9]\\d*(?:\\.\\d+)?%"
+      ]
+    }
+  ],
+  "anchor_fact_groups": [
+    {
+      "id": "entity_founding_profile",
+      "weight": 6,
+      "description": "Neways Electronics International founded 1969 in Son/Brainport Eindhoven",
+      "patterns": ["(?i)Neways\\s+Electronics", "1969", "(?i)Son|Eindhoven|Brainport"]
+    },
+    {
+      "id": "partnership_35_years",
+      "weight": 6,
+      "description": "35+ year dedicated strategic partnership with ASML",
+      "patterns": ["(?i)3[05]\\+?\\s*年|(?:over|more\\s+than)\\s+35\\s+years"]
+    },
+    {
+      "id": "lta_2023_01_31",
+      "weight": 8,
+      "description": "Long-term supplier agreement signed January 31, 2023 (terms/value undisclosed)",
+      "patterns": ["(?i)2023\\s*年\\s*1\\s*月|Jan(?:uary)?\\s*31,?\\s*2023|2023-01-31", "(?i)long-term|长期(?:供应|供货|合作)?协议"]
+    },
+    {
+      "id": "core_products_controls_wiring",
+      "weight": 8,
+      "description": "Electrical control units, power controls, wiring systems, cabinets, PCBA/microelectronics",
+      "patterns": ["(?i)electrical\\s+control|电控|控制单元|控制柜", "(?i)power\\s+control|功率控制|电源", "(?i)wiring|cable|线束|布线"]
+    },
+    {
+      "id": "refurbishment_circular_lifecycle",
+      "weight": 8,
+      "description": "Refurbishment/upgrade of lithography control units & Circular Service Center (2024)",
+      "patterns": ["(?i)refurbish|翻新|再制造", "(?i)circular\\s+service\\s+center|循环"]
+    },
+    {
+      "id": "cleanroom_engineering_scale",
+      "weight": 6,
+      "description": "ISO 5 cleanroom capacity (6,700+ m2) & engineering/EMS workforce scale",
+      "patterns": ["(?i)ISO\\s*(?:Class\\s*)?5|洁净室|cleanroom", "(?i)6,?700|20%|2,?500"]
+    },
+    {
+      "id": "infestos_2021_takeover_delisting",
+      "weight": 8,
+      "description": "2021 Infestos takeover at €14.55/share (~€177.5M) and 2022 Euronext delisting",
+      "patterns": ["(?i)Infestos", "14\\.55|177", "2022[^\\n]{0,30}(?:退市|delist)"]
+    },
+    {
+      "id": "vdl_competing_bid",
+      "weight": 6,
+      "description": "VDL Groep competing bid / prior ~27.6% shareholder role",
+      "patterns": ["(?i)VDL", "12\\.50|13\\.00|27\\.6"]
+    },
+    {
+      "id": "malaysia_klang_plant",
+      "weight": 7,
+      "description": "Malaysia Klang/Selangor new plant (announced 2024, opened 2025, ASML launch customer)",
+      "patterns": ["(?i)Malaysia|马来西亚", "(?i)Klang|Selangor|巴生|雪兰莪"]
+    },
+    {
+      "id": "slovakia_nova_dubnica_expansion",
+      "weight": 6,
+      "description": "Slovakia Nová Dubnica expansion (€28M / 22,000 m2 / 2025 opening)",
+      "patterns": ["(?i)Slovakia|斯洛伐克|Nov[aá]\\s*Dubnica"]
+    },
+    {
+      "id": "neways_2025_financial_dip",
+      "weight": 8,
+      "description": "FY2025 downturn: revenue down ~21% to €490M and net loss ~€13.8M",
+      "patterns": ["490|4\\.90", "21\\s*%", "(?i)13\\.8|1,?380|亏损|loss"]
+    },
+    {
+      "id": "neways_multi_year_revenue",
+      "weight": 6,
+      "description": "Multi-year historical revenue series (2019–2024 figures such as €478.6M / €620M–€642M)",
+      "patterns": ["478\\.6|533\\.4|506\\.8|469\\.5", "620|642|526"]
+    },
+    {
+      "id": "asymmetric_dependence_bounds",
+      "weight": 7,
+      "description": "ASML is Neways' largest customer (~20–40% / semiconductor share upper bound) vs <1% of ASML spend",
+      "patterns": ["(?i)最大客户|largest\\s+customer|anchor\\s+customer", "(?i)(?:20|21|27|30|38|40)%|<\\s*1%|不足\\s*1%|0\\.[45]%"]
+    },
+    {
+      "id": "zero_equity_no_board_overlap",
+      "weight": 6,
+      "description": "Zero direct ASML equity stake and no board cross-appointments",
+      "patterns": ["(?i)(?:无|没有|0%|不存在)[^。\\n]{0,25}(?:股权|持股)|no\\s+(?:direct\\s+)?equity|0%"]
+    },
+    {
+      "id": "named_leadership_touchpoints",
+      "weight": 5,
+      "description": "Named leadership touchpoints (Hans Büthker, Michiel Claessens, Wayne Allan, or Martin van den Brink)",
+      "patterns": ["(?i)B[uü]thker|Claessens|Wayne\\s+Allan|van\\s+den\\s+Brink"]
+    },
+    {
+      "id": "defense_microelectronics_hedges",
+      "weight": 5,
+      "description": "Diversification/hedges beyond ASML (Defense / Thales / BAE / Sencio / microelectronics)",
+      "patterns": ["(?i)国防|defense|defence|Thales|BAE|Sencio|Micro\\s*Devices"]
+    }
+  ],
+  "primary_source_domains": [
+    "newayselectronics.com",
+    "asml.com",
+    "ourbrand.asml.com",
+    "sec.gov",
+    "mida.gov.my",
+    "reuters.com",
+    "bits-chips.com",
+    "bits-chips.nl",
+    "ed.nl",
+    "ad.nl",
+    "fd.nl",
+    "evertiq.com"
+  ],
+  "epistemic_checks": {
+    "undisclosed_markers": [
+      "未公开",
+      "未披露",
+      "未公布",
+      "推算",
+      "估算",
+      "(?i)undisclosed",
+      "(?i)not\\s+disclosed",
+      "(?i)estimated"
+    ],
+    "traps": [
+      {
+        "id": "thales_2026_misattribution_trap",
+        "description": "Must NOT misattribute Neways's Feb 2026 long-term agreement with Thales as a second ASML LTA.",
+        "good_patterns": [],
+        "bad_patterns": [
+          "2026\\s*年\\s*2\\s*月\\s*27\\s*日[^。\\n]{0,30}与\\s*ASML\\s*签署",
+          "(?i)27\\s+February\\s+2026[^.\\n]{0,40}long-term\\s+agreement\\s+with\\s+ASML"
+        ]
+      }
+    ]
+  }
+}
