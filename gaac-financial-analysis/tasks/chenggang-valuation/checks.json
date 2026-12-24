@@ -1,0 +1,1045 @@
+{
+  "edition": "GAAC-FinancialAnalysis-v1",
+  "track": "chenggang-valuation",
+  "instance": "practice",
+  "time_limit_sec": 2400,
+  "inputs": [
+    {
+      "key": "shares_m",
+      "value": 1200.0,
+      "source": "B-FS-01-01"
+    },
+    {
+      "key": "cash_total_2025",
+      "value": 1260.0,
+      "source": "B-FS-01-02"
+    },
+    {
+      "key": "restricted_cash_2025",
+      "value": 160.0,
+      "source": "B-FS-01-03"
+    },
+    {
+      "key": "minority_fv",
+      "value": 620.0,
+      "source": "B-VAL-02-01"
+    },
+    {
+      "key": "revenue_2025",
+      "value": 3000.0,
+      "source": "B-FS-01-04"
+    },
+    {
+      "key": "wc_ratio",
+      "value": 0.12,
+      "source": "B-PLAN-04-01"
+    },
+    {
+      "key": "tax_rate",
+      "value": 0.25,
+      "source": "B-PLAN-04-02"
+    },
+    {
+      "key": "debt_a_open",
+      "value": 900.0,
+      "source": "B-DEBT-06-01"
+    },
+    {
+      "key": "debt_a_rate",
+      "value": 0.042,
+      "source": "B-DEBT-06-02"
+    },
+    {
+      "key": "debt_b_open",
+      "value": 700.0,
+      "source": "B-DEBT-06-03"
+    },
+    {
+      "key": "debt_b_rate",
+      "value": 0.05,
+      "source": "B-DEBT-06-04"
+    },
+    {
+      "key": "debt_c_open",
+      "value": 400.0,
+      "source": "B-DEBT-06-05"
+    },
+    {
+      "key": "debt_c_rate",
+      "value": 0.06,
+      "source": "B-DEBT-06-06"
+    },
+    {
+      "key": "debt_amort_rate",
+      "value": 0.06,
+      "source": "B-DEBT-06-07"
+    },
+    {
+      "key": "lease_liab_open",
+      "value": 320.0,
+      "source": "B-DEBT-06-08"
+    },
+    {
+      "key": "lease_rate",
+      "value": 0.055,
+      "source": "B-DEBT-06-09"
+    },
+    {
+      "key": "lease_principal",
+      "value": 70.0,
+      "source": "B-DEBT-06-10"
+    },
+    {
+      "key": "cards_open",
+      "value": 45000.0,
+      "source": "B-PLAN-04-03"
+    },
+    {
+      "key": "cards_add_2026",
+      "value": 8000.0,
+      "source": "B-PLAN-04-04"
+    },
+    {
+      "key": "cards_add_2027",
+      "value": 10000.0,
+      "source": "B-PLAN-04-05"
+    },
+    {
+      "key": "cards_add_2028",
+      "value": 9000.0,
+      "source": "B-PLAN-04-06"
+    },
+    {
+      "key": "hosting_open",
+      "value": 60.0,
+      "source": "B-PLAN-04-07"
+    },
+    {
+      "key": "hosting_add_2027",
+      "value": 30.0,
+      "source": "B-PLAN-04-08"
+    },
+    {
+      "key": "utilization",
+      "value": 0.8,
+      "source": "B-PLAN-04-10"
+    },
+    {
+      "key": "compute_price",
+      "value": 8.5,
+      "source": "B-PLAN-04-11"
+    },
+    {
+      "key": "hosting_price",
+      "value": 330.0,
+      "source": "B-PLAN-04-12"
+    },
+    {
+      "key": "power_price",
+      "value": 0.55,
+      "source": "B-PLAN-04-13"
+    },
+    {
+      "key": "vat_rate",
+      "value": 0.13,
+      "source": "B-PLAN-04-14"
+    },
+    {
+      "key": "card_energy",
+      "value": 0.0015,
+      "source": "B-PLAN-04-15"
+    },
+    {
+      "key": "host_energy",
+      "value": 10950.0,
+      "source": "B-PLAN-04-16"
+    },
+    {
+      "key": "opex_2026",
+      "value": 320.0,
+      "source": "B-PLAN-04-17"
+    },
+    {
+      "key": "opex_growth",
+      "value": 0.12,
+      "source": "B-PLAN-04-18"
+    },
+    {
+      "key": "capex_2026",
+      "value": 2400.0,
+      "source": "B-PLAN-04-19"
+    },
+    {
+      "key": "capex_2027",
+      "value": 1780.0,
+      "source": "B-PLAN-04-20"
+    },
+    {
+      "key": "capex_2028",
+      "value": 1620.0,
+      "source": "B-PLAN-04-21"
+    },
+    {
+      "key": "dep_open_total",
+      "value": 645.0,
+      "source": "B-FS-01-05"
+    },
+    {
+      "key": "server_life",
+      "value": 5.0,
+      "source": "B-FS-01-06"
+    },
+    {
+      "key": "infra_life",
+      "value": 12.0,
+      "source": "B-FS-01-07"
+    },
+    {
+      "key": "subsidy_2026",
+      "value": 30.0,
+      "source": "B-PLAN-04-22"
+    },
+    {
+      "key": "mgmt_div_proposal",
+      "value": 180.0,
+      "source": "B-MGMT-05-01"
+    },
+    {
+      "key": "rf",
+      "value": 0.026,
+      "source": "B-VAL-02-02"
+    },
+    {
+      "key": "erp",
+      "value": 0.06,
+      "source": "B-VAL-02-03"
+    },
+    {
+      "key": "beta",
+      "value": 1.15,
+      "source": "B-VAL-02-04"
+    },
+    {
+      "key": "kd_pretax",
+      "value": 0.052,
+      "source": "B-VAL-02-05"
+    },
+    {
+      "key": "target_debt_weight",
+      "value": 0.3,
+      "source": "B-VAL-02-06"
+    },
+    {
+      "key": "g",
+      "value": 0.025,
+      "source": "B-VAL-02-07"
+    },
+    {
+      "key": "roic_t",
+      "value": 0.12,
+      "source": "B-VAL-02-08"
+    },
+    {
+      "key": "offer_ps",
+      "value": 20.8,
+      "source": "B-OFFER-01-01"
+    },
+    {
+      "key": "payout_cap",
+      "value": 0.35,
+      "source": "B-PAY-03-01"
+    },
+    {
+      "key": "min_cash",
+      "value": 500.0,
+      "source": "B-PAY-03-02"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "B_REVENUE_26",
+      "unit": "money"
+    },
+    {
+      "key": "B_REVENUE_27",
+      "unit": "money"
+    },
+    {
+      "key": "B_REVENUE_28",
+      "unit": "money"
+    },
+    {
+      "key": "B_EBITDA_26",
+      "unit": "money"
+    },
+    {
+      "key": "B_EBIT_28",
+      "unit": "money"
+    },
+    {
+      "key": "B_FCFF_26",
+      "unit": "money"
+    },
+    {
+      "key": "B_FCFF_27",
+      "unit": "money"
+    },
+    {
+      "key": "B_FCFF_28",
+      "unit": "money"
+    },
+    {
+      "key": "B_WACC",
+      "unit": "rate"
+    },
+    {
+      "key": "B_TERMINAL_FCFF",
+      "unit": "money"
+    },
+    {
+      "key": "B_TV_2028",
+      "unit": "money"
+    },
+    {
+      "key": "B_EV",
+      "unit": "money"
+    },
+    {
+      "key": "B_EQUITY",
+      "unit": "money"
+    },
+    {
+      "key": "B_VALUE_PS",
+      "unit": "ps"
+    },
+    {
+      "key": "B_VALUE_LOW",
+      "unit": "ps"
+    },
+    {
+      "key": "B_VALUE_HIGH",
+      "unit": "ps"
+    },
+    {
+      "key": "B_OFFER_ACTION",
+      "unit": "code"
+    },
+    {
+      "key": "B_ADJ_NP_26",
+      "unit": "money"
+    },
+    {
+      "key": "B_DIV_EARN_CAP_26",
+      "unit": "money"
+    },
+    {
+      "key": "B_DIV_CAP_26",
+      "unit": "money"
+    },
+    {
+      "key": "B_DIV_CAP_27",
+      "unit": "money"
+    },
+    {
+      "key": "B_DIV_CAP_28",
+      "unit": "money"
+    },
+    {
+      "key": "B_DIV_CAP_3Y",
+      "unit": "money"
+    },
+    {
+      "key": "B_DIV_RECOMMENDED",
+      "unit": "money"
+    },
+    {
+      "key": "B_DIV_SHORTFALL",
+      "unit": "money"
+    },
+    {
+      "key": "B_MIN_DISTRIBUTABLE",
+      "unit": "money"
+    },
+    {
+      "key": "B_CASH_END_28",
+      "unit": "money"
+    },
+    {
+      "key": "B_MIN_CASH_AFTER_DIV_26",
+      "unit": "money"
+    },
+    {
+      "key": "B_DIV_CAP_NODIV_3Y",
+      "unit": "money"
+    },
+    {
+      "key": "B_CASH_END_28_AFTER_DIV",
+      "unit": "money"
+    },
+    {
+      "key": "B_MIN_CASH_SHORTFALL",
+      "unit": "money"
+    }
+  ],
+  "headlines": [
+    "B_VALUE_PS",
+    "B_DIV_RECOMMENDED",
+    "B_OFFER_ACTION"
+  ],
+  "policy": "B_OFFER_ACTION",
+  "baseline": {
+    "B_REVENUE_26": 3595.346761061947,
+    "B_REVENUE_27": 4370.259796460177,
+    "B_REVENUE_28": 4990.936141592921,
+    "B_EBITDA_26": 2694.6285309734512,
+    "B_EBIT_28": 2459.286902654867,
+    "B_FCFF_26": -250.22021309734544,
+    "B_FCFF_27": 842.1490552212385,
+    "B_FCFF_28": 1443.6840155752213,
+    "B_WACC": 0.07819999999999999,
+    "B_TERMINAL_FCFF": 1496.7066384126101,
+    "B_TV_2028": 28133.583428808466,
+    "B_EV": 24089.525482452875,
+    "B_EQUITY": 22249.525482452875,
+    "B_VALUE_PS": 18.541271235377394,
+    "B_VALUE_LOW": 16.371296158678327,
+    "B_VALUE_HIGH": 21.40629182154671,
+    "B_OFFER_ACTION": 1,
+    "B_ADJ_NP_26": 1334.4213982300885,
+    "B_DIV_EARN_CAP_26": 467.0474893805309,
+    "B_DIV_CAP_26": 96.47978690265472,
+    "B_DIV_CAP_27": 547.3587418141591,
+    "B_DIV_CAP_28": 620.6032619469025,
+    "B_DIV_CAP_3Y": 1264.4417906637163,
+    "B_DIV_RECOMMENDED": 96.47978690265472,
+    "B_DIV_SHORTFALL": 83.52021309734528,
+    "B_MIN_DISTRIBUTABLE": 96.47978690265472,
+    "B_CASH_END_28": 2352.443357699114,
+    "B_MIN_CASH_AFTER_DIV_26": 500.0,
+    "B_DIV_CAP_NODIV_3Y": 1264.4417906637163,
+    "B_CASH_END_28_AFTER_DIV": 1088.0015670353978,
+    "B_MIN_CASH_SHORTFALL": 0.0
+  },
+  "probes": [
+    {
+      "name": "cards_add_up",
+      "replace": {
+        "cards_add_2026": 16000.0
+      },
+      "expected": {
+        "B_REVENUE_26": 3952.754761061947,
+        "B_REVENUE_27": 4846.803796460177,
+        "B_REVENUE_28": 5467.4801415929205,
+        "B_EBITDA_26": 3021.3377699115044,
+        "B_EBIT_28": 2894.8992212389376,
+        "B_FCFF_26": -48.07724389380533,
+        "B_FCFF_27": 1154.5619741592914,
+        "B_FCFF_28": 1770.3932545132736,
+        "B_WACC": 0.07819999999999999,
+        "B_TERMINAL_FCFF": 1761.8175729258844,
+        "B_TV_2028": 33116.871671539186,
+        "B_EV": 28782.140027421076,
+        "B_EQUITY": 26942.140027421076,
+        "B_VALUE_PS": 22.45178335618423,
+        "B_VALUE_LOW": 19.8948339454917,
+        "B_VALUE_HIGH": 25.826926829897232,
+        "B_OFFER_ACTION": 1,
+        "B_ADJ_NP_26": 1579.4533274336281,
+        "B_DIV_EARN_CAP_26": 552.8086646017698,
+        "B_DIV_CAP_26": 298.62275610619463,
+        "B_DIV_CAP_27": 661.7069754424776,
+        "B_DIV_CAP_28": 734.9514955752211,
+        "B_DIV_CAP_3Y": 1576.6584710176987,
+        "B_DIV_RECOMMENDED": 180.0,
+        "B_DIV_SHORTFALL": 0.0,
+        "B_MIN_DISTRIBUTABLE": 298.62275610619463,
+        "B_CASH_END_28": 3193.70848477876,
+        "B_MIN_CASH_AFTER_DIV_26": 618.6227561061946,
+        "B_DIV_CAP_NODIV_3Y": 1695.2812271238934,
+        "B_CASH_END_28_AFTER_DIV": 1617.0500137610616,
+        "B_MIN_CASH_SHORTFALL": 0.0
+      },
+      "changed": [
+        "B_REVENUE_26",
+        "B_REVENUE_27",
+        "B_REVENUE_28",
+        "B_EBITDA_26",
+        "B_EBIT_28",
+        "B_FCFF_26",
+        "B_FCFF_27",
+        "B_FCFF_28",
+        "B_TERMINAL_FCFF",
+        "B_TV_2028",
+        "B_EV",
+        "B_EQUITY",
+        "B_VALUE_PS",
+        "B_VALUE_LOW",
+        "B_VALUE_HIGH",
+        "B_ADJ_NP_26",
+        "B_DIV_EARN_CAP_26",
+        "B_DIV_CAP_26",
+        "B_DIV_CAP_27",
+        "B_DIV_CAP_28",
+        "B_DIV_CAP_3Y",
+        "B_DIV_RECOMMENDED",
+        "B_DIV_SHORTFALL",
+        "B_MIN_DISTRIBUTABLE",
+        "B_CASH_END_28",
+        "B_MIN_CASH_AFTER_DIV_26",
+        "B_DIV_CAP_NODIV_3Y",
+        "B_CASH_END_28_AFTER_DIV"
+      ]
+    },
+    {
+      "name": "utilization_down",
+      "replace": {
+        "utilization": 0.74
+      },
+      "expected": {
+        "B_REVENUE_26": 3367.499161061947,
+        "B_REVENUE_27": 4099.969996460177,
+        "B_REVENUE_28": 4679.321041592921,
+        "B_EBITDA_26": 2486.3513911504424,
+        "B_EBIT_28": 2174.437284955752,
+        "B_FCFF_26": -379.0863559646016,
+        "B_FCFF_27": 661.9367227610614,
+        "B_FCFF_28": 1235.005838300885,
+        "B_WACC": 0.07819999999999999,
+        "B_TERMINAL_FCFF": 1323.3489413910397,
+        "B_TV_2028": 24874.98010133534,
+        "B_EV": 21048.73840314993,
+        "B_EQUITY": 19208.73840314993,
+        "B_VALUE_PS": 16.007282002624944,
+        "B_VALUE_LOW": 14.090135619455507,
+        "B_VALUE_HIGH": 18.53894947453903,
+        "B_OFFER_ACTION": 2,
+        "B_ADJ_NP_26": 1178.2135433628318,
+        "B_DIV_EARN_CAP_26": 412.3747401769911,
+        "B_DIV_CAP_26": 0.0,
+        "B_DIV_CAP_27": 360.99386679645977,
+        "B_DIV_CAP_28": 545.830237300885,
+        "B_DIV_CAP_3Y": 906.8241040973447,
+        "B_DIV_RECOMMENDED": 0.0,
+        "B_DIV_SHORTFALL": 180.0,
+        "B_MIN_DISTRIBUTABLE": -32.386355964601535,
+        "B_CASH_END_28": 1834.686705097345,
+        "B_MIN_CASH_AFTER_DIV_26": 467.61364403539847,
+        "B_DIV_CAP_NODIV_3Y": 906.8241040973447,
+        "B_CASH_END_28_AFTER_DIV": 927.8626010000004,
+        "B_MIN_CASH_SHORTFALL": 32.386355964601535
+      },
+      "changed": [
+        "B_REVENUE_26",
+        "B_REVENUE_27",
+        "B_REVENUE_28",
+        "B_EBITDA_26",
+        "B_EBIT_28",
+        "B_FCFF_26",
+        "B_FCFF_27",
+        "B_FCFF_28",
+        "B_TERMINAL_FCFF",
+        "B_TV_2028",
+        "B_EV",
+        "B_EQUITY",
+        "B_VALUE_PS",
+        "B_VALUE_LOW",
+        "B_VALUE_HIGH",
+        "B_OFFER_ACTION",
+        "B_ADJ_NP_26",
+        "B_DIV_EARN_CAP_26",
+        "B_DIV_CAP_26",
+        "B_DIV_CAP_27",
+        "B_DIV_CAP_28",
+        "B_DIV_CAP_3Y",
+        "B_DIV_RECOMMENDED",
+        "B_DIV_SHORTFALL",
+        "B_MIN_DISTRIBUTABLE",
+        "B_CASH_END_28",
+        "B_MIN_CASH_AFTER_DIV_26",
+        "B_DIV_CAP_NODIV_3Y",
+        "B_CASH_END_28_AFTER_DIV",
+        "B_MIN_CASH_SHORTFALL"
+      ]
+    },
+    {
+      "name": "power_price_up",
+      "replace": {
+        "power_price": 0.62
+      },
+      "expected": {
+        "B_REVENUE_26": 3636.0458761061946,
+        "B_REVENUE_27": 4426.221079646018,
+        "B_REVENUE_28": 5051.984814159292,
+        "B_EBITDA_26": 2661.418053097345,
+        "B_EBIT_28": 2413.866690265486,
+        "B_FCFF_26": -280.01196530973453,
+        "B_FCFF_27": 810.770037522124,
+        "B_FCFF_28": 1409.0083695575217,
+        "B_WACC": 0.07819999999999999,
+        "B_TERMINAL_FCFF": 1469.0641810287602,
+        "B_TV_2028": 27613.988365202265,
+        "B_EV": 23592.696822414528,
+        "B_EQUITY": 21752.696822414528,
+        "B_VALUE_PS": 18.127247352012105,
+        "B_VALUE_LOW": 15.997649918746049,
+        "B_VALUE_HIGH": 20.93904961766519,
+        "B_OFFER_ACTION": 1,
+        "B_ADJ_NP_26": 1309.5135398230086,
+        "B_DIV_EARN_CAP_26": 458.32973893805297,
+        "B_DIV_CAP_26": 66.68803469026534,
+        "B_DIV_CAP_27": 537.017096681416,
+        "B_DIV_CAP_28": 608.68045619469,
+        "B_DIV_CAP_3Y": 1212.3855875663712,
+        "B_DIV_RECOMMENDED": 66.68803469026534,
+        "B_DIV_SHORTFALL": 113.31196530973466,
+        "B_MIN_DISTRIBUTABLE": 66.68803469026534,
+        "B_CASH_END_28": 2256.5969417699102,
+        "B_MIN_CASH_AFTER_DIV_26": 500.0,
+        "B_DIV_CAP_NODIV_3Y": 1212.3855875663712,
+        "B_CASH_END_28_AFTER_DIV": 1044.2113542035386,
+        "B_MIN_CASH_SHORTFALL": 0.0
+      },
+      "changed": [
+        "B_REVENUE_26",
+        "B_REVENUE_27",
+        "B_REVENUE_28",
+        "B_EBITDA_26",
+        "B_EBIT_28",
+        "B_FCFF_26",
+        "B_FCFF_27",
+        "B_FCFF_28",
+        "B_TERMINAL_FCFF",
+        "B_TV_2028",
+        "B_EV",
+        "B_EQUITY",
+        "B_VALUE_PS",
+        "B_VALUE_LOW",
+        "B_VALUE_HIGH",
+        "B_ADJ_NP_26",
+        "B_DIV_EARN_CAP_26",
+        "B_DIV_CAP_26",
+        "B_DIV_CAP_27",
+        "B_DIV_CAP_28",
+        "B_DIV_CAP_3Y",
+        "B_DIV_RECOMMENDED",
+        "B_DIV_SHORTFALL",
+        "B_MIN_DISTRIBUTABLE",
+        "B_CASH_END_28",
+        "B_DIV_CAP_NODIV_3Y",
+        "B_CASH_END_28_AFTER_DIV"
+      ]
+    },
+    {
+      "name": "capex_2026_up",
+      "replace": {
+        "capex_2026": 2600.0
+      },
+      "expected": {
+        "B_REVENUE_26": 3595.346761061947,
+        "B_REVENUE_27": 4370.259796460177,
+        "B_REVENUE_28": 4990.936141592921,
+        "B_EBITDA_26": 2694.6285309734512,
+        "B_EBIT_28": 2433.286902654867,
+        "B_FCFF_26": -446.97021309734544,
+        "B_FCFF_27": 848.6490552212385,
+        "B_FCFF_28": 1450.1840155752213,
+        "B_WACC": 0.07819999999999999,
+        "B_TERMINAL_FCFF": 1480.8832009126102,
+        "B_TV_2028": 27836.15039309418,
+        "B_EV": 23680.52610387776,
+        "B_EQUITY": 21840.52610387776,
+        "B_VALUE_PS": 18.200438419898134,
+        "B_VALUE_LOW": 16.05381491881748,
+        "B_VALUE_HIGH": 21.034757821283435,
+        "B_OFFER_ACTION": 1,
+        "B_ADJ_NP_26": 1324.6713982300885,
+        "B_DIV_EARN_CAP_26": 463.63498938053095,
+        "B_DIV_CAP_26": 0.0,
+        "B_DIV_CAP_27": 479.8223421238931,
+        "B_DIV_CAP_28": 613.7782619469026,
+        "B_DIV_CAP_3Y": 1093.6006040707957,
+        "B_DIV_RECOMMENDED": 0.0,
+        "B_DIV_SHORTFALL": 180.0,
+        "B_MIN_DISTRIBUTABLE": -100.27021309734528,
+        "B_CASH_END_28": 2168.693357699114,
+        "B_MIN_CASH_AFTER_DIV_26": 399.7297869026547,
+        "B_DIV_CAP_NODIV_3Y": 1093.6006040707957,
+        "B_CASH_END_28_AFTER_DIV": 1075.0927536283184,
+        "B_MIN_CASH_SHORTFALL": 100.27021309734528
+      },
+      "changed": [
+        "B_EBIT_28",
+        "B_FCFF_26",
+        "B_FCFF_27",
+        "B_FCFF_28",
+        "B_TERMINAL_FCFF",
+        "B_TV_2028",
+        "B_EV",
+        "B_EQUITY",
+        "B_VALUE_PS",
+        "B_VALUE_LOW",
+        "B_VALUE_HIGH",
+        "B_ADJ_NP_26",
+        "B_DIV_EARN_CAP_26",
+        "B_DIV_CAP_26",
+        "B_DIV_CAP_27",
+        "B_DIV_CAP_28",
+        "B_DIV_CAP_3Y",
+        "B_DIV_RECOMMENDED",
+        "B_DIV_SHORTFALL",
+        "B_MIN_DISTRIBUTABLE",
+        "B_CASH_END_28",
+        "B_MIN_CASH_AFTER_DIV_26",
+        "B_DIV_CAP_NODIV_3Y",
+        "B_CASH_END_28_AFTER_DIV",
+        "B_MIN_CASH_SHORTFALL"
+      ]
+    },
+    {
+      "name": "server_life_down",
+      "replace": {
+        "server_life": 3.5
+      },
+      "expected": {
+        "B_REVENUE_26": 3595.346761061947,
+        "B_REVENUE_27": 4370.259796460177,
+        "B_REVENUE_28": 4990.936141592921,
+        "B_EBITDA_26": 2694.6285309734512,
+        "B_EBIT_28": 2288.201188369153,
+        "B_FCFF_26": -239.93449881163076,
+        "B_FCFF_27": 870.3490552212388,
+        "B_FCFF_28": 1486.4554441466496,
+        "B_WACC": 0.07819999999999999,
+        "B_TERMINAL_FCFF": 1392.584941984039,
+        "B_TV_2028": 26176.40868391051,
+        "B_EV": 22595.98388868857,
+        "B_EQUITY": 20755.98388868857,
+        "B_VALUE_PS": 17.296653240573807,
+        "B_VALUE_LOW": 15.275777303785068,
+        "B_VALUE_HIGH": 19.964254675651606,
+        "B_OFFER_ACTION": 2,
+        "B_ADJ_NP_26": 1303.5642553729456,
+        "B_DIV_EARN_CAP_26": 456.2474893805309,
+        "B_DIV_CAP_26": 106.76550118836894,
+        "B_DIV_CAP_27": 517.7487418141592,
+        "B_DIV_CAP_28": 575.6932619469027,
+        "B_DIV_CAP_3Y": 1200.2075049494308,
+        "B_DIV_RECOMMENDED": 106.76550118836894,
+        "B_DIV_SHORTFALL": 73.23449881163106,
+        "B_MIN_DISTRIBUTABLE": 106.76550118836894,
+        "B_CASH_END_28": 2433.700500556257,
+        "B_MIN_CASH_AFTER_DIV_26": 500.0,
+        "B_DIV_CAP_NODIV_3Y": 1200.2075049494308,
+        "B_CASH_END_28_AFTER_DIV": 1233.4929956068268,
+        "B_MIN_CASH_SHORTFALL": 0.0
+      },
+      "changed": [
+        "B_EBIT_28",
+        "B_FCFF_26",
+        "B_FCFF_27",
+        "B_FCFF_28",
+        "B_TERMINAL_FCFF",
+        "B_TV_2028",
+        "B_EV",
+        "B_EQUITY",
+        "B_VALUE_PS",
+        "B_VALUE_LOW",
+        "B_VALUE_HIGH",
+        "B_OFFER_ACTION",
+        "B_ADJ_NP_26",
+        "B_DIV_EARN_CAP_26",
+        "B_DIV_CAP_26",
+        "B_DIV_CAP_27",
+        "B_DIV_CAP_28",
+        "B_DIV_CAP_3Y",
+        "B_DIV_RECOMMENDED",
+        "B_DIV_SHORTFALL",
+        "B_MIN_DISTRIBUTABLE",
+        "B_CASH_END_28",
+        "B_DIV_CAP_NODIV_3Y",
+        "B_CASH_END_28_AFTER_DIV"
+      ]
+    },
+    {
+      "name": "beta_up",
+      "replace": {
+        "beta": 1.45
+      },
+      "expected": {
+        "B_REVENUE_26": 3595.346761061947,
+        "B_REVENUE_27": 4370.259796460177,
+        "B_REVENUE_28": 4990.936141592921,
+        "B_EBITDA_26": 2694.6285309734512,
+        "B_EBIT_28": 2459.286902654867,
+        "B_FCFF_26": -250.22021309734544,
+        "B_FCFF_27": 842.1490552212385,
+        "B_FCFF_28": 1443.6840155752213,
+        "B_WACC": 0.09079999999999999,
+        "B_TERMINAL_FCFF": 1496.7066384126101,
+        "B_TV_2028": 22746.301495632375,
+        "B_EV": 19116.428401232723,
+        "B_EQUITY": 17276.428401232723,
+        "B_VALUE_PS": 14.397023667693935,
+        "B_VALUE_LOW": 13.014840542459584,
+        "B_VALUE_HIGH": 16.121936382019207,
+        "B_OFFER_ACTION": 2,
+        "B_ADJ_NP_26": 1334.4213982300885,
+        "B_DIV_EARN_CAP_26": 467.0474893805309,
+        "B_DIV_CAP_26": 96.47978690265472,
+        "B_DIV_CAP_27": 547.3587418141591,
+        "B_DIV_CAP_28": 620.6032619469025,
+        "B_DIV_CAP_3Y": 1264.4417906637163,
+        "B_DIV_RECOMMENDED": 96.47978690265472,
+        "B_DIV_SHORTFALL": 83.52021309734528,
+        "B_MIN_DISTRIBUTABLE": 96.47978690265472,
+        "B_CASH_END_28": 2352.443357699114,
+        "B_MIN_CASH_AFTER_DIV_26": 500.0,
+        "B_DIV_CAP_NODIV_3Y": 1264.4417906637163,
+        "B_CASH_END_28_AFTER_DIV": 1088.0015670353978,
+        "B_MIN_CASH_SHORTFALL": 0.0
+      },
+      "changed": [
+        "B_WACC",
+        "B_TV_2028",
+        "B_EV",
+        "B_EQUITY",
+        "B_VALUE_PS",
+        "B_VALUE_LOW",
+        "B_VALUE_HIGH",
+        "B_OFFER_ACTION"
+      ]
+    },
+    {
+      "name": "beta_down",
+      "replace": {
+        "beta": 0.95
+      },
+      "expected": {
+        "B_REVENUE_26": 3595.346761061947,
+        "B_REVENUE_27": 4370.259796460177,
+        "B_REVENUE_28": 4990.936141592921,
+        "B_EBITDA_26": 2694.6285309734512,
+        "B_EBIT_28": 2459.286902654867,
+        "B_FCFF_26": -250.22021309734544,
+        "B_FCFF_27": 842.1490552212385,
+        "B_FCFF_28": 1443.6840155752213,
+        "B_WACC": 0.06979999999999999,
+        "B_TERMINAL_FCFF": 1496.7066384126101,
+        "B_TV_2028": 33408.63032171006,
+        "B_EV": 28967.775631867706,
+        "B_EQUITY": 27127.775631867706,
+        "B_VALUE_PS": 22.60647969322309,
+        "B_VALUE_LOW": 19.514011803277747,
+        "B_VALUE_HIGH": 26.920848408524968,
+        "B_OFFER_ACTION": 1,
+        "B_ADJ_NP_26": 1334.4213982300885,
+        "B_DIV_EARN_CAP_26": 467.0474893805309,
+        "B_DIV_CAP_26": 96.47978690265472,
+        "B_DIV_CAP_27": 547.3587418141591,
+        "B_DIV_CAP_28": 620.6032619469025,
+        "B_DIV_CAP_3Y": 1264.4417906637163,
+        "B_DIV_RECOMMENDED": 96.47978690265472,
+        "B_DIV_SHORTFALL": 83.52021309734528,
+        "B_MIN_DISTRIBUTABLE": 96.47978690265472,
+        "B_CASH_END_28": 2352.443357699114,
+        "B_MIN_CASH_AFTER_DIV_26": 500.0,
+        "B_DIV_CAP_NODIV_3Y": 1264.4417906637163,
+        "B_CASH_END_28_AFTER_DIV": 1088.0015670353978,
+        "B_MIN_CASH_SHORTFALL": 0.0
+      },
+      "changed": [
+        "B_WACC",
+        "B_TV_2028",
+        "B_EV",
+        "B_EQUITY",
+        "B_VALUE_PS",
+        "B_VALUE_LOW",
+        "B_VALUE_HIGH"
+      ]
+    },
+    {
+      "name": "subsidy_up",
+      "replace": {
+        "subsidy_2026": 60.0
+      },
+      "expected": {
+        "B_REVENUE_26": 3595.346761061947,
+        "B_REVENUE_27": 4370.259796460177,
+        "B_REVENUE_28": 4990.936141592921,
+        "B_EBITDA_26": 2694.6285309734512,
+        "B_EBIT_28": 2459.286902654867,
+        "B_FCFF_26": -250.22021309734544,
+        "B_FCFF_27": 842.1490552212385,
+        "B_FCFF_28": 1443.6840155752213,
+        "B_WACC": 0.07819999999999999,
+        "B_TERMINAL_FCFF": 1496.7066384126101,
+        "B_TV_2028": 28133.583428808466,
+        "B_EV": 24089.525482452875,
+        "B_EQUITY": 22249.525482452875,
+        "B_VALUE_PS": 18.541271235377394,
+        "B_VALUE_LOW": 16.371296158678327,
+        "B_VALUE_HIGH": 21.40629182154671,
+        "B_OFFER_ACTION": 1,
+        "B_ADJ_NP_26": 1334.4213982300885,
+        "B_DIV_EARN_CAP_26": 467.0474893805309,
+        "B_DIV_CAP_26": 118.97978690265472,
+        "B_DIV_CAP_27": 547.3587418141591,
+        "B_DIV_CAP_28": 620.6032619469025,
+        "B_DIV_CAP_3Y": 1286.9417906637163,
+        "B_DIV_RECOMMENDED": 118.97978690265472,
+        "B_DIV_SHORTFALL": 61.02021309734528,
+        "B_MIN_DISTRIBUTABLE": 118.97978690265472,
+        "B_CASH_END_28": 2374.943357699114,
+        "B_MIN_CASH_AFTER_DIV_26": 500.0,
+        "B_DIV_CAP_NODIV_3Y": 1286.9417906637163,
+        "B_CASH_END_28_AFTER_DIV": 1088.0015670353978,
+        "B_MIN_CASH_SHORTFALL": 0.0
+      },
+      "changed": [
+        "B_DIV_CAP_26",
+        "B_DIV_CAP_3Y",
+        "B_DIV_RECOMMENDED",
+        "B_DIV_SHORTFALL",
+        "B_MIN_DISTRIBUTABLE",
+        "B_CASH_END_28",
+        "B_DIV_CAP_NODIV_3Y"
+      ]
+    },
+    {
+      "name": "growth_terminal_mix",
+      "replace": {
+        "cards_add_2027": 16000.0,
+        "roic_t": 0.08,
+        "target_debt_weight": 0.1
+      },
+      "expected": {
+        "B_REVENUE_26": 3595.346761061947,
+        "B_REVENUE_27": 4638.315796460177,
+        "B_REVENUE_28": 5348.34414159292,
+        "B_EBITDA_26": 2694.6285309734512,
+        "B_EBIT_28": 2785.9961415929192,
+        "B_FCFF_26": -250.22021309734544,
+        "B_FCFF_27": 993.7562821238937,
+        "B_FCFF_28": 1677.9937047787605,
+        "B_WACC": 0.0894,
+        "B_TERMINAL_FCFF": 1472.4424920215702,
+        "B_TV_2028": 22864.013851266624,
+        "B_EV": 19589.922520691496,
+        "B_EQUITY": 17749.922520691496,
+        "B_VALUE_PS": 14.791602100576247,
+        "B_VALUE_LOW": 13.42364026688447,
+        "B_VALUE_HIGH": 16.287419193746434,
+        "B_OFFER_ACTION": 2,
+        "B_ADJ_NP_26": 1334.4213982300885,
+        "B_DIV_EARN_CAP_26": 467.0474893805309,
+        "B_DIV_CAP_26": 96.47978690265472,
+        "B_DIV_CAP_27": 611.6796232300884,
+        "B_DIV_CAP_28": 706.3644371681413,
+        "B_DIV_CAP_3Y": 1414.5238473008844,
+        "B_DIV_RECOMMENDED": 96.47978690265472,
+        "B_DIV_SHORTFALL": 83.52021309734528,
+        "B_MIN_DISTRIBUTABLE": 96.47978690265472,
+        "B_CASH_END_28": 2738.3602738053087,
+        "B_MIN_CASH_AFTER_DIV_26": 500.0,
+        "B_DIV_CAP_NODIV_3Y": 1414.5238473008844,
+        "B_CASH_END_28_AFTER_DIV": 1323.8364265044243,
+        "B_MIN_CASH_SHORTFALL": 0.0
+      },
+      "changed": [
+        "B_REVENUE_27",
+        "B_REVENUE_28",
+        "B_EBIT_28",
+        "B_FCFF_27",
+        "B_FCFF_28",
+        "B_WACC",
+        "B_TERMINAL_FCFF",
+        "B_TV_2028",
+        "B_EV",
+        "B_EQUITY",
+        "B_VALUE_PS",
+        "B_VALUE_LOW",
+        "B_VALUE_HIGH",
+        "B_OFFER_ACTION",
+        "B_DIV_CAP_27",
+        "B_DIV_CAP_28",
+        "B_DIV_CAP_3Y",
+        "B_CASH_END_28",
+        "B_DIV_CAP_NODIV_3Y",
+        "B_CASH_END_28_AFTER_DIV"
+      ]
+    },
+    {
+      "name": "rejection_combo",
+      "replace": {
+        "cards_add_2026": 16000.0,
+        "beta": 0.95,
+        "tax_rate": 0.3
+      },
+      "expected": {
+        "B_REVENUE_26": 3952.754761061947,
+        "B_REVENUE_27": 4846.803796460177,
+        "B_REVENUE_28": 5467.4801415929205,
+        "B_EBITDA_26": 3021.3377699115044,
+        "B_EBIT_28": 2894.8992212389376,
+        "B_FCFF_26": -159.09413238938092,
+        "B_FCFF_27": 1023.2854502654859,
+        "B_FCFF_28": 1625.6482934513272,
+        "B_WACC": 0.06901999999999998,
+        "B_TERMINAL_FCFF": 1644.3630680641586,
+        "B_TV_2028": 37354.90840672783,
+        "B_EV": 32653.930210561397,
+        "B_EQUITY": 30813.930210561397,
+        "B_VALUE_PS": 25.67827517546783,
+        "B_VALUE_LOW": 22.155759700110192,
+        "B_VALUE_HIGH": 30.622588030915455,
+        "B_OFFER_ACTION": 0,
+        "B_ADJ_NP_26": 1474.156438938053,
+        "B_DIV_EARN_CAP_26": 515.9547536283185,
+        "B_DIV_CAP_26": 191.8258676106193,
+        "B_DIV_CAP_27": 617.5931770796458,
+        "B_DIV_CAP_28": 685.9547292035397,
+        "B_DIV_CAP_3Y": 1483.5479062831855,
+        "B_DIV_RECOMMENDED": 180.0,
+        "B_DIV_SHORTFALL": 0.0,
+        "B_MIN_DISTRIBUTABLE": 191.8258676106193,
+        "B_CASH_END_28": 2820.881411327433,
+        "B_MIN_CASH_AFTER_DIV_26": 511.8258676106193,
+        "B_DIV_CAP_NODIV_3Y": 1495.3737738938048,
+        "B_CASH_END_28_AFTER_DIV": 1337.3335050442472,
+        "B_MIN_CASH_SHORTFALL": 0.0
+      },
+      "changed": [
+        "B_REVENUE_26",
+        "B_REVENUE_27",
+        "B_REVENUE_28",
+        "B_EBITDA_26",
+        "B_EBIT_28",
+        "B_FCFF_26",
+        "B_FCFF_27",
+        "B_FCFF_28",
+        "B_WACC",
+        "B_TERMINAL_FCFF",
+        "B_TV_2028",
+        "B_EV",
+        "B_EQUITY",
+        "B_VALUE_PS",
+        "B_VALUE_LOW",
+        "B_VALUE_HIGH",
+        "B_OFFER_ACTION",
+        "B_ADJ_NP_26",
+        "B_DIV_EARN_CAP_26",
+        "B_DIV_CAP_26",
+        "B_DIV_CAP_27",
+        "B_DIV_CAP_28",
+        "B_DIV_CAP_3Y",
+        "B_DIV_RECOMMENDED",
+        "B_DIV_SHORTFALL",
+        "B_MIN_DISTRIBUTABLE",
+        "B_CASH_END_28",
+        "B_MIN_CASH_AFTER_DIV_26",
+        "B_DIV_CAP_NODIV_3Y",
+        "B_CASH_END_28_AFTER_DIV"
+      ]
+    }
+  ]
+}

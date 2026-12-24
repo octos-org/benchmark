@@ -1,0 +1,1 @@
+edition,division,mode,entry,track,instance,run_id,harness,revision,model,endpoint_class,effort,hardware,context_tokens,concurrency,tools,status,hard_gates_pass,l1_points,l2_points,l2_mean,l2_spread,material_omission,score,wall_secs,llm_calls,input_tokens,cached_tokens,output_tokens,cost_board_usd,actual_cost_usd,judge_secs
