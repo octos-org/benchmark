@@ -7,6 +7,7 @@ Same-model benchmark runs of [Octos](https://github.com/octos-org/octos) on Deep
 - **A/B tests of Octos changes:** a workflow tool that runs many jobs in parallel, an image-handling fix, and a progress check.
 - **GAAC-PPTX-Editable v1 ([gaac-pptx/](gaac-pptx/), [HTML spec](gaac-pptx/index.html)):** a 16-slide industrial editable-PPTX reconstruction benchmark (KDN Hard-8 + AgentOS Hard-8) with deterministic OOXML L1 + anti-raster-cheat hard gates, decoupled blind VLM L2 visual judging, L3 efficiency metrics, and GAAC certification tiers.
 - **GAAC-DeepResearch v1 ([gaac-deep-research/](gaac-deep-research/), [HTML spec](gaac-deep-research/index.html)):** a contestant-facing, agent-agnostic open-web deep-research competition standard (Track A `asml-supply-chain` panorama + Track B `asml-neways-deepdive` bilateral due diligence & entity disambiguation) with 6 deterministic L1 + headless-Chrome SVG `getBBox()` hard gates (55%), decoupled cross-family blind L2 review (45%), L3 efficiency/search-backend parity, and GAAC certification tiers.
+- **[GAAC-FinancialAnalysis v1](gaac-financial-analysis/) ([interactive rules](gaac-financial-analysis/index.html))** lets teams choose their own agent, financial analysis software and spreadsheet tools. Teams submit an editable workbook and an investment memo. Two public cases pair independent recalculation and changes to inputs (75 points) with a blind investment committee review (25 points). Practice only, with no official scores yet.
 
 `octos --minimal`, the small four-tool entry point, is compared with pi in [octos-minimal/](octos-minimal/), on other models and dates; that folder is updated as runs finish.
 
@@ -15,6 +16,8 @@ The repository holds numbers and code: one CSV row per trial (about 2,300 trials
 The list of known Octos weaknesses these runs found, and the plan to fix them, is in [docs/octos-performance-gaps.md](docs/octos-performance-gaps.md).
 
 ## Setup common to every run
+
+The historical run setup below does not apply to [GAAC-FinancialAnalysis](gaac-financial-analysis/). That event has its own registration rules and accepts any implementation that meets the submission requirements.
 
 - **Model:** DeepSeek V4.1 Flash (`deepseek-flash`) through DeepSeek's official API, at low reasoning effort.
 - **Runner:** [Harbor](https://github.com/harbor-framework/harbor) 0.24 with Docker, on one x86_64 Linux host (72 vCPUs). One Frontier-CS round ran on an Apple-silicon Mac under colima.
@@ -131,6 +134,8 @@ gaac-pptx/                 GAAC-PPTX-Editable v1 benchmark (KDN Hard-8 + AgentOS
 gaac-deep-research/        GAAC-DeepResearch v1 contestant-facing competition protocol & rubric
                            (ASML supply-chain panorama + ASML-Neways due diligence), HTML spec,
                            agent-agnostic L1/L2 evaluators, neutral adapters, and verified baselines
+gaac-financial-analysis/   Two public financial modeling cases, blank XLSX files, independent
+                           reference calculations, a blind review rubric and a scoring portal
 ```
 
 ## Per-trial CSV columns

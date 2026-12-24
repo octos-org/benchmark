@@ -1,0 +1,78 @@
+﻿sheet,row,key,unit,description
+Inputs,2,q1_2025_ebitda_actual,百万元,2025Q1 澜川智算项下 EBITDA（未审管理口径）
+Inputs,3,q2_2025_ebitda_actual,百万元,2025Q2 澜川智算项下 EBITDA（未审管理口径）
+Inputs,4,q3_2025_preclose_ebitda,百万元,2025Q3 澜川智算交割前独立运营预测 EBITDA
+Inputs,5,lc_standalone_ebitda_q,百万元,无交易基准下澜川存量业务季度 EBITDA（2025Q4—2027Q2）
+Inputs,6,h1_actual_revenue,百万元,2025H1 澜川智算营业收入（未审）
+Inputs,7,opening_total_cash,百万元,2025-06-30 货币资金合计
+Inputs,8,opening_restricted_cash,百万元,2025-06-30 受限资金（不用于偿债或出资）
+Inputs,9,h1_budget_revenue,百万元,2025H1 澜川智算营业收入预算（分季计划合计）
+Inputs,10,h1_budget_ebitda,百万元,2025H1 澜川智算 EBITDA 预算（分季计划合计）
+Inputs,11,lc_mw,兆瓦,2025-06-30 澜川智算已上电算力容量
+Inputs,12,xy_close_mw,兆瓦,岫云数据交割日已上电容量（2025-09-30）
+Inputs,13,xy_add_q1_2026_mw,兆瓦,2026Q1 新增并网容量（2026-01-01 并网验收，自当季首日起计费）
+Inputs,14,xy_add_q2_2026_mw,兆瓦,2026Q2 新增并网容量（2026-04-01 并网验收，自当季首日起计费）
+Inputs,15,contracted_price,千元/兆瓦时,客户合同计量价（不含税，固定，适用于交割后合并口径全部已上电容量，2025Q4—2027Q2 各季度）
+Inputs,16,utilization,小数,收购后批准利用率（2025Q4—2027Q2）
+Inputs,17,availability,小数,收购后批准可用率（2025Q4—2027Q2）
+Inputs,18,pue,倍数,设施 PUE（2025Q4 起）
+Inputs,19,power_price,千元/兆瓦时,综合电价（含容量费折算、不含税，2025Q4—2027Q2）
+Inputs,20,standby_share,小数,待机负载占已上电 IT 负载比例
+Inputs,21,opex_per_mw_q,百万元/兆瓦/季度,每 MW 季度其他现金运营成本（人工、带宽、维护、销售及管理，交割后合并口径全部已上电容量，2025Q4—2027Q2 各季度）
+Inputs,22,fixed_opex_q,百万元,季度固定运营费用（2025Q4—2027Q2 各季度）
+Inputs,23,maintenance_capex_q,百万元,季度维护性 capex（2025Q3—2027Q2 各季，2025Q3 为澜川存量业务维护性支出，此后含交割后合并口径）
+Inputs,24,expansion_capex_per_mw,百万元/兆瓦,新增容量 capex 单价（并网验收当季支付，按批次 MW 全额计）
+Inputs,25,enterprise_value,百万元,交易企业价值（无现金、无负债口径，交割现金调整单列，见 A-DD-09-03）
+Inputs,26,transaction_fee_rate,小数,交易费用率（按企业价值计，交割日支付）
+Inputs,27,closing_adjustment,百万元,交割现金调整（买方承担，2025-09-30 支付）
+Inputs,28,max_equity_check,百万元,买方自有现金出资（股权支票）上限
+Inputs,29,min_cash,百万元,季度末最低非受限现金
+Inputs,30,max_leverage,倍,峰值净杠杆上限（2026Q4 起测试，四季宽限）
+Inputs,31,min_coverage,倍,最低利息覆盖率（交割后各季测试）
+Inputs,32,exit_multiple,倍,退出估值倍数（2027-06-30）
+Inputs,33,cash_tax_rate,小数,简化现金所得税率（高新技术企业优惠）
+Inputs,34,revolver_limit,百万元,周转贷额度上限
+Inputs,35,revolver_rate,小数,周转贷年利率
+Inputs,36,senior_p1,百万元,方案一高级债交割日提款额
+Inputs,37,senior_p2,百万元,方案二高级债交割日提款额
+Inputs,38,senior_p3,百万元,方案三高级债交割日提款额
+Inputs,39,pik_p2,百万元,方案二卖方 PIK 票据交割日本金
+Inputs,40,pik_p3,百万元,方案三卖方 PIK 票据交割日本金
+Inputs,41,prepay_p3,百万元,方案三客户预付款（交割日收取，分 7 季服务抵扣）
+Inputs,42,upfront_p1,小数,方案一高级债前端费用率（从提款额中支付）
+Inputs,43,upfront_p2,小数,方案二高级债前端费用率（从提款额中支付）
+Inputs,44,upfront_p3,小数,方案三高级债前端费用率（从提款额中支付）
+Inputs,45,sweep_p1,小数,方案一季末超额现金偿债比例（满足最低现金后）
+Inputs,46,sweep_p2,小数,方案二季末超额现金偿债比例（满足最低现金后）
+Inputs,47,sweep_p3,小数,方案三季末超额现金偿债比例（满足最低现金后）
+Inputs,48,senior_rate,小数,三套方案高级债年利率（按季初余额计息）
+Inputs,49,pik_rate,小数,方案二、三卖方 PIK 票据年利率（按季初余额计提）
+Inputs,50,amort_p1,小数,方案一高级债年强制摊销比例（按提款额）
+Inputs,51,amort_p2_p3,小数,方案二、三高级债年强制摊销比例（按提款额）
+Results,2,H1_REVENUE_VARIANCE,money,2025H1 实际营业收入减 H1 分季预算合计
+Results,3,H1_REVENUE_VARIANCE_PCT,rate,2025H1 营业收入差异额除以 H1 预算收入
+Results,4,H1_EBITDA_VARIANCE,money,2025H1 实际 EBITDA 减 H1 分季预算合计
+Results,5,H1_EBITDA_VARIANCE_PCT,rate,2025H1 EBITDA 差异额除以 H1 预算 EBITDA
+Results,6,A_EXIT_LTM_EBITDA,money,2027-06-30 合并模型口径退出时点 LTM EBITDA（2026Q3—2027Q2）
+Results,7,A_EXIT_ACQ_LTM_EBITDA,money,退出时点收购增量 LTM EBITDA（合并退出 LTM 减存量业务独立季度 EBITDA×4）
+Results,8,A_P1_EQUITY_CHECK,money,方案一买方自有现金出资（交割日）
+Results,9,A_P1_PEAK_LEVERAGE,multiple,方案一 2026Q4—2027Q2 峰值净杠杆
+Results,10,A_P1_MIN_COVERAGE,multiple,方案一交割后最低 LTM 利息覆盖率
+Results,11,A_P1_MIN_CASH,money,方案一 2025Q3—2027Q2 各季末最低非受限现金
+Results,12,A_P1_FINANCING_SCORE,multiple,方案一融资排序倍数（收购资产退出残余价值÷自有现金出资，仅用于排序）
+Results,13,A_P1_FEASIBLE,code,方案一是否同时满足现金、杠杆、覆盖率和股权支票上限（1/0）
+Results,14,A_P2_EQUITY_CHECK,money,方案二买方自有现金出资（交割日）
+Results,15,A_P2_PEAK_LEVERAGE,multiple,方案二 2026Q4—2027Q2 峰值净杠杆
+Results,16,A_P2_MIN_COVERAGE,multiple,方案二交割后最低 LTM 利息覆盖率
+Results,17,A_P2_MIN_CASH,money,方案二 2025Q3—2027Q2 各季末最低非受限现金
+Results,18,A_P2_FINANCING_SCORE,multiple,方案二融资排序倍数（收购资产退出残余价值÷自有现金出资，仅用于排序）
+Results,19,A_P2_FEASIBLE,code,方案二是否同时满足现金、杠杆、覆盖率和股权支票上限（1/0）
+Results,20,A_P3_EQUITY_CHECK,money,方案三买方自有现金出资（交割日）
+Results,21,A_P3_PEAK_LEVERAGE,multiple,方案三 2026Q4—2027Q2 峰值净杠杆
+Results,22,A_P3_MIN_COVERAGE,multiple,方案三交割后最低 LTM 利息覆盖率
+Results,23,A_P3_MIN_CASH,money,方案三 2025Q3—2027Q2 各季末最低非受限现金
+Results,24,A_P3_FINANCING_SCORE,multiple,方案三融资排序倍数（收购资产退出残余价值÷自有现金出资，仅用于排序）
+Results,25,A_P3_FEASIBLE,code,方案三是否同时满足现金、杠杆、覆盖率和股权支票上限（1/0）
+Results,26,A_POLICY_PACKAGE,code,按授权规则选出的融资包（0 不交易，1/2/3 对应方案）
+Results,27,A_SELECTED_ACQ_RESIDUAL,money,政策选定方案的收购资产退出残余价值（目标增量EV−收购债务余额，不含留存现金，不交易为 0）
+Results,28,A_SELECTED_FINANCING_SCORE,multiple,政策选定方案的融资排序倍数（不交易为 0）

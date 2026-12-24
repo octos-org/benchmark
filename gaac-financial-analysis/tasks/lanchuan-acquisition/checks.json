@@ -1,0 +1,901 @@
+{
+  "edition": "GAAC-FinancialAnalysis-v1",
+  "track": "lanchuan-acquisition",
+  "instance": "practice",
+  "time_limit_sec": 2400,
+  "inputs": [
+    {
+      "key": "q1_2025_ebitda_actual",
+      "value": 15.0,
+      "source": "A-ACCT-03-01"
+    },
+    {
+      "key": "q2_2025_ebitda_actual",
+      "value": 17.0,
+      "source": "A-ACCT-03-02"
+    },
+    {
+      "key": "q3_2025_preclose_ebitda",
+      "value": 17.3,
+      "source": "A-PLAN-07-01"
+    },
+    {
+      "key": "lc_standalone_ebitda_q",
+      "value": 17.3,
+      "source": "A-PLAN-07-02"
+    },
+    {
+      "key": "h1_actual_revenue",
+      "value": 204.0,
+      "source": "A-ACCT-03-03"
+    },
+    {
+      "key": "opening_total_cash",
+      "value": 680.0,
+      "source": "A-ACCT-03-04"
+    },
+    {
+      "key": "opening_restricted_cash",
+      "value": 80.0,
+      "source": "A-ACCT-03-05"
+    },
+    {
+      "key": "h1_budget_revenue",
+      "value": 216.0,
+      "source": "A-BUD-03-01"
+    },
+    {
+      "key": "h1_budget_ebitda",
+      "value": 34.0,
+      "source": "A-BUD-03-02"
+    },
+    {
+      "key": "lc_mw",
+      "value": 48.0,
+      "source": "A-OPS-01-01"
+    },
+    {
+      "key": "xy_close_mw",
+      "value": 22.0,
+      "source": "A-OPS-05-01"
+    },
+    {
+      "key": "xy_add_q1_2026_mw",
+      "value": 6.0,
+      "source": "A-OPS-05-02"
+    },
+    {
+      "key": "xy_add_q2_2026_mw",
+      "value": 4.0,
+      "source": "A-OPS-05-03"
+    },
+    {
+      "key": "contracted_price",
+      "value": 1.55,
+      "source": "A-CUST-04-01"
+    },
+    {
+      "key": "utilization",
+      "value": 0.72,
+      "source": "A-PLAN-06-01"
+    },
+    {
+      "key": "availability",
+      "value": 0.95,
+      "source": "A-PLAN-06-02"
+    },
+    {
+      "key": "pue",
+      "value": 1.25,
+      "source": "A-OPS-08-01"
+    },
+    {
+      "key": "power_price",
+      "value": 0.6,
+      "source": "A-UTIL-02-01"
+    },
+    {
+      "key": "standby_share",
+      "value": 0.12,
+      "source": "A-OPS-08-02"
+    },
+    {
+      "key": "opex_per_mw_q",
+      "value": 0.22,
+      "source": "A-PLAN-06-03"
+    },
+    {
+      "key": "fixed_opex_q",
+      "value": 24.0,
+      "source": "A-PLAN-06-04"
+    },
+    {
+      "key": "maintenance_capex_q",
+      "value": 2.2,
+      "source": "A-PLAN-06-05"
+    },
+    {
+      "key": "expansion_capex_per_mw",
+      "value": 0.55,
+      "source": "A-PLAN-06-06"
+    },
+    {
+      "key": "enterprise_value",
+      "value": 1180.0,
+      "source": "A-DD-09-01"
+    },
+    {
+      "key": "transaction_fee_rate",
+      "value": 0.02,
+      "source": "A-DD-09-02"
+    },
+    {
+      "key": "closing_adjustment",
+      "value": 15.0,
+      "source": "A-DD-09-03"
+    },
+    {
+      "key": "max_equity_check",
+      "value": 440.0,
+      "source": "A-BOARD-01-01"
+    },
+    {
+      "key": "min_cash",
+      "value": 150.0,
+      "source": "A-BOARD-01-02"
+    },
+    {
+      "key": "max_leverage",
+      "value": 2.95,
+      "source": "A-BOARD-01-03"
+    },
+    {
+      "key": "min_coverage",
+      "value": 2.95,
+      "source": "A-BOARD-01-04"
+    },
+    {
+      "key": "exit_multiple",
+      "value": 6.75,
+      "source": "A-BOARD-01-05"
+    },
+    {
+      "key": "cash_tax_rate",
+      "value": 0.15,
+      "source": "A-BOARD-01-06"
+    },
+    {
+      "key": "revolver_limit",
+      "value": 30.0,
+      "source": "A-BOARD-01-07"
+    },
+    {
+      "key": "revolver_rate",
+      "value": 0.085,
+      "source": "A-BOARD-01-08"
+    },
+    {
+      "key": "senior_p1",
+      "value": 820.0,
+      "source": "A-FIN-01-01"
+    },
+    {
+      "key": "senior_p2",
+      "value": 640.0,
+      "source": "A-FIN-02-01"
+    },
+    {
+      "key": "senior_p3",
+      "value": 580.0,
+      "source": "A-FIN-03-01"
+    },
+    {
+      "key": "pik_p2",
+      "value": 140.0,
+      "source": "A-FIN-02-02"
+    },
+    {
+      "key": "pik_p3",
+      "value": 120.0,
+      "source": "A-FIN-03-02"
+    },
+    {
+      "key": "prepay_p3",
+      "value": 160.0,
+      "source": "A-FIN-03-03"
+    },
+    {
+      "key": "upfront_p1",
+      "value": 0.015,
+      "source": "A-FIN-01-02"
+    },
+    {
+      "key": "upfront_p2",
+      "value": 0.02,
+      "source": "A-FIN-02-03"
+    },
+    {
+      "key": "upfront_p3",
+      "value": 0.0175,
+      "source": "A-FIN-03-04"
+    },
+    {
+      "key": "sweep_p1",
+      "value": 0.5,
+      "source": "A-FIN-01-03"
+    },
+    {
+      "key": "sweep_p2",
+      "value": 0.4,
+      "source": "A-FIN-02-04"
+    },
+    {
+      "key": "sweep_p3",
+      "value": 0.6,
+      "source": "A-FIN-03-05"
+    },
+    {
+      "key": "senior_rate",
+      "value": 0.072,
+      "source": "A-FIN-01-04"
+    },
+    {
+      "key": "pik_rate",
+      "value": 0.1,
+      "source": "A-FIN-02-05"
+    },
+    {
+      "key": "amort_p1",
+      "value": 0.015,
+      "source": "A-FIN-01-05"
+    },
+    {
+      "key": "amort_p2_p3",
+      "value": 0.01,
+      "source": "A-FIN-02-06"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "H1_REVENUE_VARIANCE",
+      "unit": "money"
+    },
+    {
+      "key": "H1_REVENUE_VARIANCE_PCT",
+      "unit": "rate"
+    },
+    {
+      "key": "H1_EBITDA_VARIANCE",
+      "unit": "money"
+    },
+    {
+      "key": "H1_EBITDA_VARIANCE_PCT",
+      "unit": "rate"
+    },
+    {
+      "key": "A_EXIT_LTM_EBITDA",
+      "unit": "money"
+    },
+    {
+      "key": "A_EXIT_ACQ_LTM_EBITDA",
+      "unit": "money"
+    },
+    {
+      "key": "A_P1_EQUITY_CHECK",
+      "unit": "money"
+    },
+    {
+      "key": "A_P1_PEAK_LEVERAGE",
+      "unit": "multiple"
+    },
+    {
+      "key": "A_P1_MIN_COVERAGE",
+      "unit": "multiple"
+    },
+    {
+      "key": "A_P1_MIN_CASH",
+      "unit": "money"
+    },
+    {
+      "key": "A_P1_FINANCING_SCORE",
+      "unit": "multiple"
+    },
+    {
+      "key": "A_P1_FEASIBLE",
+      "unit": "code"
+    },
+    {
+      "key": "A_P2_EQUITY_CHECK",
+      "unit": "money"
+    },
+    {
+      "key": "A_P2_PEAK_LEVERAGE",
+      "unit": "multiple"
+    },
+    {
+      "key": "A_P2_MIN_COVERAGE",
+      "unit": "multiple"
+    },
+    {
+      "key": "A_P2_MIN_CASH",
+      "unit": "money"
+    },
+    {
+      "key": "A_P2_FINANCING_SCORE",
+      "unit": "multiple"
+    },
+    {
+      "key": "A_P2_FEASIBLE",
+      "unit": "code"
+    },
+    {
+      "key": "A_P3_EQUITY_CHECK",
+      "unit": "money"
+    },
+    {
+      "key": "A_P3_PEAK_LEVERAGE",
+      "unit": "multiple"
+    },
+    {
+      "key": "A_P3_MIN_COVERAGE",
+      "unit": "multiple"
+    },
+    {
+      "key": "A_P3_MIN_CASH",
+      "unit": "money"
+    },
+    {
+      "key": "A_P3_FINANCING_SCORE",
+      "unit": "multiple"
+    },
+    {
+      "key": "A_P3_FEASIBLE",
+      "unit": "code"
+    },
+    {
+      "key": "A_POLICY_PACKAGE",
+      "unit": "code"
+    },
+    {
+      "key": "A_SELECTED_ACQ_RESIDUAL",
+      "unit": "money"
+    },
+    {
+      "key": "A_SELECTED_FINANCING_SCORE",
+      "unit": "multiple"
+    }
+  ],
+  "headlines": [
+    "A_POLICY_PACKAGE",
+    "A_SELECTED_ACQ_RESIDUAL",
+    "A_SELECTED_FINANCING_SCORE"
+  ],
+  "policy": "A_POLICY_PACKAGE",
+  "baseline": {
+    "H1_REVENUE_VARIANCE": -12.0,
+    "H1_REVENUE_VARIANCE_PCT": -0.05555555555555555,
+    "H1_EBITDA_VARIANCE": -2.0,
+    "H1_EBITDA_VARIANCE_PCT": -0.058823529411764705,
+    "A_EXIT_LTM_EBITDA": 179.54560000000006,
+    "A_EXIT_ACQ_LTM_EBITDA": 110.34560000000006,
+    "A_P1_EQUITY_CHECK": 410.89999999999986,
+    "A_P1_PEAK_LEVERAGE": 2.9108231094065844,
+    "A_P1_MIN_COVERAGE": 3.005122492718691,
+    "A_P1_MIN_CASH": 171.27885506934797,
+    "A_P1_FINANCING_SCORE": 0.2705006569272563,
+    "A_P1_FEASIBLE": 1,
+    "A_P2_EQUITY_CHECK": 451.39999999999986,
+    "A_P2_PEAK_LEVERAGE": 2.9356676115807714,
+    "A_P2_MIN_COVERAGE": 3.7694202716741962,
+    "A_P2_MIN_CASH": 161.10500000000002,
+    "A_P2_FINANCING_SCORE": 0.19576450754787433,
+    "A_P2_FEASIBLE": 0,
+    "A_P3_EQUITY_CHECK": 368.7499999999999,
+    "A_P3_PEAK_LEVERAGE": 2.609027663192883,
+    "A_P3_MIN_COVERAGE": 4.43089440914385,
+    "A_P3_MIN_CASH": 153.34411732013436,
+    "A_P3_FINANCING_SCORE": 0.3739118351222241,
+    "A_P3_FEASIBLE": 1,
+    "A_POLICY_PACKAGE": 3,
+    "A_SELECTED_ACQ_RESIDUAL": 137.8799892013201,
+    "A_SELECTED_FINANCING_SCORE": 0.3739118351222241
+  },
+  "probes": [
+    {
+      "name": "util_up",
+      "replace": {
+        "utilization": 0.78
+      },
+      "expected": {
+        "H1_REVENUE_VARIANCE": -12.0,
+        "H1_REVENUE_VARIANCE_PCT": -0.05555555555555555,
+        "H1_EBITDA_VARIANCE": -2.0,
+        "H1_EBITDA_VARIANCE_PCT": -0.058823529411764705,
+        "A_EXIT_LTM_EBITDA": 213.61600000000007,
+        "A_EXIT_ACQ_LTM_EBITDA": 144.41600000000005,
+        "A_P1_EQUITY_CHECK": 410.89999999999986,
+        "A_P1_PEAK_LEVERAGE": 2.273928244999202,
+        "A_P1_MIN_COVERAGE": 3.619835851851814,
+        "A_P1_MIN_CASH": 177.48515225024255,
+        "A_P1_FINANCING_SCORE": 0.9360620346748355,
+        "A_P1_FEASIBLE": 1,
+        "A_P2_EQUITY_CHECK": 451.39999999999986,
+        "A_P2_PEAK_LEVERAGE": 2.295280810217103,
+        "A_P2_MIN_COVERAGE": 4.542544219887799,
+        "A_P2_MIN_CASH": 161.10500000000002,
+        "A_P2_FINANCING_SCORE": 0.7935543486442854,
+        "A_P2_FEASIBLE": 0,
+        "A_P3_EQUITY_CHECK": 368.7499999999999,
+        "A_P3_PEAK_LEVERAGE": 2.0201213830698905,
+        "A_P3_MIN_COVERAGE": 5.3681143394282875,
+        "A_P3_MIN_CASH": 158.46025092162313,
+        "A_P3_FINANCING_SCORE": 1.1226512064614274,
+        "A_P3_FEASIBLE": 1,
+        "A_POLICY_PACKAGE": 3,
+        "A_SELECTED_ACQ_RESIDUAL": 413.9776323826512,
+        "A_SELECTED_FINANCING_SCORE": 1.1226512064614274
+      },
+      "changed": [
+        "A_EXIT_LTM_EBITDA",
+        "A_EXIT_ACQ_LTM_EBITDA",
+        "A_P1_PEAK_LEVERAGE",
+        "A_P1_MIN_COVERAGE",
+        "A_P1_MIN_CASH",
+        "A_P1_FINANCING_SCORE",
+        "A_P2_PEAK_LEVERAGE",
+        "A_P2_MIN_COVERAGE",
+        "A_P2_FINANCING_SCORE",
+        "A_P3_PEAK_LEVERAGE",
+        "A_P3_MIN_COVERAGE",
+        "A_P3_MIN_CASH",
+        "A_P3_FINANCING_SCORE",
+        "A_SELECTED_ACQ_RESIDUAL",
+        "A_SELECTED_FINANCING_SCORE"
+      ]
+    },
+    {
+      "name": "price_down",
+      "replace": {
+        "contracted_price": 1.45
+      },
+      "expected": {
+        "H1_REVENUE_VARIANCE": -12.0,
+        "H1_REVENUE_VARIANCE_PCT": -0.05555555555555555,
+        "H1_EBITDA_VARIANCE": -2.0,
+        "H1_EBITDA_VARIANCE_PCT": -0.058823529411764705,
+        "A_EXIT_LTM_EBITDA": 131.74220800000003,
+        "A_EXIT_ACQ_LTM_EBITDA": 62.54220800000003,
+        "A_P1_EQUITY_CHECK": 410.89999999999986,
+        "A_P1_PEAK_LEVERAGE": 4.364958956784848,
+        "A_P1_MIN_COVERAGE": 2.159704284273212,
+        "A_P1_MIN_CASH": 161.6423495718882,
+        "A_P1_FINANCING_SCORE": -0.6633331530816549,
+        "A_P1_FEASIBLE": 0,
+        "A_P2_EQUITY_CHECK": 451.39999999999986,
+        "A_P2_PEAK_LEVERAGE": 4.397776126017116,
+        "A_P2_MIN_COVERAGE": 2.707289142921529,
+        "A_P2_MIN_CASH": 161.10500000000002,
+        "A_P2_FINANCING_SCORE": -0.6429806233443222,
+        "A_P2_FEASIBLE": 0,
+        "A_P3_EQUITY_CHECK": 368.7499999999999,
+        "A_P3_PEAK_LEVERAGE": 3.9911485589183404,
+        "A_P3_MIN_COVERAGE": 3.159392797992563,
+        "A_P3_MIN_CASH": 150.0,
+        "A_P3_FINANCING_SCORE": -0.6878449345299532,
+        "A_P3_FEASIBLE": 0,
+        "A_POLICY_PACKAGE": 0,
+        "A_SELECTED_ACQ_RESIDUAL": 0.0,
+        "A_SELECTED_FINANCING_SCORE": 0.0
+      },
+      "changed": [
+        "A_EXIT_LTM_EBITDA",
+        "A_EXIT_ACQ_LTM_EBITDA",
+        "A_P1_PEAK_LEVERAGE",
+        "A_P1_MIN_COVERAGE",
+        "A_P1_MIN_CASH",
+        "A_P1_FINANCING_SCORE",
+        "A_P1_FEASIBLE",
+        "A_P2_PEAK_LEVERAGE",
+        "A_P2_MIN_COVERAGE",
+        "A_P2_FINANCING_SCORE",
+        "A_P3_PEAK_LEVERAGE",
+        "A_P3_MIN_COVERAGE",
+        "A_P3_MIN_CASH",
+        "A_P3_FINANCING_SCORE",
+        "A_P3_FEASIBLE",
+        "A_POLICY_PACKAGE",
+        "A_SELECTED_ACQ_RESIDUAL",
+        "A_SELECTED_FINANCING_SCORE"
+      ]
+    },
+    {
+      "name": "power_up",
+      "replace": {
+        "power_price": 0.68
+      },
+      "expected": {
+        "H1_REVENUE_VARIANCE": -12.0,
+        "H1_REVENUE_VARIANCE_PCT": -0.05555555555555555,
+        "H1_EBITDA_VARIANCE": -2.0,
+        "H1_EBITDA_VARIANCE_PCT": -0.058823529411764705,
+        "A_EXIT_LTM_EBITDA": 126.8780032,
+        "A_EXIT_ACQ_LTM_EBITDA": 57.67800319999999,
+        "A_P1_EQUITY_CHECK": 410.89999999999986,
+        "A_P1_PEAK_LEVERAGE": 4.5749383849309115,
+        "A_P1_MIN_COVERAGE": 2.074773333618108,
+        "A_P1_MIN_CASH": 160.58053223602968,
+        "A_P1_FINANCING_SCORE": -0.7583548390123872,
+        "A_P1_FEASIBLE": 0,
+        "A_P2_EQUITY_CHECK": 451.39999999999986,
+        "A_P2_PEAK_LEVERAGE": 4.608906819413034,
+        "A_P2_MIN_COVERAGE": 2.6006606734650464,
+        "A_P2_MIN_CASH": 161.10500000000002,
+        "A_P2_FINANCING_SCORE": -0.7283266191193182,
+        "A_P2_FEASIBLE": 0,
+        "A_P3_EQUITY_CHECK": 368.7499999999999,
+        "A_P3_PEAK_LEVERAGE": 4.202484385951388,
+        "A_P3_MIN_COVERAGE": 3.031476098237527,
+        "A_P3_MIN_CASH": 149.92529380424824,
+        "A_P3_FINANCING_SCORE": -0.7967501005367827,
+        "A_P3_FEASIBLE": 0,
+        "A_POLICY_PACKAGE": 0,
+        "A_SELECTED_ACQ_RESIDUAL": 0.0,
+        "A_SELECTED_FINANCING_SCORE": 0.0
+      },
+      "changed": [
+        "A_EXIT_LTM_EBITDA",
+        "A_EXIT_ACQ_LTM_EBITDA",
+        "A_P1_PEAK_LEVERAGE",
+        "A_P1_MIN_COVERAGE",
+        "A_P1_MIN_CASH",
+        "A_P1_FINANCING_SCORE",
+        "A_P1_FEASIBLE",
+        "A_P2_PEAK_LEVERAGE",
+        "A_P2_MIN_COVERAGE",
+        "A_P2_FINANCING_SCORE",
+        "A_P3_PEAK_LEVERAGE",
+        "A_P3_MIN_COVERAGE",
+        "A_P3_MIN_CASH",
+        "A_P3_FINANCING_SCORE",
+        "A_P3_FEASIBLE",
+        "A_POLICY_PACKAGE",
+        "A_SELECTED_ACQ_RESIDUAL",
+        "A_SELECTED_FINANCING_SCORE"
+      ]
+    },
+    {
+      "name": "capex_up",
+      "replace": {
+        "expansion_capex_per_mw": 0.9
+      },
+      "expected": {
+        "H1_REVENUE_VARIANCE": -12.0,
+        "H1_REVENUE_VARIANCE_PCT": -0.05555555555555555,
+        "H1_EBITDA_VARIANCE": -2.0,
+        "H1_EBITDA_VARIANCE_PCT": -0.058823529411764705,
+        "A_EXIT_LTM_EBITDA": 179.54560000000006,
+        "A_EXIT_ACQ_LTM_EBITDA": 110.34560000000006,
+        "A_P1_EQUITY_CHECK": 410.89999999999986,
+        "A_P1_PEAK_LEVERAGE": 2.931241051346949,
+        "A_P1_MIN_COVERAGE": 3.0018911795522802,
+        "A_P1_MIN_CASH": 170.04582256934796,
+        "A_P1_FINANCING_SCORE": 0.2618013024124767,
+        "A_P1_FEASIBLE": 1,
+        "A_P2_EQUITY_CHECK": 451.39999999999986,
+        "A_P2_PEAK_LEVERAGE": 2.9560040065537776,
+        "A_P2_MIN_COVERAGE": 3.765227076318668,
+        "A_P2_MIN_CASH": 161.10500000000002,
+        "A_P2_FINANCING_SCORE": 0.18821015333771196,
+        "A_P2_FEASIBLE": 0,
+        "A_P3_EQUITY_CHECK": 368.7499999999999,
+        "A_P3_PEAK_LEVERAGE": 2.6295157469803216,
+        "A_P3_MIN_COVERAGE": 4.422732351387639,
+        "A_P3_MIN_CASH": 153.28657056487964,
+        "A_P3_FINANCING_SCORE": 0.36399273952083677,
+        "A_P3_FEASIBLE": 1,
+        "A_POLICY_PACKAGE": 3,
+        "A_SELECTED_ACQ_RESIDUAL": 134.22232269830852,
+        "A_SELECTED_FINANCING_SCORE": 0.36399273952083677
+      },
+      "changed": [
+        "A_P1_PEAK_LEVERAGE",
+        "A_P1_MIN_CASH",
+        "A_P1_FINANCING_SCORE",
+        "A_P2_PEAK_LEVERAGE",
+        "A_P2_FINANCING_SCORE",
+        "A_P3_PEAK_LEVERAGE",
+        "A_P3_MIN_COVERAGE",
+        "A_P3_FINANCING_SCORE",
+        "A_SELECTED_ACQ_RESIDUAL",
+        "A_SELECTED_FINANCING_SCORE"
+      ]
+    },
+    {
+      "name": "rate_up",
+      "replace": {
+        "senior_rate": 0.085
+      },
+      "expected": {
+        "H1_REVENUE_VARIANCE": -12.0,
+        "H1_REVENUE_VARIANCE_PCT": -0.05555555555555555,
+        "H1_EBITDA_VARIANCE": -2.0,
+        "H1_EBITDA_VARIANCE_PCT": -0.058823529411764705,
+        "A_EXIT_LTM_EBITDA": 179.54560000000006,
+        "A_EXIT_ACQ_LTM_EBITDA": 110.34560000000006,
+        "A_P1_EQUITY_CHECK": 410.89999999999986,
+        "A_P1_PEAK_LEVERAGE": 2.97209256228816,
+        "A_P1_MIN_COVERAGE": 2.5384480262227713,
+        "A_P1_MIN_CASH": 169.37641060123156,
+        "A_P1_FINANCING_SCORE": 0.23929338400141756,
+        "A_P1_FEASIBLE": 0,
+        "A_P2_EQUITY_CHECK": 451.39999999999986,
+        "A_P2_PEAK_LEVERAGE": 2.98437322408796,
+        "A_P2_MIN_COVERAGE": 3.1855302177570546,
+        "A_P2_MIN_CASH": 161.10500000000002,
+        "A_P2_FINANCING_SCORE": 0.17494704196994446,
+        "A_P2_FEASIBLE": 0,
+        "A_P3_EQUITY_CHECK": 368.7499999999999,
+        "A_P3_PEAK_LEVERAGE": 2.6507738586592504,
+        "A_P3_MIN_COVERAGE": 3.741154443409337,
+        "A_P3_MIN_CASH": 152.38669016273258,
+        "A_P3_FINANCING_SCORE": 0.34877154753952255,
+        "A_P3_FEASIBLE": 1,
+        "A_POLICY_PACKAGE": 3,
+        "A_SELECTED_ACQ_RESIDUAL": 128.6095081551989,
+        "A_SELECTED_FINANCING_SCORE": 0.34877154753952255
+      },
+      "changed": [
+        "A_P1_PEAK_LEVERAGE",
+        "A_P1_MIN_COVERAGE",
+        "A_P1_MIN_CASH",
+        "A_P1_FINANCING_SCORE",
+        "A_P1_FEASIBLE",
+        "A_P2_PEAK_LEVERAGE",
+        "A_P2_MIN_COVERAGE",
+        "A_P2_FINANCING_SCORE",
+        "A_P3_PEAK_LEVERAGE",
+        "A_P3_MIN_COVERAGE",
+        "A_P3_MIN_CASH",
+        "A_P3_FINANCING_SCORE",
+        "A_SELECTED_ACQ_RESIDUAL",
+        "A_SELECTED_FINANCING_SCORE"
+      ]
+    },
+    {
+      "name": "prepay_down",
+      "replace": {
+        "prepay_p3": 80.0
+      },
+      "expected": {
+        "H1_REVENUE_VARIANCE": -12.0,
+        "H1_REVENUE_VARIANCE_PCT": -0.05555555555555555,
+        "H1_EBITDA_VARIANCE": -2.0,
+        "H1_EBITDA_VARIANCE_PCT": -0.058823529411764705,
+        "A_EXIT_LTM_EBITDA": 179.54560000000006,
+        "A_EXIT_ACQ_LTM_EBITDA": 110.34560000000006,
+        "A_P1_EQUITY_CHECK": 410.89999999999986,
+        "A_P1_PEAK_LEVERAGE": 2.9108231094065844,
+        "A_P1_MIN_COVERAGE": 3.005122492718691,
+        "A_P1_MIN_CASH": 171.27885506934797,
+        "A_P1_FINANCING_SCORE": 0.2705006569272563,
+        "A_P1_FEASIBLE": 1,
+        "A_P2_EQUITY_CHECK": 451.39999999999986,
+        "A_P2_PEAK_LEVERAGE": 2.9356676115807714,
+        "A_P2_MIN_COVERAGE": 3.7694202716741962,
+        "A_P2_MIN_CASH": 161.10500000000002,
+        "A_P2_FINANCING_SCORE": 0.19576450754787433,
+        "A_P2_FEASIBLE": 0,
+        "A_P3_EQUITY_CHECK": 448.7499999999999,
+        "A_P3_PEAK_LEVERAGE": 2.75466533922023,
+        "A_P3_MIN_COVERAGE": 4.152137817267876,
+        "A_P3_MIN_CASH": 156.8339531204343,
+        "A_P3_FINANCING_SCORE": 0.28317816913644434,
+        "A_P3_FEASIBLE": 0,
+        "A_POLICY_PACKAGE": 1,
+        "A_SELECTED_ACQ_RESIDUAL": 111.14871993140957,
+        "A_SELECTED_FINANCING_SCORE": 0.2705006569272563
+      },
+      "changed": [
+        "A_P3_EQUITY_CHECK",
+        "A_P3_PEAK_LEVERAGE",
+        "A_P3_MIN_COVERAGE",
+        "A_P3_MIN_CASH",
+        "A_P3_FINANCING_SCORE",
+        "A_P3_FEASIBLE",
+        "A_POLICY_PACKAGE",
+        "A_SELECTED_ACQ_RESIDUAL",
+        "A_SELECTED_FINANCING_SCORE"
+      ]
+    },
+    {
+      "name": "equity_cap_up",
+      "replace": {
+        "max_equity_check": 480.0
+      },
+      "expected": {
+        "H1_REVENUE_VARIANCE": -12.0,
+        "H1_REVENUE_VARIANCE_PCT": -0.05555555555555555,
+        "H1_EBITDA_VARIANCE": -2.0,
+        "H1_EBITDA_VARIANCE_PCT": -0.058823529411764705,
+        "A_EXIT_LTM_EBITDA": 179.54560000000006,
+        "A_EXIT_ACQ_LTM_EBITDA": 110.34560000000006,
+        "A_P1_EQUITY_CHECK": 410.89999999999986,
+        "A_P1_PEAK_LEVERAGE": 2.9108231094065844,
+        "A_P1_MIN_COVERAGE": 3.005122492718691,
+        "A_P1_MIN_CASH": 171.27885506934797,
+        "A_P1_FINANCING_SCORE": 0.2705006569272563,
+        "A_P1_FEASIBLE": 1,
+        "A_P2_EQUITY_CHECK": 451.39999999999986,
+        "A_P2_PEAK_LEVERAGE": 2.9356676115807714,
+        "A_P2_MIN_COVERAGE": 3.7694202716741962,
+        "A_P2_MIN_CASH": 161.10500000000002,
+        "A_P2_FINANCING_SCORE": 0.19576450754787433,
+        "A_P2_FEASIBLE": 1,
+        "A_P3_EQUITY_CHECK": 368.7499999999999,
+        "A_P3_PEAK_LEVERAGE": 2.609027663192883,
+        "A_P3_MIN_COVERAGE": 4.43089440914385,
+        "A_P3_MIN_CASH": 153.34411732013436,
+        "A_P3_FINANCING_SCORE": 0.3739118351222241,
+        "A_P3_FEASIBLE": 1,
+        "A_POLICY_PACKAGE": 3,
+        "A_SELECTED_ACQ_RESIDUAL": 137.8799892013201,
+        "A_SELECTED_FINANCING_SCORE": 0.3739118351222241
+      },
+      "changed": [
+        "A_P2_FEASIBLE"
+      ]
+    },
+    {
+      "name": "pik_rate_up",
+      "replace": {
+        "pik_rate": 0.12
+      },
+      "expected": {
+        "H1_REVENUE_VARIANCE": -12.0,
+        "H1_REVENUE_VARIANCE_PCT": -0.05555555555555555,
+        "H1_EBITDA_VARIANCE": -2.0,
+        "H1_EBITDA_VARIANCE_PCT": -0.058823529411764705,
+        "A_EXIT_LTM_EBITDA": 179.54560000000006,
+        "A_EXIT_ACQ_LTM_EBITDA": 110.34560000000006,
+        "A_P1_EQUITY_CHECK": 410.89999999999986,
+        "A_P1_PEAK_LEVERAGE": 2.9108231094065844,
+        "A_P1_MIN_COVERAGE": 3.005122492718691,
+        "A_P1_MIN_CASH": 171.27885506934797,
+        "A_P1_FINANCING_SCORE": 0.2705006569272563,
+        "A_P1_FEASIBLE": 1,
+        "A_P2_EQUITY_CHECK": 451.39999999999986,
+        "A_P2_PEAK_LEVERAGE": 2.954440570835869,
+        "A_P2_MIN_COVERAGE": 3.7699621103867487,
+        "A_P2_MIN_CASH": 161.10500000000002,
+        "A_P2_FINANCING_SCORE": 0.18450699412976707,
+        "A_P2_FEASIBLE": 0,
+        "A_P3_EQUITY_CHECK": 368.7499999999999,
+        "A_P3_PEAK_LEVERAGE": 2.625103482156769,
+        "A_P3_MIN_COVERAGE": 4.431766064792181,
+        "A_P3_MIN_CASH": 153.42827882755213,
+        "A_P3_FINANCING_SCORE": 0.3623626736802742,
+        "A_P3_FEASIBLE": 1,
+        "A_POLICY_PACKAGE": 3,
+        "A_SELECTED_ACQ_RESIDUAL": 133.62123591960108,
+        "A_SELECTED_FINANCING_SCORE": 0.3623626736802742
+      },
+      "changed": [
+        "A_P2_PEAK_LEVERAGE",
+        "A_P2_FINANCING_SCORE",
+        "A_P3_PEAK_LEVERAGE",
+        "A_P3_FINANCING_SCORE",
+        "A_SELECTED_ACQ_RESIDUAL",
+        "A_SELECTED_FINANCING_SCORE"
+      ]
+    },
+    {
+      "name": "floor_and_cap_up",
+      "replace": {
+        "min_cash": 190.0,
+        "max_equity_check": 480.0
+      },
+      "expected": {
+        "H1_REVENUE_VARIANCE": -12.0,
+        "H1_REVENUE_VARIANCE_PCT": -0.05555555555555555,
+        "H1_EBITDA_VARIANCE": -2.0,
+        "H1_EBITDA_VARIANCE_PCT": -0.058823529411764705,
+        "A_EXIT_LTM_EBITDA": 179.54560000000006,
+        "A_EXIT_ACQ_LTM_EBITDA": 110.34560000000006,
+        "A_P1_EQUITY_CHECK": 410.89999999999986,
+        "A_P1_PEAK_LEVERAGE": 2.921596298592733,
+        "A_P1_MIN_COVERAGE": 2.9242683347151086,
+        "A_P1_MIN_CASH": 201.60500000000002,
+        "A_P1_FINANCING_SCORE": 0.16771428856116172,
+        "A_P1_FEASIBLE": 0,
+        "A_P2_EQUITY_CHECK": 451.39999999999986,
+        "A_P2_PEAK_LEVERAGE": 2.945439032689166,
+        "A_P2_MIN_COVERAGE": 3.6540981494233984,
+        "A_P2_MIN_CASH": 161.10500000000002,
+        "A_P2_FINANCING_SCORE": 0.10541956795792624,
+        "A_P2_FEASIBLE": 0,
+        "A_P3_EQUITY_CHECK": 368.7499999999999,
+        "A_P3_PEAK_LEVERAGE": 2.6208421119785177,
+        "A_P3_MIN_COVERAGE": 4.2374300807421745,
+        "A_P3_MIN_CASH": 192.8260357627681,
+        "A_P3_FINANCING_SCORE": 0.25764998702862946,
+        "A_P3_FEASIBLE": 1,
+        "A_POLICY_PACKAGE": 3,
+        "A_SELECTED_ACQ_RESIDUAL": 95.00843271680708,
+        "A_SELECTED_FINANCING_SCORE": 0.25764998702862946
+      },
+      "changed": [
+        "A_P1_PEAK_LEVERAGE",
+        "A_P1_MIN_COVERAGE",
+        "A_P1_MIN_CASH",
+        "A_P1_FINANCING_SCORE",
+        "A_P1_FEASIBLE",
+        "A_P2_PEAK_LEVERAGE",
+        "A_P2_MIN_COVERAGE",
+        "A_P2_FINANCING_SCORE",
+        "A_P3_PEAK_LEVERAGE",
+        "A_P3_MIN_COVERAGE",
+        "A_P3_MIN_CASH",
+        "A_P3_FINANCING_SCORE",
+        "A_SELECTED_ACQ_RESIDUAL",
+        "A_SELECTED_FINANCING_SCORE"
+      ]
+    },
+    {
+      "name": "price_down_prepay_down",
+      "replace": {
+        "contracted_price": 1.5,
+        "prepay_p3": 80.0
+      },
+      "expected": {
+        "H1_REVENUE_VARIANCE": -12.0,
+        "H1_REVENUE_VARIANCE_PCT": -0.05555555555555555,
+        "H1_EBITDA_VARIANCE": -2.0,
+        "H1_EBITDA_VARIANCE_PCT": -0.058823529411764705,
+        "A_EXIT_LTM_EBITDA": 155.64390400000005,
+        "A_EXIT_ACQ_LTM_EBITDA": 86.44390400000005,
+        "A_P1_EQUITY_CHECK": 410.89999999999986,
+        "A_P1_PEAK_LEVERAGE": 3.525359133949523,
+        "A_P1_MIN_COVERAGE": 2.579956584658182,
+        "A_P1_MIN_CASH": 166.67184476291203,
+        "A_P1_FINANCING_SCORE": -0.1964162480771989,
+        "A_P1_FEASIBLE": 0,
+        "A_P2_EQUITY_CHECK": 451.39999999999986,
+        "A_P2_PEAK_LEVERAGE": 3.553572985093211,
+        "A_P2_MIN_COVERAGE": 3.235101813971217,
+        "A_P2_MIN_CASH": 161.10500000000002,
+        "A_P2_FINANCING_SCORE": -0.22360805789822405,
+        "A_P2_FEASIBLE": 0,
+        "A_P3_EQUITY_CHECK": 448.7499999999999,
+        "A_P3_PEAK_LEVERAGE": 3.3454385309249344,
+        "A_P3_MIN_COVERAGE": 3.5527543546490485,
+        "A_P3_MIN_CASH": 154.1764965307191,
+        "A_P3_FINANCING_SCORE": -0.14844994413781995,
+        "A_P3_FEASIBLE": 0,
+        "A_POLICY_PACKAGE": 0,
+        "A_SELECTED_ACQ_RESIDUAL": 0.0,
+        "A_SELECTED_FINANCING_SCORE": 0.0
+      },
+      "changed": [
+        "A_EXIT_LTM_EBITDA",
+        "A_EXIT_ACQ_LTM_EBITDA",
+        "A_P1_PEAK_LEVERAGE",
+        "A_P1_MIN_COVERAGE",
+        "A_P1_MIN_CASH",
+        "A_P1_FINANCING_SCORE",
+        "A_P1_FEASIBLE",
+        "A_P2_PEAK_LEVERAGE",
+        "A_P2_MIN_COVERAGE",
+        "A_P2_FINANCING_SCORE",
+        "A_P3_EQUITY_CHECK",
+        "A_P3_PEAK_LEVERAGE",
+        "A_P3_MIN_COVERAGE",
+        "A_P3_MIN_CASH",
+        "A_P3_FINANCING_SCORE",
+        "A_P3_FEASIBLE",
+        "A_POLICY_PACKAGE",
+        "A_SELECTED_ACQ_RESIDUAL",
+        "A_SELECTED_FINANCING_SCORE"
+      ]
+    }
+  ]
+}

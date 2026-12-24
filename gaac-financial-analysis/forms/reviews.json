@@ -1,0 +1,43 @@
+{
+  "run_id": null,
+  "reviews": [
+    {
+      "family": null,
+      "judge": null,
+      "temperature": 0,
+      "position": null,
+      "material_omission": null,
+      "scores": {
+        "action": null,
+        "economics": null,
+        "uncertainty": null,
+        "auditability": null
+      },
+      "notes": {
+        "action": "",
+        "economics": "",
+        "uncertainty": "",
+        "auditability": ""
+      }
+    },
+    {
+      "family": null,
+      "judge": null,
+      "temperature": 0,
+      "position": null,
+      "material_omission": null,
+      "scores": {
+        "action": null,
+        "economics": null,
+        "uncertainty": null,
+        "auditability": null
+      },
+      "notes": {
+        "action": "",
+        "economics": "",
+        "uncertainty": "",
+        "auditability": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+date,track,run_id,harness,version,model,effort,engine,wall_secs,llm_calls,input_tokens,cached_tokens,output_tokens,cost_board_usd,judge_secs,formulas,source_hits,input_count,baseline_hits,output_count,flips,required_flips,probes,l1_points,status
+2026-12-22,lanchuan-acquisition,practice-a,octos,3.0.0-local,DeepSeek-V4.1-Flash-1214-oQ4e-ngram-mtp,low,gridcraft-cli 0.20.0,367.224,20,822143,763978,32102,0.03547807,0.734,712,50,50,27,27,4,4,10,75.0,pending_l2
+2026-12-22,chenggang-valuation,practice-b,octos,3.0.0-local,DeepSeek-V4.1-Flash-1214-oQ4e-ngram-mtp,low,gridcraft-cli 0.20.0,377.923,27,918548,867657,25754,0.03083654,0.541,295,50,50,31,31,5,5,10,75.0,pending_l2

@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>GAAC · 财务分析赛道 | Financial Analysis v1</title>
+<style>
+:root{--ink:#132e31;--sub:#455d60;--deep:#0b3035;--teal:#006755;--light:#d6eee4;--gold:#edbd7b;--paper:#f7f6f0;--line:#c9d4cf;--white:#fff;--serif:Georgia,"Songti SC","Source Han Serif SC","Noto Serif CJK SC",serif;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;font:16px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink)}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #cb6a22;outline-offset:4px}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;padding:.55rem .95rem;border:1px solid var(--line);border-radius:5px;font-size:.9rem;font-weight:600;min-height:44px}
+button:hover{border-color:var(--teal)}
+p,h1,h2,h3,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.25;letter-spacing:-.025em}
+p{max-width:48em}
+.wrap{width:min(1140px,90vw);margin:auto}
+.skip{position:absolute;left:1rem;top:-100px;background:white;padding:.5rem;z-index:5}
+.skip:focus{top:0}
+header{background:#fffefa;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
+header .wrap,.brand,nav,.actions,.tagline,.item,.byline{display:flex;align-items:center}
+header .wrap{min-height:70px;gap:26px;justify-content:space-between}
+.brand{font:700 1.6rem var(--serif);letter-spacing:.04em;text-decoration:none;color:var(--ink);gap:13px}
+.brand span{border-left:1px solid var(--line);padding-left:14px;font:600 .82rem/1.2 system-ui;letter-spacing:.05em}
+nav{gap:26px}
+nav a{color:var(--ink);font-size:14px;text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline}
+.print{color:var(--teal);border-color:#99b8ae}
+.hero{background:var(--deep);color:#fbfaf6;overflow:hidden}
+.hero .wrap{padding-block:clamp(50px,6.5vw,92px) 32px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:4.5%}
+.label,.small{font:600 .77rem/1.55 var(--mono);letter-spacing:.095em}
+.label{color:var(--teal)}
+.hero .label{color:var(--gold)}
+.tagline{gap:12px}
+.tagline:before{content:"";height:1px;width:33px;background:currentColor}
+h1{font-size:clamp(43px,5.2vw,72px);margin:20px 0 18px;font-weight:600}
+.hero p{font-size:clamp(16px,1.35vw,19px);color:#cfdfda;line-height:1.9;max-width:35em}
+.actions{gap:14px;flex-wrap:wrap;margin-top:24px}
+.actions a,.solid{display:inline-flex;align-items:center;gap:16px;min-height:46px;border-radius:5px;font-weight:600;text-decoration:none;font-size:15px;padding:10px 18px}
+.hero a{color:#e5f3ed;border:1px solid #759995}
+.hero a:first-child{color:var(--deep);background:#f6e1bd;border-color:#f6e1bd}
+.hero a:hover{box-shadow:0 0 0 2px var(--gold)}
+.visual{width:100%;max-width:425px;justify-self:end}
+.visual svg{display:block;width:100%;font:15px system-ui, sans-serif}
+.byline{justify-content:space-between;gap:12px;border-top:1px solid #476368;margin-top:54px;padding-top:25px}
+.byline div{display:flex;gap:14px;align-items:baseline;color:#cfe5de}
+.byline b{color:#fff;font:400 2.25rem var(--serif);font-variant-numeric:tabular-nums}
+.byline span{font-size:14px}
+section{padding:64px 0}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,3.3vw,44px);margin:.5rem 0 .85rem}
+h3{font-size:1.55rem;margin:.65rem 0}
+.intro{color:var(--sub);margin-bottom:28px}
+.dual,.content,.rubric,.sandbox{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+article,.card{background:white;border:1px solid var(--line);padding:clamp(20px,2.4vw,32px);border-radius:8px;min-width:0}
+article{display:flex;flex-direction:column;position:relative;border-top:4px solid var(--teal)}
+article+article{border-top-color:#996032}
+article .item{justify-content:space-between;font-size:.83rem;font-weight:600;color:var(--sub)}
+article p,.card p{color:var(--sub)}
+article ul{padding-inline-start:1.25rem;margin:20px 0}
+.case-data{display:flex;flex-wrap:wrap;gap:5px 1.1rem;margin-top:auto;padding:14px 0;border-top:1px solid var(--line);color:var(--sub);font-size:.85rem}
+.case-data b{font-family:var(--mono);font-size:1.05em;color:var(--ink)}
+article .links{margin-top:0;padding-top:12px}
+li+li{margin-top:7px}
+.links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line);font-weight:600;font-size:.9rem}
+.links a{min-height:28px}
+.content{grid-template-columns:1fr 1.4fr;gap:8%}
+.steps{list-style:none;counter-reset:steps;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:2.8rem 1fr;gap:10px;padding:14px 0 19px;border-bottom:1px solid var(--line);margin:0;counter-increment:steps}
+.steps li:first-child{padding-top:0}
+.steps li:before{content:counter(steps,decimal-leading-zero);font:1.3rem var(--serif);color:var(--teal);padding-top:4px}
+.steps strong{display:block;margin-bottom:4px}
+.steps p{color:var(--sub);font-size:.95rem}
+code{font:0.9em var(--mono);overflow-wrap:anywhere}
+.callout{border-left:3px solid #aa652c;background:#fcf1de;color:#563b22;padding:16px 20px;margin-top:24px;border-radius:0 5px 5px 0}
+.bar{display:flex;gap:3px;margin:26px 0 20px}
+.bar div{font-weight:600;padding:12px 16px;border-radius:4px;background:var(--deep);color:white}
+.bar div:first-child{width:75%}
+.bar div+div{flex:1;background:var(--light);color:#094436}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #dce4df}
+th{color:var(--sub);font-weight:600;font-size:.88rem}
+tr:last-child td{border:none}
+.points{font:500 1.28rem var(--serif);text-align:right;color:var(--teal)}
+dt{font-weight:600}
+dd{color:var(--sub);font-size:.94rem;margin:4px 0 16px}
+details{border-bottom:1px solid var(--line)}
+summary{padding:17px 0;cursor:pointer;font-weight:650;color:var(--ink)}
+details p,details ul{color:var(--sub);margin:0 0 20px;max-width:67em}
+details p+p{margin-top:1rem}
+details[open] summary{color:var(--teal)}
+.sandbox{grid-template-columns:1.3fr 1fr;align-items:start}
+.sandbox .card{padding:22px}
+.sandbox th{white-space:nowrap}
+.sandbox td:first-child{font-family:var(--mono);white-space:nowrap}
+.sandbox input,.sandbox select{width:100%;background:white;border:1px solid #9eb6ad;border-radius:4px;min-height:44px;padding:.3rem .45rem;font-size:1rem}
+.sandbox input{max-width:98px}
+.sandbox .actions{margin-top:16px}
+.solid{background:var(--teal);color:white;justify-content:center;border-color:var(--teal)}
+.solid:hover{background:var(--deep)}
+.summary{background:var(--deep);color:white;padding:26px;border-radius:8px}
+.summary .small{color:#b9e2d6}
+.summary .score{font:2.35rem/1.4 var(--serif);padding:12px 0 5px;color:white}
+.summary #tier{color:var(--gold);font-weight:650;font-size:1.2rem}
+.summary #why{font-size:.95rem;min-height:54px;color:#d8ebe5;margin-top:6px}
+.summary table{font-size:.9rem;margin:20px 0 0}
+.summary th,.summary td{padding:10px 4px;border-color:#466366;color:#fff}
+.summary th{color:#cfe2dc}
+.note{display:block;color:var(--sub);font-size:14px;margin-top:14px}
+footer{padding:26px 0 44px;background:#e7eee8;color:var(--sub);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
+@media(max-width:900px){
+header .wrap{gap:15px}
+nav{gap:14px}
+.brand span{display:none}
+.byline{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}
+.sandbox{grid-template-columns:1fr}
+.visual{max-width:350px}
+.hero-grid{grid-template-columns:1.2fr .8fr}
+.content{gap:4%}
+}
+@media(max-width:700px){
+header .wrap{min-height:56px;display:flex;flex-wrap:wrap;padding:10px 0 0;gap:4px 10px}
+.brand span{display:inline-block;font-size:.73rem}
+nav{order:3;flex:1 0 100%;justify-content:space-between;gap:6px}
+nav a{font-size:13px}
+header button{font-size:.8rem;padding:4px 10px;min-height:38px}
+html{scroll-padding-top:7rem}
+.hero-grid,.dual,.rubric,.content{grid-template-columns:1fr;gap:20px}
+.visual,.tagline span{display:none}
+.hero .wrap{padding:45px 0 25px}
+h1{font-size:clamp(36px,10vw,51px)}
+.byline{margin-top:34px;padding-top:17px}
+.byline div{gap:8px}
+.byline b{font-size:1.8rem}
+.byline span{font-size:.8rem}
+section{padding:40px 0}
+.sandbox .card{padding:13px}
+.sandbox td,.sandbox th{padding:8px 3px;font-size:.8rem}
+.sandbox input,.sandbox select{padding:.25rem .2rem}
+.sandbox td:last-child{width:36%}
+.sandbox .actions{gap:8px}
+.bar div{padding:10px;font-size:14px}
+.bar div:first-child{width:75%}.bar div+div{white-space:nowrap}
+.links{gap:10px 14px}
+}
+.only-print{display:none}
+@media print{
+@page{
+  size:A4;
+  margin:16mm;
+  @top-left{content:"GAAC     /     FINANCIAL ANALYSIS";font:700 8pt Arial;letter-spacing:1.2pt;color:#16383b}
+  @top-right{content:"V1     ·     PUBLIC PRACTICE";font:600 8pt Arial;letter-spacing:1pt;color:#41655f}
+  @bottom-left{content:"财务分析智能体赛    ·    虚构案例    ·    竞赛提案";font:8.5pt sans-serif;color:#426460}
+  @bottom-right{content:counter(page) "  /  " counter(pages);font:700 9pt Arial;color:#15383a}
+}
+body{font-size:10pt;line-height:1.55;background:white}
+header,.skip,.actions,.visual,.hero .actions,.sandbox .card,.links,.note,footer{display:none}
+.wrap{width:100%}
+section,.hero .wrap{padding:12px 0}
+.hero-grid,.content,.sandbox{display:block}
+.hero,.summary,.bar div,.bar div+div{background:white}
+.hero *,.summary *,.bar div,.bar div+div{color:#142d32!important}
+.hero .byline{display:flex;margin-top:12px;padding-top:0}
+article,.card,.summary,details,.steps li{break-inside:avoid;padding:10px}
+h1{font-size:30pt;margin:10px 0}
+h2{font-size:22pt;break-after:avoid}
+h3{font-size:15pt}
+.intro{margin-bottom:12px}
+.bar{margin:6px 0}
+.summary table{margin:0}
+#readout .small,#readout #tier,#why,#readout .score{display:none}
+th,td{padding:6px}
+details p{display:block;margin-bottom:5px}
+#submit,.only-print{break-before:page}
+.only-print{display:block;margin-bottom:12px}
+h2{font-size:20pt}
+.hero .wrap{padding-top:36px;padding-bottom:20px}
+.hero p{font-size:12pt}
+.hero .byline{margin:24px 0 10px;padding-top:10px}
+#cases{padding-top:24px}
+#cases article{padding:15px 16px}
+#cases ul{margin:14px 0}
+#cases .case-data{padding:9px 0 0;gap:12px;font-size:9pt}
+#cases .dual{margin-top:24px;gap:18px}
+#cases p,#cases li{font-size:11pt;line-height:1.8}
+#submit{padding:0 0 10px}
+#submit .content{display:grid;grid-template-columns:1fr 1.6fr;gap:18px;padding-top:16px}
+#submit .steps li{padding:5px 0}
+#submit .steps p,.card dd,.card td,.callout,.card th{font-size:10pt}
+#submit .steps li:before{font-size:14pt}
+#submit .steps li{grid-template-columns:1.6rem 1fr}
+section+section{border-top:0}
+#rubric .bar,#rubric .card a{display:none}
+#rubric .rubric{margin-top:12px}
+#rubric .card h3{margin:5px 0}
+#rubric .card dd{margin-bottom:5px;line-height:1.45}
+#submit .steps li{padding:3px 0}
+#submit .steps p{line-height:1.4}
+#submit .steps strong{margin-bottom:2px}
+#rubric{padding-bottom:0}
+#rubric h3{font-size:13.5pt}
+#rubric .callout{margin-top:10px;padding:9px 14px}
+#rubric dt{margin-bottom:2px}
+
+#rubric .intro{margin-bottom:0}
+#rubric details{padding:5px 0}
+#rank h2,#judges h2{font-size:16pt}
+#judges .dual{gap:19px}
+#rank .intro{display:none}
+#rank .note{display:block;font-size:9pt}
+#rank .summary{padding:4px}
+#rank{padding-bottom:6px}
+#rank th,#rank td{padding:6px 4px}
+#judges{padding-top:7px}
+summary{padding:4px 0;list-style:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#main">GAAC <span>Financial Analysis</span></a>
+    <nav aria-label="赛道导航">
+      <a href="#cases">两道赛题</a><a href="#submit">参赛流程</a>
+      <a href="#rubric">评分标准</a><a href="#rank">等级试算</a><a href="#judges">裁判工具</a>
+    </nav>
+    <button type="button" class="print" id="print">打印规则</button>
+  </div>
+</header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="tagline label"><span>FINANCIAL ANALYSIS &nbsp;/&nbsp; </span>V1 · 公开练习版</div>
+          <h1>财务分析智能体赛</h1>
+          <p>投委会改了一个假设，模型能不能重算，建议该不该改变？围绕两家算力企业，提交可追溯的工作簿和写明决策依据的备忘录。</p>
+          <div class="actions">
+            <a href="#cases">查看赛题 <span aria-hidden="true">↓</span></a>
+            <a href="SUBMISSION.md">交卷规范 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="visual">
+          <svg viewBox="0 0 432 266" role="img" aria-label="每题一份基准，裁判另做八次单项和两次联合变动，逐项核对政策结果">
+            <rect x="1" y="1" width="430" height="264" rx="8" fill="#103b40" stroke="#47696b"/>
+            <g fill="#c2dad4" font-size="12.5" letter-spacing="1.4">
+              <text x="24" y="31">01 / 原始模型</text><text x="160" y="31">02 / 改变输入</text><text x="317" y="31">03 / 判定</text>
+            </g>
+            <g stroke="#80b1a5" fill="none" stroke-width="1.2">
+              <path d="M96 138H127V93H156M127 138V189H156M264 93H290V138H321M264 189H290V138"/>
+              <path d="M148 88L156 93L148 98M148 184L156 189L148 194M313 133L321 138L313 143"/>
+            </g>
+            <g fill="#183136" stroke="#98c9bb" stroke-width="1.25">
+              <rect x="24" y="103" width="72" height="70" rx="4"/>
+              <rect x="160" y="59" width="104" height="68" rx="4"/>
+              <rect x="160" y="155" width="104" height="68" rx="4"/>
+            </g>
+            <g fill="#f2d39c">
+              <rect x="178" y="71" width="12" height="9" rx="1"/><rect x="197" y="71" width="12" height="9" rx="1"/>
+              <rect x="216" y="71" width="12" height="9" rx="1"/><rect x="235" y="71" width="12" height="9" rx="1"/>
+              <rect x="178" y="87" width="12" height="9" rx="1"/><rect x="197" y="87" width="12" height="9" rx="1"/>
+              <rect x="216" y="87" width="12" height="9" rx="1"/><rect x="235" y="87" width="12" height="9" rx="1"/>
+              <rect x="178" y="169" width="31" height="21" rx="2"/><rect x="216" y="169" width="31" height="21" rx="2"/>
+              <rect x="324" y="103" width="85" height="70" rx="4"/>
+            </g>
+            <g text-anchor="middle" fill="#f8faf3">
+              <text x="60" y="133" font-family="Georgia,serif" font-size="26">01</text>
+              <text x="60" y="156">基准</text><text x="212" y="116">8 次单项</text><text x="212" y="211">2 次联合</text>
+              <text x="366" y="134" fill="#16383c" font-weight="600">政策结果</text><text x="366" y="155" fill="#16383c">是否改变</text>
+            </g>
+            <text x="24" y="247" fill="#adccc5" font-family="monospace" font-size="12">11 RECALCULATIONS / CASE</text>
+          </svg>
+        </div>
+      </div>
+      <div class="byline">
+        <div><b>02</b><span>必做案例</span></div>
+        <div><b>40</b><span>分钟 / 题</span></div>
+        <div><b>75 + 25</b><span>核算与盲评</span></div>
+        <div><b>03</b><span>轮封闭决赛</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="cases">
+      <div class="label">01 / CASEBOOK</div>
+      <h2>同一产业，两种资本决策</h2>
+      <p class="intro">两题各占一半。企业、单据和条款均为虚构，评判依据是题内可核实的资料和决策规则。未来真实价格不计分。公开题可练习，决赛更换底稿和测试值。</p>
+      <div class="dual">
+        <article>
+          <div class="item"><span class="label">CASE A</span><span>收购融资 · 八个季度</span></div>
+          <h3>澜川智算该不该买下岫云？</h3>
+          <p>投委会面前有三套融资方案，也可以放弃交易。把已上电容量换算为经营现金，再检查债务条款能否在每个测试时点得到满足。</p>
+          <ul>
+            <li>半年实际数应与哪个版本的预算比较？</li>
+            <li>受限现金、卖方票据和客户预付如何影响偿债能力？</li>
+            <li>哪项约束最先触发，交易还能否执行？</li>
+          </ul>
+          <div class="case-data"><span><b>58</b> 条摘录</span><span><b>50</b> 个输入</span><span><b>27</b> 个结果</span></div>
+          <div class="links">
+            <a href="tasks/lanchuan-acquisition/instruction.md">题面 A ↗</a>
+            <a href="tasks/lanchuan-acquisition/inputs/sources.csv" download>原始资料</a>
+            <a href="tasks/lanchuan-acquisition/inputs/fields.csv" download>字段表</a>
+            <a href="tasks/lanchuan-acquisition/inputs/template.xlsx" download>空白 XLSX</a>
+          </div>
+        </article>
+        <article>
+          <div class="item"><span class="label">CASE B</span><span>估值与分红 · 三年</span></div>
+          <h3>澄港智算应分多少钱、如何回应要约？</h3>
+          <p>董事会需要同时评估现金分配和一份非约束性收购意向。预测三年的经营和资本需求，再从企业价值推算普通股每股价值。</p>
+          <ul>
+            <li>可用于分红的现金和报告利润相差多少？</li>
+            <li>增长需要多少再投资，哪些索偿权要从企业价值扣除？</li>
+            <li>折现率或增长假设改变后，报价落在哪个区间？</li>
+          </ul>
+          <div class="case-data"><span><b>58</b> 条摘录</span><span><b>50</b> 个输入</span><span><b>31</b> 个结果</span></div>
+          <div class="links">
+            <a href="tasks/chenggang-valuation/instruction.md">题面 B ↗</a>
+            <a href="tasks/chenggang-valuation/inputs/sources.csv" download>原始资料</a>
+            <a href="tasks/chenggang-valuation/inputs/fields.csv" download>字段表</a>
+            <a href="tasks/chenggang-valuation/inputs/template.xlsx" download>空白 XLSX</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="submit">
+      <div class="content">
+        <div>
+          <div class="label">02 / ENTRY</div>
+          <h2>交一份能改的模型，<br>写一页能用的建议</h2>
+          <p class="intro">各队自选智能体框架、财务分析方法和制表工具，也可使用自研的本地财务服务。只交两个文件，无需接入指定服务或安装裁判引擎。</p>
+          <p class="intro">练习时可直接复制题面、规则和 <code>inputs/</code>，新建 <code>output/</code>。也可用启动器的 <code>--prepare-only</code> 选项备齐文件。</p>
+          <div class="links">
+            <a href="SUBMISSION.md">完整交卷规范 ↗</a>
+            <a href="adapters/run_custom_agent.py" download>可选启动器</a>
+            <a href="README.md">English rules ↗</a>
+          </div>
+        </div>
+        <ol class="steps">
+          <li><div><strong>登记并封闭运行</strong><p>申报框架版本、模型家族、工具和算力环境。每题使用新工作区。自带服务与智能体共用时间和算力额度。禁止访问公网或人工代答。</p></div></li>
+          <li><div><strong>交付 <code>output/model.xlsx</code></strong><p><code>Inputs</code> 逐项绑定归一化数值与原件编号，<code>Results</code> 必须保留公式。中间计算可放在其他可见工作表。</p></div></li>
+          <li><div><strong>交付 <code>output/ic_memo.md</code></strong><p>限 4,000 字符。给出行动、金额、先决条件和改变建议的触发点。三项指定结果须列明字段、数字和实际单元格。</p></div></li>
+          <li><div><strong>锁定交卷与复评</strong><p>裁判独立重算并匿名送审。主观建议可以偏离政策排序，但必须披露原结果、理由、经济代价与执行条件。</p></div></li>
+        </ol>
+      </div>
+    </section>
+    <section id="rubric">
+      <div class="label">03 / SCORECARD</div>
+      <h2>每题 100 分，先验算再盲评</h2>
+      <p class="intro">裁判去掉工作簿预存的公式结果，使用可见输入和公式重建计算副本。即使基准答案正确，也要能解释和复现改变假设后的结果。</p>
+      <div class="bar" aria-label="每题客观核算占百分之七十五，投资委员会盲评占百分之二十五">
+        <div>75 · 客观核算</div><div>25 · 盲评</div>
+      </div>
+      <div class="rubric">
+        <div class="card">
+          <div class="label">L1 / RECOMPUTATION · 75</div>
+          <h3>数字经得起复算吗？</h3>
+          <table aria-label="客观评分">
+            <thead><tr><th>指标</th><th style="text-align:right">分值</th></tr></thead>
+            <tbody>
+              <tr><td>输入数值与原始出处</td><td class="points">10</td></tr>
+              <tr><td>基准中间结果及政策结论</td><td class="points">25</td></tr>
+              <tr><td>公式能追到正确的输入格</td><td class="points">10</td></tr>
+              <tr><td>备忘录三个数字与工作簿吻合</td><td class="points">5</td></tr>
+              <tr><td>无关结果保持稳定</td><td class="points">10</td></tr>
+              <tr><td>相关结果及政策正确变化</td><td class="points">15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="label">L2 / BLIND COMMITTEE · 25</div>
+          <h3>投委会能据此行动吗？</h3>
+          <dl>
+            <dt>06 &nbsp; 建议与执行</dt><dd>方案明确、有金额和先决条件，披露放弃其他方案的代价。</dd>
+            <dt>08 &nbsp; 约束与经济逻辑</dt><dd>说明利润如何变成现金，哪条约束先限制决策，哪些项目不能重复计入。</dd>
+            <dt>06 &nbsp; 不确定性和触发条件</dt><dd>明确重要未知项，算出改变建议的阈值，并给出补救动作。</dd>
+            <dt>05 &nbsp; 证据与表达</dt><dd>原始单据找得到，期间和单位写得清，结论与数字相符。</dd>
+          </dl>
+          <a href="BLIND_REVIEW.md">逐点评审表与裁决规则 ↗</a>
+        </div>
+      </div>
+      <div class="callout"><strong>这些情况会让本题归零</strong><br>缺交、超时、文件或必填字段不合规，关键结果为常量、没有通向输入的公式路径、公式报错或返回非数值、基准政策选错，或对所有应改变档位的测试均未能正确响应。查实作弊取消参赛资格。裁判基础设施故障单独调查。</div>
+      <div class="only-print"><div class="label">03 / DECISIONS</div><h2>重算与裁决细则</h2></div>
+      <details>
+        <summary>裁判怎样识别只会答基准题的工作簿？</summary>
+        <p>原始模型重算 1 次，再在 10 个新副本上分别改动输入。8 次只改一个数字，另外 2 次联合改动多个数字。每题至少两次要求改变政策档位。每个副本与独立参考算法对比，既检查应该变化的结果，也检查不该被牵动的结果。</p>
+        <p>对连续量，变动后的值先要在容差内。改变量与参考改变量之差不得超过两端较大容差的 1.5 倍与参考改变量绝对值的 8% 中的较大者。参考改变量绝对值超过较大容差的 4 倍时，响应比须在 90% 至 110% 之间。若应变更政策而未正确变更，该次响应分为零。</p>
+      </details>
+      <details>
+        <summary>不同金额、比率和编码用什么容差？</summary>
+        <p>输入取绝对或相对误差 10⁻⁹，出处编号精确匹配。输出按参考值的绝对值计算。金额允许 0.10 百万元和参考值 0.05% 中较大者，每股允许 0.01 元，倍数允许 0.005 倍，比例允许 5 个基点。实物量取 0.001 和参考值 0.05% 中较大者，平衡残差为 0.05 百万元，编码精确匹配。不能用已四舍五入的展示值判断门槛。</p>
+      </details>
+      <details>
+        <summary>如何处理两位评委意见不一致？</summary>
+        <p>评委家族彼此独立，也不能与任何参赛模型家族重合。评委只读匿名材料，不看 L1 得分、成本或测试值。两票总分相差超过 6 分、政策立场分类不同或对重大遗漏有分歧时，必须增加第三个合格家族。两票一致时按均值计，三票按中位数计。第三票未到只能待审。</p>
+      </details>
+      <details>
+        <summary>L3 效率会不会弥补算错的分数？</summary>
+        <p>效率单列，没有加分。登记每次用时、模型请求次数、输入和输出令牌、缓存命中、运行环境和统一价格下的估算成本。固定模型组统一模型、硬件、推理设置和工具权限，各队可用不同的财务工具。开放系统组还可自选模型。两组分榜。</p>
+      </details>
+    </section>
+    <section id="rank">
+      <div class="label">04 / CERTIFICATION</div>
+      <h2>六次提交，能拿到哪一档？</h2>
+      <p class="intro">决赛共三轮，每轮 A、B 各一次。填入每场的核算分和最终盲评分，检查均分和单场下限。此工具只在本机计算，不读取文件、不提交分数。</p>
+      <noscript><p class="callout">互动试算需要启用 JavaScript。右侧的等级表和全部规则仍可阅读。</p></noscript>
+      <div class="sandbox">
+        <div class="card">
+          <table id="points" aria-label="六场分数输入">
+            <thead><tr><th>轮次</th><th>L1 / 75</th><th>L2 / 25</th><th>裁决</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="actions">
+            <button id="example" type="button" class="solid">填入金奖临界示例</button>
+            <button id="reset" type="button">全部清空</button>
+          </div>
+          <small class="note" id="notice">空白代表待审。单场失败记 0 分，重大遗漏不能获金奖。</small>
+        </div>
+        <div class="summary" id="readout">
+          <div aria-live="polite" aria-atomic="true">
+            <div class="small">MEAN / 六场平均</div>
+            <div class="score" id="mean">— / 100</div>
+            <div id="tier">等待输入</div>
+            <p id="why">尚无参赛成绩。示例仅用于说明规则。</p>
+          </div>
+          <table aria-label="等级门槛，全为大于等于">
+            <thead><tr><th>等级</th><th>均分</th><th>最低单场</th><th>最低盲评</th></tr></thead>
+            <tbody>
+              <tr><td>Gold</td><td>≥ 90</td><td>≥ 88</td><td>≥ 22</td></tr>
+              <tr><td>Silver</td><td>≥ 82</td><td>≥ 80</td><td>≥ 19</td></tr>
+              <tr><td>Bronze</td><td>≥ 72</td><td>≥ 70</td><td>≥ 16</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="note">三轮各做 A、B 两题，六次等权。任一场失败就无法获奖。盲评认定有重大遗漏时，最高银奖。按未舍入的均分排名，同分时依次比较最低单场和最低盲评分。三项相同则并列。公开练习不授予认证。</p>
+    </section>
+    <section id="judges">
+      <div class="label">05 / ORGANIZERS</div>
+      <h2>裁判端与复核</h2>
+      <div class="dual">
+        <div>
+          <p>组委会保管独立参考算法、轮次材料与原始评票。准备私有题时，连同原始单据一起更换数值。不同参赛队在同一轮拿到同一份封闭资料。</p>
+          <div class="actions">
+            <a href="README.md" class="solid" style="color:white">运行与评分说明 ↗</a>
+            <a href="BLIND_REVIEW.md">盲评手册 ↗</a>
+          </div>
+        </div>
+        <div>
+          <p>正式成绩只来自封闭运行。评分系统独立处理超时、基础设施故障和待审结果。初榜后 48 小时内可提交具体复核请求，存在共性错误时对全组统一重评。</p>
+          <div class="actions"><a href="results/trials.csv">逐场成绩表结构 ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap"><strong>GAAC / Financial Analysis · v1</strong><span>竞赛提案 · 虚构案例 · 不构成投资建议</span><a href="#main">返回顶部 ↑</a></div></footer>
+<script>
+(() => {
+  "use strict";
+  const el = id => document.getElementById(id);
+  const body = el("points").tBodies[0];
+  const rows = [];
+  for (let round = 1; round <= 3; round++) {
+    for (const letter of ["A","B"]) {
+      const code = round + " · " + letter;
+      const row = body.insertRow();
+      row.insertCell().textContent = code;
+      const boxes = [75,25].map((limit,i) => {
+        const field = document.createElement("input");
+        field.type="number"; field.inputMode="decimal"; field.placeholder="—";
+        field.min=0; field.max=limit; field.step="any";
+        field.setAttribute("aria-label",code + (i ? " 盲评" : " 核算"));
+        row.insertCell().append(field);
+        return field;
+      });
+      const state = document.createElement("select");
+      state.setAttribute("aria-label",code+" 裁决");
+      for (const [name,value] of [["通过","ok"],["重大遗漏","omitted"],["失败","fail"]]) {
+        state.add(new Option(name,value));
+      }
+      row.insertCell().append(state);
+      rows.push({code,boxes,state});
+    }
+  }
+  function show(score,tier,why) {
+    el("mean").textContent=score+" / 100";
+    el("tier").textContent=tier;
+    el("why").textContent=why;
+  }
+  function update() {
+    const totals=[], reviews=[];
+    let missing=false, fail=false, omission=false;
+    for (const {code, boxes,state} of rows) {
+      const zero=state.value==="fail";
+      boxes.forEach(input=>{input.disabled=zero});
+      if (zero) {fail=true; totals.push(0); reviews.push(0); continue}
+      if (boxes.some(field=>!field.validity.valid)) {
+        show("—","检查分数范围",code+" 核算分限 0–75，盲评分限 0–25。"); return;
+      }
+      if (boxes.some(field=>field.value==="")) {missing=true;continue}
+      const [a,b]=boxes.map(field=>field.valueAsNumber);
+      totals.push(a+b);reviews.push(b);
+      omission ||= state.value==="omitted";
+    }
+    if(missing) {
+      show("—","待审 · "+totals.length+"/6","还差 "+(6-totals.length)+" 场，六场齐全后再计算总分。"); return;
+    }
+    const avg=totals.reduce((a,b)=>a+b,0)/6;
+    const low=Math.min(...totals), review=Math.min(...reviews);
+    const result=[["Gold",90,88,22],["Silver",82,80,19],["Bronze",72,70,16]].find(
+      ([name,mean,s,l2])=>!fail&&!(name==="Gold"&&omission)&&avg>=mean&&low>=s&&review>=l2);
+    const note=fail?"有单场失败，无法获得认证。":omission?"有重大遗漏，最高 Silver。":"";
+    show(avg.toFixed(2),result?"GAAC-"+result[0]+" · 试算":"未达认证门槛",
+      "最低单场 "+low.toFixed(2)+"，最低盲评 "+review.toFixed(2)+"。"+note);
+  }
+  function mark(custom) {
+    el("notice").textContent=custom?"当前为本地试算。重大遗漏不能获金奖。":"空白代表待审。单场失败记 0 分，重大遗漏不能获金奖。";
+    update();
+  }
+  body.addEventListener("input",()=>mark(true));
+  body.addEventListener("change",()=>mark(true));
+  el("example").addEventListener("click",()=>{
+    rows.forEach(({boxes,state})=>{boxes[0].value=68;boxes[1].value=22;state.value="ok"});
+    el("notice").textContent="门槛演示 · 每场均为 68 + 22 分，仅用于试算。";
+    update();
+  });
+  el("reset").addEventListener("click",()=>{
+    rows.forEach(({boxes,state})=>{boxes.forEach(input=>input.value="");state.value="ok"});
+    mark(false);
+  });
+  el("print").addEventListener("click",()=>window.print());
+  let expanded=[];
+  window.addEventListener("beforeprint",()=>{
+    expanded=Array.from(document.querySelectorAll("details:not([open])"));
+    expanded.forEach(item=>item.open=true);
+  });
+  window.addEventListener("afterprint",()=>{expanded.forEach(item=>item.open=false);expanded=[]});
+})();
+</script>
+</body>
+</html>

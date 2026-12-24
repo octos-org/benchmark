@@ -1,0 +1,82 @@
+﻿sheet,row,key,unit,description
+Inputs,2,shares_m,百万股,2025-12-31 已发行普通股股数（不含少数股东权益对应股数）
+Inputs,3,cash_total_2025,百万元,2025-12-31 货币资金合计（合并口径）
+Inputs,4,restricted_cash_2025,百万元,2025-12-31 受限货币资金（保函保证金）
+Inputs,5,minority_fv,百万元,少数股东权益授权公允价值（估值桥统一扣除额）
+Inputs,6,revenue_2025,百万元,2025 年度合并营业收入（审计）
+Inputs,7,wc_ratio,小数,经营营运资金占年度营业收入比例（2026—2028 年计划假设）
+Inputs,8,tax_rate,小数,企业所得税率（预测期保持不变）
+Inputs,9,debt_a_open,百万元,2025-12-31 第一档债务（银行长期借款 A）本金余额
+Inputs,10,debt_a_rate,小数,第一档债务固定年利率（按期初本金计息）
+Inputs,11,debt_b_open,百万元,2025-12-31 第二档债务（银行长期借款 B）本金余额
+Inputs,12,debt_b_rate,小数,第二档债务固定年利率（按期初本金计息）
+Inputs,13,debt_c_open,百万元,2025-12-31 第三档债务（中期票据 C）本金余额
+Inputs,14,debt_c_rate,小数,第三档债务固定年利率（按期初本金计息）
+Inputs,15,debt_amort_rate,小数,三档债务各自按 2025-12-31 原始本金的年强制摊销比例（每年支付一次，末年为余额）
+Inputs,16,lease_liab_open,百万元,2025-12-31 融资租赁负债余额（已按资本化口径计入负债）
+Inputs,17,lease_rate,小数,融资租赁年利率（按期初租赁负债计息，利息在利润表列支）
+Inputs,18,lease_principal,百万元,融资租赁每年支付本金（2026—2028 年每年相同）
+Inputs,19,cards_open,张,2025-12-31 已上电等效算力卡数
+Inputs,20,cards_add_2026,张,2026-04-01 起计费的新增等效算力卡数（2026Q2 上电）
+Inputs,21,cards_add_2027,张,2027-04-01 起计费的新增等效算力卡数（2027Q2 上电）
+Inputs,22,cards_add_2028,张,2028-04-01 起计费的新增等效算力卡数（2028Q2 上电）
+Inputs,23,hosting_open,兆瓦,2025-12-31 已计费托管 IT 容量
+Inputs,24,hosting_add_2027,兆瓦,2027-04-01 起计费的新增托管容量（2027Q2 交付）
+Inputs,25,utilization,小数,算力服务年利用率（2026—2028 年计划假设，各年相同）
+Inputs,26,compute_price,元/卡/小时,算力服务不含税单价（2026—2028 年合同价，固定）
+Inputs,27,hosting_price,元/千瓦/月,托管服务不含税月单价（2026—2028 年合同价，固定）
+Inputs,28,power_price,元/千瓦时,综合到户电价（含增值税账单口径，2026—2028 年计划）
+Inputs,29,vat_rate,小数,电费账单增值税率
+Inputs,30,card_energy,兆瓦时/卡/小时,单卡每小时综合用电（含制冷及 PUE，1.5 千瓦时/卡/小时）
+Inputs,31,host_energy,兆瓦时/兆瓦/年,托管每兆瓦年综合用电（8760 小时×PUE 1.25）
+Inputs,32,opex_2026,百万元,2026 年人员及其他现金经营费用（不含电力、折旧、利息、租赁付款）
+Inputs,33,opex_growth,小数,人员及其他现金经营费用年增长率（2027、2028 年）
+Inputs,34,capex_2026,百万元,2026 年资本开支总额（含服务器、基础设施与维护性 capex）
+Inputs,35,capex_2027,百万元,2027 年资本开支总额（含服务器、基础设施与维护性 capex）
+Inputs,36,capex_2028,百万元,2028 年资本开支总额（含服务器、基础设施与维护性 capex）
+Inputs,37,dep_open_total,百万元,2025 年末存量资产年折旧额（服务器、基础设施及使用权资产合计，预测期保持）
+Inputs,38,server_life,年,服务器类新增资产折旧年限（直线法，新增当年按半年折旧）
+Inputs,39,infra_life,年,基础设施及维护性新增资产折旧年限（直线法，新增当年按半年折旧）
+Inputs,40,subsidy_2026,百万元,2026 年一次性政府补助（税前，2026 年收到并全额计税，不属于持续经营）
+Inputs,41,mgmt_div_proposal,百万元,管理层分红草案提议的 2026 年普通股分红总额（非董事会批准）
+Inputs,42,rf,小数,估值授权无风险利率
+Inputs,43,erp,小数,估值授权股权风险溢价
+Inputs,44,beta,倍数,估值授权权益贝塔
+Inputs,45,kd_pretax,小数,估值授权税前债务成本
+Inputs,46,target_debt_weight,小数,估值授权目标资本结构中的债务权重（股权权重为 1 减本值）
+Inputs,47,g,小数,估值授权永续增长率
+Inputs,48,roic_t,小数,估值授权终值期新增投入资本回报率（用于再投资约束）
+Inputs,49,offer_ps,元/股,收购意向函报价（非约束性，含尽调与融资条件）
+Inputs,50,payout_cap,小数,普通股年度派息率上限（按调整后净利润计）
+Inputs,51,min_cash,百万元,各年末最低非受限现金余额
+Results,2,B_REVENUE_26,money,2026 年合并营业收入（含算力、托管及托管电费转售，不含税）
+Results,3,B_REVENUE_27,money,2027 年合并营业收入（口径同上）
+Results,4,B_REVENUE_28,money,2028 年合并营业收入（口径同上）
+Results,5,B_EBITDA_26,money,2026 年息税折旧摊销前利润
+Results,6,B_EBIT_28,money,2028 年息税前利润
+Results,7,B_FCFF_26,money,2026 年企业自由现金流（NOPAT+折旧−capex−营运资金增加）
+Results,8,B_FCFF_27,money,2027 年企业自由现金流
+Results,9,B_FCFF_28,money,2028 年企业自由现金流
+Results,10,B_WACC,rate,按授权参数与目标资本结构计算的税后加权平均资本成本
+Results,11,B_TERMINAL_FCFF,money,按再投资约束计算的永续期首年企业自由现金流（2029 年）
+Results,12,B_TV_2028,money,2028 年末终值
+Results,13,B_EV,money,基准情形企业价值（2025-12-31 估值日）
+Results,14,B_EQUITY,money,基准情形普通股股权价值（估值桥后）
+Results,15,B_VALUE_PS,ps,基准情形每股普通股价值（完整精度后按元/股）
+Results,16,B_VALUE_LOW,ps,3×3 敏感性网格每股价值低点
+Results,17,B_VALUE_HIGH,ps,3×3 敏感性网格每股价值高点
+Results,18,B_OFFER_ACTION,code,按敏感性与要约分档规则得到的要约回应编码（0 拒绝，1 继续接触，2 可建议接受）
+Results,19,B_ADJ_NP_26,money,2026 年调整后净利润（报表净利润剔除一次性补助税后额）
+Results,20,B_DIV_EARN_CAP_26,money,2026 年按政策派息率上限及调整后净利润计算的派息上限
+Results,21,B_DIV_CAP_26,money,2026 年按政策可分配现金与派息上限孰低计算的分红上限
+Results,22,B_DIV_CAP_27,money,2027 年实际分红计划下的政策分红上限（已扣除 2026 年建议分红）
+Results,23,B_DIV_CAP_28,money,2028 年实际分红计划下的政策分红上限（已扣除 2026、2027 年派付）
+Results,24,B_DIV_CAP_3Y,money,实际分红计划下 2026—2028 年可执行分红合计（2026 按建议额、2027—2028 按政策上限派付）
+Results,25,B_DIV_RECOMMENDED,money,按政策应批准的 2026 年普通股分红总额（管理层提案与政策上限孰低）
+Results,26,B_DIV_SHORTFALL,money,管理层草案金额超过 2026 年政策上限的削减额（未超过为 0）
+Results,27,B_MIN_DISTRIBUTABLE,money,实际分红计划下 2026—2028 年可分配现金的最低值
+Results,28,B_CASH_END_28,money,无分红对照下 2028 年末非受限现金
+Results,29,B_MIN_CASH_AFTER_DIV_26,money,支付建议 2026 年分红后的 2026 年末非受限现金
+Results,30,B_DIV_CAP_NODIV_3Y,money,无分红对照下 2026—2028 年各年政策上限之和（仅用于对照，不能直接作为可执行分配额）
+Results,31,B_CASH_END_28_AFTER_DIV,money,实际分红计划下 2028 年末非受限现金
+Results,32,B_MIN_CASH_SHORTFALL,money,实际分红计划下 2026—2028 年相对最低现金的最大现金缺口（未不足为 0）
