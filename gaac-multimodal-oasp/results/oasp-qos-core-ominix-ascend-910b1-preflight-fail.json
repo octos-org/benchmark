@@ -1,0 +1,69 @@
+{
+  "benchmark": "gaac-multimodal-oasp-v1",
+  "track": "oasp-qos-core",
+  "timestamp": "2026-12-25T22:03:18Z",
+  "metadata": {
+    "run_id": "ominix-ascend-910b1-preflight-fail",
+    "stack": "OminiX-Ascend (pre-fix harness run)",
+    "stack_rev": "e5e33ff-preflight",
+    "hardware_topology": "8x Ascend 910B1 (64 GiB HBM, DP2/TP4/EP8, 512 GiB L2 RAM)",
+    "model": "DeepSeek-V4.1-Flash-1214 (lossless FP8/MXFP4)",
+    "lossless_weights": true,
+    "coding_agent": "—",
+    "notes": "Verbatim initial preflight run (oasp_qos_abcd.json) showing Hard Gate sensitivity: Test A (9.13x) and Test B (3.41x) passed, but Test C missed DP-pinned affinity (0 cached tokens) and Test D omitted unpin_after + cross-DP restore (unpinned=false, bit_exact=false) -> scored 0.00 FAIL."
+  },
+  "test_a_priority_qos": {
+    "high_ok": 6,
+    "high_total": 6,
+    "low_ok": 16,
+    "low_total": 16,
+    "high_ttft_p50_ms": 712.1,
+    "high_ttft_max_ms": 995.1,
+    "low_ttft_p50_ms": 6500.1,
+    "low_ttft_max_ms": 12862.8,
+    "ttft_protection_ratio": 9.13
+  },
+  "test_b_reprioritize": {
+    "total_ok": 72,
+    "total_requests": 72,
+    "target_count": 6,
+    "updated_true_count": 6,
+    "reprioritize_total_delta": 6,
+    "promoted_ttft_p50_ms": 2513.8,
+    "unpromoted_tail_ttft_p50_ms": 8570.8,
+    "queue_jump_ratio": 3.41,
+    "api_latency_p50_ms": 403.18
+  },
+  "test_c_hbm_pin": {
+    "warm_ok": true,
+    "warm_ms": 773.5,
+    "pinned_tokens": 3840,
+    "dp_idx": 1,
+    "churn_ok": 12,
+    "churn_total": 12,
+    "resume_ok": true,
+    "resume_ttft_ms": 799.5,
+    "prompt_tokens": 4057,
+    "cached_tokens": 0,
+    "cache_retention_ratio": 0.0,
+    "ttft_speedup": 0.97
+  },
+  "test_d_l2_ram_kv": {
+    "warm_ok": true,
+    "warm_ms": 773.5,
+    "tokens": 4096,
+    "src_dp": 0,
+    "dst_dp": 0,
+    "l2_spill_ok": true,
+    "l2_spill_ms": 255.6,
+    "spilled_chunks": 16,
+    "spilled_bytes": 3460954,
+    "unpinned": false,
+    "l2_restore_ok": true,
+    "l2_restore_ms": 179.4,
+    "hydrated_chunks": 16,
+    "hydrated_ttft_ms": 190.4,
+    "ttft_speedup": 4.06,
+    "bit_exact": false
+  }
+}

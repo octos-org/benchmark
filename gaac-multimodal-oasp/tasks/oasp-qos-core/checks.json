@@ -1,0 +1,77 @@
+{
+  "benchmark": "gaac-multimodal-oasp-v1",
+  "track": "oasp-qos-core",
+  "version": "1.0",
+  "hard_gates": {
+    "test_a_high_min_ok_ratio": 1.0,
+    "test_a_low_min_ok_ratio": 1.0,
+    "test_a_min_ttft_protection_ratio": 2.5,
+    "test_a_high_ttft_max_ms": 2000.0,
+    "test_b_total_min_ok_ratio": 1.0,
+    "test_b_min_updated_ratio": 0.8,
+    "test_b_min_queue_jump_ratio": 1.5,
+    "test_c_min_cache_retention_ratio": 0.85,
+    "test_c_min_ttft_speedup": 2.5,
+    "test_d_require_unpinned": true,
+    "test_d_min_hydrated_chunks": 1,
+    "test_d_require_bit_exact": true,
+    "test_d_min_ttft_speedup": 2.5
+  },
+  "scoring": {
+    "priority_queue_isolation": {
+      "max_points": 25.0,
+      "ratio_full_points": 15.0,
+      "ratio_target": 10.0,
+      "ratio_floor": 2.5,
+      "p50_full_points": 6.0,
+      "p50_ideal_ms": 300.0,
+      "p50_ceil_ms": 1800.0,
+      "max_full_points": 4.0,
+      "max_ideal_ms": 600.0,
+      "max_ceil_ms": 2000.0
+    },
+    "live_reprioritize": {
+      "max_points": 25.0,
+      "hit_rate_points": 10.0,
+      "speedup_full_points": 10.0,
+      "speedup_target": 4.0,
+      "speedup_floor": 1.5,
+      "api_latency_points": 5.0,
+      "api_ideal_ms": 100.0,
+      "api_ceil_ms": 1500.0
+    },
+    "hbm_pin_protection": {
+      "max_points": 25.0,
+      "retention_full_points": 15.0,
+      "retention_target": 0.99,
+      "retention_floor": 0.85,
+      "speedup_full_points": 10.0,
+      "speedup_target": 6.0,
+      "speedup_floor": 2.5
+    },
+    "l2_host_ram_spill_restore": {
+      "max_points": 25.0,
+      "bit_exact_points": 10.0,
+      "hydration_integrity_points": 5.0,
+      "transfer_latency_points": 5.0,
+      "spill_ideal_ms": 150.0,
+      "restore_ideal_ms": 150.0,
+      "transfer_ceil_ms": 1000.0,
+      "speedup_full_points": 5.0,
+      "speedup_target": 4.0,
+      "speedup_floor": 2.5
+    }
+  },
+  "tiers": {
+    "gold": {
+      "min_score": 90.0,
+      "require_lossless_weights": true
+    },
+    "silver": {
+      "min_score": 82.0
+    },
+    "bronze": {
+      "min_score": 72.0
+    }
+  }
+}

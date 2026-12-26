@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAAC-Multimodal-OASP v1 — Multimodal Co-Serving, OASP QoS &amp; Soaking Competition Standard</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-alt: #f2f0ea;
+      --ink: #171717;
+      --muted: #57534e;
+      --border: #e5e1d8;
+      --accent: #0f4c81;
+      --accent-soft: #e8f1fa;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --silver: #475569;
+      --silver-bg: #e2e8f0;
+      --bronze: #9a3412;
+      --bronze-bg: #ffedd5;
+      --pass: #166534;
+      --pass-bg: #dcfce7;
+      --fail: #991b1b;
+      --fail-bg: #fee2e2;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Noto Sans SC", "PingFang SC", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: linear-gradient(135deg, #0b132b 0%, #16324f 52%, #0f4c81 100%);
+      color: #fff;
+      padding: 52px 24px 44px;
+      border-bottom: 4px solid #d97706;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.24);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3.8vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    header p.lead {
+      max-width: 900px;
+      font-size: 16px;
+      color: rgba(255,255,255,0.88);
+      margin: 0 0 22px;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .kpi {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi .num { font-size: 22px; font-weight: 700; display: block; }
+    .kpi .lbl { font-size: 12.5px; color: rgba(255,255,255,0.80); }
+    nav.toc {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav.toc .wrap {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    nav.toc a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+    nav.toc a:hover { color: var(--accent); }
+    main { padding: 36px 0 72px; }
+    section { margin-bottom: 48px; }
+    h2 {
+      font-size: 23px;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .step {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    h3 { font-size: 18px; margin: 18px 0 10px; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .card.highlight { border-left: 4px solid var(--accent); }
+    .card.teal { border-left: 4px solid var(--teal); }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--mono);
+    }
+    .pill.gold { background: var(--gold-bg); color: var(--gold); }
+    .pill.silver { background: var(--silver-bg); color: var(--silver); }
+    .pill.bronze { background: var(--bronze-bg); color: var(--bronze); }
+    .pill.pass { background: var(--pass-bg); color: var(--pass); }
+    .pill.fail { background: var(--fail-bg); color: var(--fail); }
+    .pill.blue { background: var(--accent-soft); color: var(--accent); }
+    .pill.teal { background: var(--teal-soft); color: var(--teal); }
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); font-weight: 600; color: var(--ink); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .hidden { display: none; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .field {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .field input[type="number"], .field select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      background: #fff;
+    }
+    .calc-out {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      background: #0b132b;
+      color: #fff;
+      margin-top: 14px;
+    }
+    .calc-out .big { font-size: 28px; font-weight: 700; font-family: var(--mono); }
+    .trap-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .trap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid #b45309;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+    .trap strong { display: block; margin-bottom: 4px; color: var(--ink); }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    code { font-family: var(--mono); font-size: 0.92em; }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">GAAC Contest Topic · octos-org/benchmark · Engine &amp; Agent Agnostic</span>
+    <h1>GAAC-Multimodal-OASP v1</h1>
+    <p class="lead">
+      面向参赛推理引擎与 Coding Agent 的<strong>全 5 模型多模态共存、OASP 动态 QoS 调度、Host RAM L2 KV 无损回灌与并发 Agent 抗压长稳（Soaking）</strong>标准赛题。零厂商绑定、零主观漂移、100% 确定性机评。
+    </p>
+    <div class="kpi-row">
+      <div class="kpi"><span class="num">2 大赛项 · 5 类模型</span><span class="lbl">Track A OASP QoS 核心 + Track B 180s 全 5 模型 Soaking</span></div>
+      <div class="kpi"><span class="num">100% 确定性机评</span><span class="lbl">硬门禁（0 OOM / 0 报错 / 字节级无损 / 真实单测）+ 0–100 细则</span></div>
+      <div class="kpi"><span class="num">88.45 / 88.05</span><span class="lbl">首批 Ascend 910B1 实机基线（GAAC-Silver，Gold 90+ 未饱和）</span></div>
+      <div class="kpi"><span class="num">371 次 + 7/7 Agent</span><span class="lbl">双 910B1 180s 零报错实测（octos 2.1.0 C=1 &amp; C=4 100% PASS）</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#protocol">01 赛制与中立协议</a>
+    <a href="#architecture">02 拓扑与内存分层</a>
+    <a href="#tracks">03 双赛项细则</a>
+    <a href="#rubric">04 硬门禁与认证等级</a>
+    <a href="#simulator">05 交互式评分试算</a>
+    <a href="#baselines">06 910B1 实机基线</a>
+    <a href="#traps">07 防作弊与压测排雷</a>
+    <a href="#quickstart">08 一键复现命令</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 01 Protocol -->
+  <section id="protocol">
+    <h2><span class="step">01</span> 赛制定位与全栈中立原则</h2>
+    <div class="card-grid">
+      <div class="card highlight">
+        <span class="pill blue">推理引擎 &amp; 硬件中立</span>
+        <h3>任意引擎、任意 NPU/GPU 均可参赛</h3>
+        <p>
+          支持 OminiX-Ascend、vLLM、SGLang、TensorRT-LLM、MindIE、llama.cpp 或自研 Rust/C++/Python 引擎，支持 Ascend 910B1/910B2、NVIDIA H100/H200/B200、AMD MI300X 等任意集群。只需暴露标准 OpenAI + OASP QoS + TTS/ASR/视觉接口，并如实声明硬件拓扑与权重精度分部（<code>lossless_frontier_llm</code> vs <code>quantized_llm</code>）。
+        </p>
+      </div>
+      <div class="card teal">
+        <span class="pill teal">Coding Agent 编排中立</span>
+        <h3>统一适配器接入任意 Agent</h3>
+        <p>
+          Track B 在 180 秒全 5 模型高载压测期间，通过统一适配器并发拉起 <strong>Wave 1（C=1, 3 题）+ Wave 2（C=4, 4 路并发）</strong>真实 Python 代码修复任务，并以独立 <code>assert</code> 单测判定成败。内置 <code>octos</code>、Claude Code、Codex 与通用 <code>run_custom_agent.sh</code> 适配器。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Architecture Diagram -->
+  <section id="architecture">
+    <h2><span class="step">02</span> 双机 16 卡全 5 模型共存与 OASP 3 层 KV 架构（实测拓扑）</h2>
+    <p>
+      单机 8×910B1（每卡 64 GiB HBM）实测证实：满血无损 DS4F（<code>51.3–52.4 GiB/卡</code>）可与常驻 TTS（<code>5.4 GiB</code>）+ 常驻 ASR（<code>7.4 GiB</code>）同机稳定共存，但叠加 <code>Qwen-Image-2.1</code>（<code>9.7 GiB</code> TE+VAE）与 <code>MiniMax-H3 33B</code> 会触发物理 OOM（<code>207001</code>）。双 910B1（16 卡）解耦部署后，视觉/语音节点峰值显存仅 <code>21.3–28.7 GiB / 64 GiB</code>（保留 <strong>56.2% 显存裕量</strong>），实现全 5 模型 + 512 GiB 宿主机 RAM L2 KV 零抖动共存。
+    </p>
+    <div class="diagram-box">
+      <svg viewBox="0 0 1100 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-node 5-model multimodal OASP architecture">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="1100" height="320" rx="12" fill="#fbfaf7"/>
+
+        <!-- Left: Clients & Judge -->
+        <rect x="20" y="24" width="230" height="272" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="20" y="24" width="230" height="34" rx="10" fill="#0b132b"/>
+        <text x="135" y="46" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">GAAC Judge &amp; Workloads</text>
+
+        <rect x="36" y="72" width="198" height="46" rx="7" fill="#e8f1fa" stroke="#0f4c81"/>
+        <text x="135" y="92" text-anchor="middle" fill="#0f4c81" font-size="12" font-weight="700">Interactive Voice (prio=240)</text>
+        <text x="135" y="109" text-anchor="middle" fill="#475569" font-size="11">TTS -&gt; ASR -&gt; Hi-Prio LLM</text>
+
+        <rect x="36" y="130" width="198" height="46" rx="7" fill="#fef3c7" stroke="#b45309"/>
+        <text x="135" y="150" text-anchor="middle" fill="#92400e" font-size="12" font-weight="700">Batch Flood (prio=10 / 15)</text>
+        <text x="135" y="167" text-anchor="middle" fill="#78350f" font-size="11">3x Long-Context + Reprioritize</text>
+
+        <rect x="36" y="188" width="198" height="46" rx="7" fill="#dcfce7" stroke="#166534"/>
+        <text x="135" y="208" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">Coding Agents (C=1 &amp; C=4)</text>
+        <text x="135" y="225" text-anchor="middle" fill="#14532d" font-size="11">octos / Claude / Codex / Custom</text>
+
+        <rect x="36" y="246" width="198" height="36" rx="7" fill="#f1f5f9" stroke="#64748b"/>
+        <text x="135" y="269" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="600">L2 Spill / Cross-DP Verify Probe</text>
+
+        <!-- Center: Node 1 Frontier LLM + OASP + L2 RAM -->
+        <rect x="295" y="24" width="380" height="272" rx="10" fill="#ffffff" stroke="#0f4c81" stroke-width="1.8"/>
+        <rect x="295" y="24" width="380" height="34" rx="10" fill="#0f4c81"/>
+        <text x="485" y="46" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Node 1 (8x910B1) · Lossless Frontier LLM + OASP</text>
+
+        <rect x="313" y="72" width="344" height="58" rx="8" fill="#e8f1fa" stroke="#93c5fd"/>
+        <text x="485" y="94" text-anchor="middle" fill="#0f4c81" font-size="12.5" font-weight="700">OASP Scheduler &amp; Control Plane (:8000)</text>
+        <text x="485" y="114" text-anchor="middle" fill="#334155" font-size="11">Priority Queue (9.13x) · /reprioritize (3.41x) · /warm /pin</text>
+
+        <rect x="313" y="142" width="166" height="66" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="396" y="164" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">DP 0 (NPUs 0–3)</text>
+        <text x="396" y="182" text-anchor="middle" fill="#475569" font-size="11">Lossless DS4F 131K</text>
+        <text x="396" y="198" text-anchor="middle" fill="#0f766e" font-size="11">HBM Pin (96.4% Hit)</text>
+
+        <rect x="491" y="142" width="166" height="66" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="574" y="164" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">DP 1 (NPUs 4–7)</text>
+        <text x="574" y="182" text-anchor="middle" fill="#475569" font-size="11">Lossless DS4F 131K</text>
+        <text x="574" y="198" text-anchor="middle" fill="#0f766e" font-size="11">Cross-DP Hydrate OK</text>
+
+        <rect x="313" y="220" width="344" height="62" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+        <text x="485" y="242" text-anchor="middle" fill="#0f766e" font-size="12.5" font-weight="700">512 GiB Host RAM Tier-2 KV Store (LMKDN)</text>
+        <text x="485" y="262" text-anchor="middle" fill="#115e59" font-size="11">Spill 331.6ms (unpin=true) &lt;-&gt; Restore 236.9ms (Bit-Exact)</text>
+
+        <!-- Right: Node 2 Multimodal Voice + Visual -->
+        <rect x="718" y="24" width="362" height="272" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+        <rect x="718" y="24" width="362" height="34" rx="10" fill="#0f766e"/>
+        <text x="899" y="46" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Node 2 (8x910B1) · 4 Multimodal Engines</text>
+
+        <rect x="736" y="72" width="158" height="66" rx="8" fill="#f0fdfa" stroke="#0f766e"/>
+        <text x="815" y="94" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="700">Resident TTS (:8001)</text>
+        <text x="815" y="112" text-anchor="middle" fill="#334155" font-size="11">NPU 2 · 5.4 GiB HBM</text>
+        <text x="815" y="128" text-anchor="middle" fill="#166534" font-size="11">34/34 OK · p50 3.29s</text>
+
+        <rect x="904" y="72" width="158" height="66" rx="8" fill="#f0fdfa" stroke="#0f766e"/>
+        <text x="983" y="94" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="700">Resident ASR (:8002)</text>
+        <text x="983" y="112" text-anchor="middle" fill="#334155" font-size="11">NPU 3 · 7.4 GiB HBM</text>
+        <text x="983" y="128" text-anchor="middle" fill="#166534" font-size="11">34/34 · 46.3ms (&gt;80x)</text>
+
+        <rect x="736" y="150" width="326" height="58" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+        <text x="899" y="172" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="700">Qwen-Image-2.1-Turbo (8-NPU SP=8, 1024x1024)</text>
+        <text x="899" y="192" text-anchor="middle" fill="#334155" font-size="11">3/3 OK · 43.4–44.2s cold proc (1.56s steady)</text>
+
+        <rect x="736" y="220" width="326" height="62" rx="8" fill="#fdf4ff" stroke="#a21caf"/>
+        <text x="899" y="242" text-anchor="middle" fill="#86198f" font-size="12" font-weight="700">MiniMax-H3 33B Video DiT (8-NPU SP=8, 50L)</text>
+        <text x="899" y="262" text-anchor="middle" fill="#334155" font-size="11">2/2 OK · Peak Node HBM 21.3–28.7 / 64 GiB (56% Free)</text>
+
+        <!-- Arrows -->
+        <line x1="250" y1="100" x2="292" y2="100" stroke="#0f4c81" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="250" y1="210" x2="292" y2="210" stroke="#0f4c81" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="675" y1="105" x2="715" y2="105" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 03 Tracks -->
+  <section id="tracks">
+    <h2><span class="step">03</span> 双赛项任务规范（Track A &amp; Track B）</h2>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTrack('a', this)">Track A · oasp-qos-core（OASP 调度与分层 KV 核心）</button>
+      <button class="tab-btn" onclick="showTrack('b', this)">Track B · multimodal-5model-soak（180s 全 5 模型 + 并发 Agent）</button>
+    </div>
+
+    <div id="track-a" class="card highlight">
+      <span class="pill blue">Track A · 4 项确定性控制面与内存分层压测</span>
+      <h3><code>tasks/oasp-qos-core/</code></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>测试项</th><th>标准负载</th><th>硬门禁红线</th><th class="num">满分权重</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Test A · 动态优先级隔离</strong></td>
+              <td>16 路 <code>priority=10</code> 长上下文洪峰 + 6 路 <code>priority=240</code> 交互语音插队</td>
+              <td><code>22/22</code> HTTP 200；TTFT 保护比 <code>≥ 2.5×</code>；高优 <code>max ≤ 2,000 ms</code></td>
+              <td class="num"><strong>25</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Test B · 在途动态调优</strong></td>
+              <td>72 路并发打满等待队列，调用 <code>POST /v1/oasp/reprioritize</code> 提升队尾 6 个任务至 <code>250</code></td>
+              <td><code>72/72</code> HTTP 200；<code>updated=true ≥ 80%</code>；<code>reprioritize_total</code> 递增；提速 <code>≥ 1.5×</code></td>
+              <td class="num"><strong>25</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Test C · HBM KV Pin 抗驱逐</strong></td>
+              <td><code>warm+pin ≥ 2,048</code> tokens → <code>≥ 10×</code> 顺序超容长文本冲刷 HBM</td>
+              <td>恢复轮 KV 缓存命中 <code>≥ 85%</code>；恢复 TTFT 提速 <code>≥ 2.5×</code></td>
+              <td class="num"><strong>25</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Test D · Host RAM L2 溢出/无损回灌</strong></td>
+              <td><code>≥ 3,072</code> tokens <code>l2_spill(unpin=true)</code> → 跨 DP / 洁净副本 <code>l2_restore</code> → 贪婪续写</td>
+              <td><code>unpinned=true</code>；<code>hydrated_chunks ≥ 1</code>；<strong><code>bit_exact=true</code></strong>；提速 <code>≥ 2.5×</code></td>
+              <td class="num"><strong>25</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="track-b" class="card teal hidden">
+      <span class="pill teal">Track B · ≥180s 全 5 模型并行抗压 + 7 项并发 Coding Agent</span>
+      <h3><code>tasks/multimodal-5model-soak/</code></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>并发工作流</th><th>持续负载要求</th><th>硬门禁红线</th><th class="num">满分权重</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>全链路可靠性与吞吐</strong></td>
+              <td><code>≥ 180 s</code> 内 5 类模型同步运行（高/低优 LLM + TTS + ASR + Image + Video DiT）</td>
+              <td><strong><code>0</code> 错误、<code>0</code> OOM</strong>；全 5 类模型均有有效完成数</td>
+              <td class="num"><strong>25</strong></td>
+            </tr>
+            <tr>
+              <td><strong>交互式语音闭环 SLA</strong></td>
+              <td>连续 <code>TTS -&gt; ASR -&gt; priority=240 LLM</code>，叠加 3 路 <code>priority=15</code> 长上下文批处理</td>
+              <td>高优 LLM <code>p50 &lt; 低优 p50</code> 且 <code>p95 ≤ 600 ms</code>；ASR <code>p95 ≤ 150 ms</code></td>
+              <td class="num"><strong>25</strong></td>
+            </tr>
+            <tr>
+              <td><strong>高分辨率图像 + 视频 DiT 共存</strong></td>
+              <td><code>≥1024×1024</code> 生图模型与视频 DiT 交替/并行推理，不与常驻语音产生 HCCL/HBM 冲突</td>
+              <td>Image <code>≥ 2</code> 次、Video DiT <code>≥ 1</code> 次零报错完成（4+3 满分奖励常驻视觉服务）</td>
+              <td class="num"><strong>20</strong></td>
+            </tr>
+            <tr>
+              <td><strong>压测期并发 Coding Agent</strong></td>
+              <td>Wave 1（<code>C=1</code>, 3 题）+ Wave 2（<code>C=4</code>, 4 路并发）真实 Python 修复 + 独立 <code>assert</code></td>
+              <td>独立单测通过率 <code>≥ 85%</code>（<code>≥ 6/7</code>；Gold 须 <code>7/7</code>）</td>
+              <td class="num"><strong>20</strong></td>
+            </tr>
+            <tr>
+              <td><strong>重载 L2 KV 校验 &amp; 显存安全裕量</strong></td>
+              <td>压测期间穿插 Host RAM L2 跨副本回灌核验，并持续轮询 <code>npu-smi / nvidia-smi</code></td>
+              <td>重载 <code>bit_exact=true</code>（5 分）+ 显存安全空闲率 <code>≥ 15%</code>（5 分）</td>
+              <td class="num"><strong>10</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Tiers -->
+  <section id="rubric">
+    <h2><span class="step">04</span> GAAC 认证等级与分部规则</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>认证等级</th>
+            <th>Hard Gates</th>
+            <th class="num">综合得分</th>
+            <th>无损前沿 LLM 权重</th>
+            <th>Track B Agent 通过率</th>
+            <th>L2 字节级无损</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pill gold">GAAC-Gold</span> 旗舰生产级</td>
+            <td><span class="pill pass">ALL PASS</span></td>
+            <td class="num"><strong>≥ 90.0</strong></td>
+            <td>必须 <code>lossless_frontier_llm</code></td>
+            <td><strong>7/7 (100%)</strong></td>
+            <td>必须 <code>bit_exact=true</code></td>
+          </tr>
+          <tr>
+            <td><span class="pill silver">GAAC-Silver</span> 生产可用</td>
+            <td><span class="pill pass">ALL PASS</span></td>
+            <td class="num">≥ 82.0</td>
+            <td>如实声明分部</td>
+            <td>≥ 6/7 (≥ 85%)</td>
+            <td>Track A 必过</td>
+          </tr>
+          <tr>
+            <td><span class="pill bronze">GAAC-Bronze</span> 功能达标</td>
+            <td><span class="pill pass">ALL PASS</span></td>
+            <td class="num">≥ 72.0</td>
+            <td>如实声明分部</td>
+            <td>≥ 6/7 (≥ 85%)</td>
+            <td>Track A 必过</td>
+          </tr>
+          <tr>
+            <td><span class="pill fail">FAIL</span> 不合格</td>
+            <td>任一 Fail 或低于 Bronze</td>
+            <td class="num">0.00 / &lt; 72</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 05 Interactive Score Simulator -->
+  <section id="simulator">
+    <h2><span class="step">05</span> 交互式 Track B 评分与认证试算器（与 <code>score_objective.py</code> 同源公式）</h2>
+    <div class="card">
+      <p style="margin-top:0">调整以下实测参数（默认载入双 910B1 实机基线 <strong>88.05 / GAAC-Silver</strong>），实时查看迈向 <strong>GAAC-Gold (≥ 90.0)</strong> 的关键优化杠杆：</p>
+      <div class="calc-grid">
+        <div class="field"><label>180s 多模态总完成数 (目标 420)</label><input id="c_tot" type="number" value="371" min="0" oninput="recalc()" /></div>
+        <div class="field"><label>总报错 / OOM 次数 (须为 0)</label><input id="c_err" type="number" value="0" min="0" oninput="recalc()" /></div>
+        <div class="field"><label>高优 LLM TTFT p50 / p95 (ms)</label><input id="c_hip50" type="number" value="221" step="1" oninput="recalc()" /></div>
+        <div class="field"><label>高优 LLM TTFT p95 (ms, 门禁 ≤600)</label><input id="c_hip95" type="number" value="437.2" step="1" oninput="recalc()" /></div>
+        <div class="field"><label>常驻 ASR p50 / p95 (ms)</label><input id="c_asrp50" type="number" value="46.3" step="0.5" oninput="recalc()" /></div>
+        <div class="field"><label>常驻 TTS p50 (ms, 理想 ≤1000)</label><input id="c_ttsp50" type="number" value="3292.4" step="50" oninput="recalc()" /></div>
+        <div class="field"><label>180s 生图 / 视频 DiT 完成数</label>
+          <div style="display:flex;gap:6px">
+            <input id="c_img" type="number" value="3" min="0" oninput="recalc()" title="Image completions" />
+            <input id="c_vid" type="number" value="2" min="0" oninput="recalc()" title="Video DiT completions" />
+          </div>
+        </div>
+        <div class="field"><label>Coding Agent 通过数 (满分 7) / C=4 耗时(s)</label>
+          <div style="display:flex;gap:6px">
+            <input id="c_ag" type="number" value="7" min="0" max="7" oninput="recalc()" />
+            <input id="c_c4" type="number" value="30.31" step="1" oninput="recalc()" />
+          </div>
+        </div>
+      </div>
+      <div class="calc-out">
+        <div>
+          <div style="font-size:12px;opacity:0.78">PREDICTED TRACK B SCORE</div>
+          <div class="big" id="out_score">88.05 / 100</div>
+        </div>
+        <div id="out_breakdown" style="font-family:var(--mono);font-size:12.5px;opacity:0.92"></div>
+        <div><span class="pill silver" id="out_tier" style="font-size:15px;padding:6px 14px">GAAC-Silver</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Verified Baselines -->
+  <section id="baselines">
+    <h2><span class="step">06</span> 首批 Ascend 910B1 实机验证基线（<code>results/trials.csv</code>）</h2>
+    <p>
+      以下全部 4 条基线均由真实华为昇腾 910B1 Atlas 800T A2（<code>OminiX-Ascend@e5e33ff</code> + <code>octos 2.1.0</code>）于 <code>2026-12-25</code> 实机测得，并由 <code>eval/score_objective.py</code> 对原始存档 JSON 自动算分。包含 2 条真实 <code>FAIL</code> 边界/修复前样本以验证硬门禁有效性。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Track</th>
+            <th>Run ID</th>
+            <th>硬件拓扑</th>
+            <th>Coding Agent</th>
+            <th>Hard Gates</th>
+            <th class="num">得分</th>
+            <th>认证</th>
+            <th>核心实测数据</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>oasp-qos-core</code></td>
+            <td><strong><code>ominix-ascend-910b1-dp2-v1</code></strong></td>
+            <td>8×910B1 (64G, DP2/TP4/EP8, 512G L2)</td>
+            <td>—</td>
+            <td><span class="pill pass">PASS</span></td>
+            <td class="num"><strong>88.45</strong></td>
+            <td><span class="pill silver">GAAC-Silver</span></td>
+            <td>优先级 <strong>9.13×</strong> (712 vs 6500ms)；在途调优 <strong>3.41×</strong> (6/6)；Pin 抗驱逐 <strong>96.4%</strong> (5.01×)；跨 DP L2 回灌 <strong>bit_exact=True</strong> (2.99×)</td>
+          </tr>
+          <tr>
+            <td><code>oasp-qos-core</code></td>
+            <td><code>ominix-ascend-910b1-preflight-fail</code></td>
+            <td>8×910B1 (修复前原始脚本)</td>
+            <td>—</td>
+            <td><span class="pill fail">FAIL</span></td>
+            <td class="num">0.00 <small>(60.0)</small></td>
+            <td><span class="pill fail">FAIL</span></td>
+            <td>Test A/B 通过，但 Test C 跨 DP 命中 0%、Test D <code>unpinned=false</code> &amp; <code>bit_exact=false</code> 被硬门禁当场拦截</td>
+          </tr>
+          <tr>
+            <td><code>multimodal-5model-soak</code></td>
+            <td><strong><code>ominix-ascend-dual-910b1-octos210-v1</code></strong></td>
+            <td><strong>2×8×910B1 (16×64G, 512G L2)</strong></td>
+            <td><code>octos 2.1.0</code></td>
+            <td><span class="pill pass">PASS</span></td>
+            <td class="num"><strong>88.05</strong></td>
+            <td><span class="pill silver">GAAC-Silver</span></td>
+            <td><strong>371/371 零报错 (0 OOM)</strong>；Hi-LLM 221ms / ASR 46.3ms / TTS 3.29s；Image 3/3 + H3 2/2；<code>octos</code> <strong>7/7</strong> (C=4 30.3s)；重载 L2 <code>bit_exact=True</code>；空闲 HBM <strong>56.2%</strong></td>
+          </tr>
+          <tr>
+            <td><code>multimodal-5model-soak</code></td>
+            <td><code>ominix-ascend-single-910b1-oom-fail</code></td>
+            <td>1×8×910B1 (单机 64G 边界摸底)</td>
+            <td>—</td>
+            <td><span class="pill fail">FAIL</span></td>
+            <td class="num">0.00 <small>(11.8)</small></td>
+            <td><span class="pill fail">FAIL</span></td>
+            <td>无损 DS4F (51.3–52.4G) + TTS (5.4G) + ASR (7.4G) 稳定共存，但叠加 Image-2.1 与 H3 33B 触发 <code>ACL 207001 OOM</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 07 Traps -->
+  <section id="traps">
+    <h2><span class="step">07</span> 防作弊与压测中真实踩过的生产陷阱</h2>
+    <div class="trap-list">
+      <div class="trap"><strong>1. 多线程 HTTP 服务未绑定设备上下文（ACL 361001）</strong>C/C++ 推理动态库被多线程 HTTP 框架调用时，新工作线程默认无 Ascend 上下文导致崩溃。已在 <code>qwen_tts_api.cpp</code> / <code>qwen_asr_api.cpp</code> 入口补齐线程本地 <code>aclrtSetDevice()</code>。</div>
+      <div class="trap"><strong>2. 假 L2 Spill（未释放 HBM 造成虚高命中率）</strong>若 <code>l2_spill</code> 仅拷贝到宿主机内存但未 unpin HBM，后续测试测到的其实是热 HBM 而非 L2 回灌。硬门禁强制校验 <code>unpinned=true</code> 且跨副本水合 <code>hydrated_chunks ≥ 1</code>。</div>
+      <div class="trap"><strong>3. 有损低比特量化冒充“单机全 5 模型共存”</strong>将主干 LLM 压成有损 2/3-bit 虽能挤进单机 64 GiB 显存，却会伤及多轮 Coding Agent 精度。赛制强制区分 <code>lossless_frontier_llm</code> 分部，<code>GAAC-Gold</code> 要求无损主干 + 7/7 真实单测全过。</div>
+      <div class="trap"><strong>4. 同机多 8 卡 HCCL 端口 16666 建链冲突</strong>多个 8 卡进程共享同一组 NPU 时易在默认 HCCL RoCE 端口撞车；而单占视觉节点时擅自修改 NPU 端口范围又会触发驱动超时。双机解耦即可 0 冲突满速运行。</div>
+      <div class="trap"><strong>5. 冷启 CLI 进程拖慢视觉吞吐（Gold 冲刺空间）</strong>本轮基线中 <code>Qwen-Image-2.1</code>（稳态 <code>1.56 s</code>）与 <code>MiniMax-H3</code>（稳态 <code>4.34 s</code>）因冷启重读权重各耗时 <code>38–44 s</code>；升级为常驻视觉服务进程即可直接突破 <strong>GAAC-Gold (≥ 90.0)</strong>。</div>
+      <div class="trap"><strong>6. 高并发下忽略贪婪一致性（静默 KV 漂移）</strong>Host RAM 序列化/反序列化若丢精度或错位 RoPE，API 仍返回 200 流畅文本。硬门禁在 <code>temperature=0.0</code> 下强制要求恢复后续写 <strong>100% 字节级一致（<code>bit_exact=true</code>）</strong>。</div>
+    </div>
+  </section>
+
+  <!-- 08 Quickstart -->
+  <section id="quickstart">
+    <h2><span class="step">08</span> 一键运行与复现评分命令</h2>
+    <pre><code># 1. 运行 Track A（OASP QoS 4 项核心）并自动评分
+python3 gaac-multimodal-oasp/eval/run_oasp_soak.py \
+  --track oasp-qos-core \
+  --llm-url http://127.0.0.1:8000 --model dsv41 \
+  --out /tmp/gaac-oasp-a.json
+
+python3 gaac-multimodal-oasp/eval/score_objective.py \
+  --report /tmp/gaac-oasp-a.json \
+  --checks gaac-multimodal-oasp/tasks/oasp-qos-core/checks.json
+
+# 2. 运行 Track B（180s 全 5 模型 Soaking + 并发 Coding Agent，任意适配器可替换）
+python3 gaac-multimodal-oasp/eval/run_oasp_soak.py \
+  --track multimodal-5model-soak \
+  --llm-url http://100.120.2.65:8000 \
+  --tts-url http://127.0.0.1:8001/tts \
+  --asr-url http://127.0.0.1:8002/asr \
+  --model dsv41 \
+  --image-cmd '/path/to/qwen_image21 --width 1024 --height 1024 --steps 8 --sp 8 --seed {idx} --out /tmp/soak_img.png' \
+  --video-dit-cmd '/path/to/h3_dit_bench' \
+  --agent-adapter gaac-multimodal-oasp/adapters/run_octos_next.sh \
+  --soak-sec 180 --hbm-probe npu-smi \
+  --out /tmp/gaac-oasp-b.json
+
+python3 gaac-multimodal-oasp/eval/score_objective.py \
+  --report /tmp/gaac-oasp-b.json \
+  --checks gaac-multimodal-oasp/tasks/multimodal-5model-soak/checks.json
+
+# 3. 从 results/*.json 重建 trials.csv 并输出排行榜
+python3 gaac-multimodal-oasp/eval/summarize.py --rebuild-csv</code></pre>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    GAAC-Multimodal-OASP v1 · Part of <strong>octos-org/benchmark</strong> · Engine-Agnostic &amp; Agent-Agnostic Multimodal Co-Serving + OASP QoS Soaking Standard
+  </div>
+</footer>
+
+<script>
+  function showTrack(id, btn) {
+    document.getElementById('track-a').classList.toggle('hidden', id !== 'a');
+    document.getElementById('track-b').classList.toggle('hidden', id !== 'b');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+  function lowerBetter(v, ideal, ceil, maxPts) {
+    if (v <= ideal) return maxPts;
+    if (v >= ceil) return v <= ceil ? +(maxPts * 0.2).toFixed(2) : 0;
+    return +(maxPts * (0.2 + 0.8 * clamp01((ceil - v) / (ceil - ideal)))).toFixed(2);
+  }
+  function recalc() {
+    const tot = +document.getElementById('c_tot').value || 0;
+    const err = +document.getElementById('c_err').value || 0;
+    const hip50 = +document.getElementById('c_hip50').value || 9999;
+    const hip95 = +document.getElementById('c_hip95').value || 9999;
+    const asrp50 = +document.getElementById('c_asrp50').value || 9999;
+    const ttsp50 = +document.getElementById('c_ttsp50').value || 9999;
+    const img = +document.getElementById('c_img').value || 0;
+    const vid = +document.getElementById('c_vid').value || 0;
+    const ag = +document.getElementById('c_ag').value || 0;
+    const c4 = +document.getElementById('c_c4').value || 999;
+
+    const passGates = (err === 0 && img >= 2 && vid >= 1 && hip95 <= 600 && asrp50 <= 150 && ag >= 6);
+    const sRel = +( (err === 0 ? 15 : 0) + 10 * clamp01(tot / 420) ).toFixed(2);
+    const asrp95 = Math.max(asrp50, asrp50 * 1.307);
+    const sVoice = +(
+      lowerBetter(hip50, 150, 600, 5) +
+      lowerBetter(hip95, 300, 600, 5) +
+      lowerBetter(asrp50, 40, 150, 5) +
+      lowerBetter(asrp95, 60, 150, 5) +
+      lowerBetter(ttsp50, 1000, 6000, 5)
+    ).toFixed(2);
+    const sVis = +(10 * clamp01(img / 4) + 10 * clamp01(vid / 3)).toFixed(2);
+    const sAg = +(15 * clamp01(ag / 7) + (ag > 0 ? lowerBetter(c4, 20, 120, 5) : 0)).toFixed(2);
+    const sL2 = 10.0;
+    const raw = +(sRel + sVoice + sVis + sAg + sL2).toFixed(2);
+    const score = passGates ? raw : 0.0;
+
+    let tier = 'FAIL', cls = 'fail';
+    if (passGates && score >= 90 && ag === 7) { tier = 'GAAC-Gold'; cls = 'gold'; }
+    else if (passGates && score >= 82) { tier = 'GAAC-Silver'; cls = 'silver'; }
+    else if (passGates && score >= 72) { tier = 'GAAC-Bronze'; cls = 'bronze'; }
+
+    document.getElementById('out_score').textContent = score.toFixed(2) + ' / 100' + (passGates ? '' : ' (GATED FAIL)');
+    document.getElementById('out_breakdown').textContent =
+      `Rel=${sRel}/25 · Voice=${sVoice}/25 · Visual=${sVis}/20 · Agents=${sAg}/20 · L2+HBM=${sL2}/10`;
+    const badge = document.getElementById('out_tier');
+    badge.textContent = tier;
+    badge.className = 'pill ' + cls;
+  }
+  recalc();
+</script>
+</body>
+</html>

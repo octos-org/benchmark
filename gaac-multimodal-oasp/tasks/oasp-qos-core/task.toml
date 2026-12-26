@@ -1,0 +1,25 @@
+version = "1.0"
+
+[metadata]
+benchmark = "gaac-multimodal-oasp-v1"
+track = "oasp-qos-core"
+mode = "systems_qos_verification"
+difficulty = "hard"
+language = "en-US/zh-CN"
+deliverable_json = "output/oasp-qos-core.json"
+
+[workload]
+timeout_sec = 600
+priority_low_concurrency = 16
+priority_high_probes = 6
+reprioritize_queue_size = 72
+reprioritize_targets = 6
+hbm_pin_min_tokens = 2048
+hbm_pin_churn_requests = 10
+l2_ram_min_tokens = 3072
+
+[verifier]
+timeout_sec = 120
+objective_script = "../../eval/score_objective.py"
+harness_script = "../../eval/run_oasp_soak.py"
+checks = "checks.json"
