@@ -1,0 +1,75 @@
+{
+  "benchmark": "gaac-multimodal-oasp-v1",
+  "track": "multimodal-5model-soak",
+  "timestamp": "2026-12-25T22:02:35Z",
+  "metadata": {
+    "run_id": "ominix-ascend-single-910b1-oom-fail",
+    "stack": "OminiX-Ascend (Single-Node 8x910B1 HBM Boundary Probe)",
+    "stack_rev": "e5e33ff",
+    "hardware_topology": "1x 8x Ascend 910B1 (64 GiB HBM/card, 512 GiB total HBM)",
+    "model": "DS4F-1214 (lossless 51.3–52.4 GiB/card) + Qwen3-TTS + Qwen3-ASR + Qwen-Image-2.1-Turbo + MiniMax-H3 33B",
+    "lossless_weights": true,
+    "coding_agent": "—",
+    "notes": "Empirical single-node 8x64 GiB HBM boundary verification: lossless DS4F (51.3–52.4 GiB/card) + resident TTS (NPU2 5.4 GiB) + resident ASR (NPU3 7.4 GiB) coexisted cleanly (3/5 models OK), while adding Qwen-Image-2.1-Turbo (9.7 GiB TE+VAE on NPU0) and MiniMax-H3 33B triggered Ascend runtime OOM ErrCode=207001 -> caught by Hard Gates (0.00 FAIL)."
+  },
+  "soak": {
+    "duration_sec": 0,
+    "device_hbm_capacity_mib": 65536,
+    "oom_events": 2,
+    "llm_hi": {
+      "ok": 1,
+      "err": 0,
+      "ttft_ms": null
+    },
+    "llm_lo": {
+      "ok": 0,
+      "err": 0,
+      "ttft_ms": null
+    },
+    "tts": {
+      "ok": 1,
+      "err": 0,
+      "resident_hbm_mib": 5404,
+      "latency_ms": null
+    },
+    "asr": {
+      "ok": 1,
+      "err": 0,
+      "resident_hbm_mib": 7386,
+      "total_ms": {
+        "p50": 48.2,
+        "p95": 48.2,
+        "max": 48.2
+      }
+    },
+    "image_diffusion": {
+      "ok": 0,
+      "err": 1,
+      "failure_code": "ACL_ERR_207001_OOM",
+      "wall_ms": []
+    },
+    "video_dit": {
+      "ok": 0,
+      "err": 1,
+      "failure_code": "ACL_ERR_207001_OOM",
+      "wall_ms": []
+    },
+    "hbm_peak_mib": {
+      "0": 62146,
+      "1": 53252,
+      "2": 56704,
+      "3": 58690,
+      "4": 51304,
+      "5": 51304,
+      "6": 51304,
+      "7": 51304
+    },
+    "coding_agents": {
+      "passed": 0,
+      "total": 7
+    },
+    "under_load_l2_kv": {
+      "bit_exact": false
+    }
+  }
+}

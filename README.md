@@ -7,6 +7,7 @@ Same-model benchmark runs of [Octos](https://github.com/octos-org/octos) on Deep
 - **A/B tests of Octos changes:** a workflow tool that runs many jobs in parallel, an image-handling fix, and a progress check.
 - **GAAC-PPTX-Editable v1 ([gaac-pptx/](gaac-pptx/), [HTML spec](gaac-pptx/index.html)):** a 16-slide industrial editable-PPTX reconstruction benchmark (KDN Hard-8 + AgentOS Hard-8) with deterministic OOXML L1 + anti-raster-cheat hard gates, decoupled blind VLM L2 visual judging, L3 efficiency metrics, and GAAC certification tiers.
 - **GAAC-DeepResearch v1 ([gaac-deep-research/](gaac-deep-research/), [HTML spec](gaac-deep-research/index.html)):** a contestant-facing, agent-agnostic open-web deep-research competition standard (Track A `asml-supply-chain` panorama + Track B `asml-neways-deepdive` bilateral due diligence & entity disambiguation) with 6 deterministic L1 + headless-Chrome SVG `getBBox()` hard gates (55%), decoupled cross-family blind L2 review (45%), L3 efficiency/search-backend parity, and GAAC certification tiers.
+- **GAAC-Multimodal-OASP v1 ([gaac-multimodal-oasp/](gaac-multimodal-oasp/), [HTML spec](gaac-multimodal-oasp/index.html)):** an engine-agnostic, accelerator-agnostic, and agent-agnostic multimodal co-serving & OASP QoS soaking competition standard (Track A `oasp-qos-core`: dynamic priority isolation, live `/v1/oasp/reprioritize`, HBM KV pin survival under churn, and Host RAM L2 KV bit-exact cross-replica hydration; Track B `multimodal-5model-soak`: ≥180s simultaneous lossless LLM + resident TTS/ASR + high-res Image Diffusion + Video DiT soaking with concurrent `C=1/C=4` real Coding Agents), deterministic hard gates & scorer, neutral adapters, and verified Ascend 910B1 baselines.
 
 `octos --minimal`, the small four-tool entry point, is compared with pi in [octos-minimal/](octos-minimal/), on other models and dates; that folder is updated as runs finish.
 
@@ -131,6 +132,10 @@ gaac-pptx/                 GAAC-PPTX-Editable v1 benchmark (KDN Hard-8 + AgentOS
 gaac-deep-research/        GAAC-DeepResearch v1 contestant-facing competition protocol & rubric
                            (ASML supply-chain panorama + ASML-Neways due diligence), HTML spec,
                            agent-agnostic L1/L2 evaluators, neutral adapters, and verified baselines
+gaac-multimodal-oasp/      GAAC-Multimodal-OASP v1 engine- and agent-agnostic multimodal co-serving
+                           & OASP QoS soaking standard (Track A OASP QoS core + Track B 180s
+                           5-model soaking & C=1/C=4 coding agents), HTML portal, deterministic
+                           evaluators, neutral adapters, and Ascend 910B1 verified baselines
 ```
 
 ## Per-trial CSV columns

@@ -1,0 +1,24 @@
+version = "1.0"
+
+[metadata]
+benchmark = "gaac-multimodal-oasp-v1"
+track = "multimodal-5model-soak"
+mode = "sustained_multimodal_agent_soak"
+difficulty = "hard"
+language = "en-US/zh-CN"
+deliverable_json = "output/multimodal-5model-soak.json"
+
+[workload]
+timeout_sec = 900
+soak_duration_sec = 180
+batch_workers = 3
+agent_wave1_tasks = 3
+agent_wave2_concurrency = 4
+image_min_resolution = "1024x1024"
+require_five_model_classes = true
+
+[verifier]
+timeout_sec = 180
+objective_script = "../../eval/score_objective.py"
+harness_script = "../../eval/run_oasp_soak.py"
+checks = "checks.json"

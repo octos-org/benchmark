@@ -1,0 +1,80 @@
+{
+  "benchmark": "gaac-multimodal-oasp-v1",
+  "track": "multimodal-5model-soak",
+  "version": "1.0",
+  "hard_gates": {
+    "min_duration_sec": 180,
+    "require_zero_errors": true,
+    "require_zero_oom": true,
+    "min_llm_hi_ok": 15,
+    "min_llm_lo_ok": 50,
+    "min_tts_ok": 15,
+    "min_asr_ok": 15,
+    "min_image_ok": 2,
+    "min_video_dit_ok": 1,
+    "require_hi_faster_than_lo_p50": true,
+    "max_llm_hi_ttft_p95_ms": 600.0,
+    "max_asr_p95_ms": 150.0,
+    "min_agent_pass_ratio": 0.85
+  },
+  "scoring": {
+    "sustained_reliability_and_throughput": {
+      "max_points": 25.0,
+      "zero_error_points": 15.0,
+      "throughput_points": 10.0,
+      "target_total_requests_per_180s": 420
+    },
+    "interactive_voice_loop_sla": {
+      "max_points": 25.0,
+      "llm_hi_p50_points": 5.0,
+      "llm_hi_p50_ideal_ms": 150.0,
+      "llm_hi_p50_ceil_ms": 600.0,
+      "llm_hi_p95_points": 5.0,
+      "llm_hi_p95_ideal_ms": 300.0,
+      "llm_hi_p95_ceil_ms": 600.0,
+      "asr_p50_points": 5.0,
+      "asr_p50_ideal_ms": 40.0,
+      "asr_p50_ceil_ms": 150.0,
+      "asr_p95_points": 5.0,
+      "asr_p95_ideal_ms": 60.0,
+      "asr_p95_ceil_ms": 150.0,
+      "tts_p50_points": 5.0,
+      "tts_p50_ideal_ms": 1000.0,
+      "tts_p50_ceil_ms": 6000.0
+    },
+    "visual_diffusion_cohosting": {
+      "max_points": 20.0,
+      "image_target_completions": 4,
+      "image_points": 10.0,
+      "video_dit_target_completions": 3,
+      "video_dit_points": 10.0
+    },
+    "concurrent_coding_agents": {
+      "max_points": 20.0,
+      "pass_rate_points": 15.0,
+      "c4_wall_points": 5.0,
+      "c4_wall_ideal_s": 20.0,
+      "c4_wall_ceil_s": 120.0
+    },
+    "under_load_l2_kv_and_headroom": {
+      "max_points": 10.0,
+      "l2_bit_exact_points": 5.0,
+      "hbm_headroom_points": 5.0,
+      "min_free_hbm_pct_for_full": 15.0
+    }
+  },
+  "tiers": {
+    "gold": {
+      "min_score": 90.0,
+      "require_lossless_weights": true,
+      "require_full_agent_pass": true,
+      "require_l2_bit_exact": true
+    },
+    "silver": {
+      "min_score": 82.0
+    },
+    "bronze": {
+      "min_score": 72.0
+    }
+  }
+}
